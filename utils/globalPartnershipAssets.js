@@ -19,7 +19,7 @@ function resolveGlobalPartnershipImages() {
 
   for (const slot of GP_IMAGE_SLOTS) {
     const baseName = slot.file.replace(/\.webp$/, '');
-    const candidates = [`${baseName}.webp`, `${baseName}.avif`, `${baseName}.jpg`, `${baseName}.png`];
+    const candidates = [`${baseName}.png`, `${baseName}.webp`, `${baseName}.avif`, `${baseName}.jpg`];
     if (slot.fallbackSvg) {
       candidates.push(slot.fallbackSvg);
     }

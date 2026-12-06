@@ -33,7 +33,7 @@ function buildSeoLocals(settings, pageKey, pathUrl, overrides = {}) {
     title: overrides.title || titleMap[pageKey] || 'VENOX EXIM | Indian Agricultural Exports',
     metaDescription: overrides.metaDescription || descMap[pageKey] || settings.seo.homeDescription,
     canonicalUrl: `${baseUrl}${pathUrl}`,
-    ogImage: `${baseUrl}/images/hero-spices.jpg`,
+    ogImage: `${baseUrl}/images/home/hero-products.png`,
     baseUrl
   };
 }

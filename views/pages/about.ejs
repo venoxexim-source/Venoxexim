@@ -163,25 +163,25 @@
     </div>
 
     <div class="about-process-strip">
+      <div class="about-process-banner">
+        <img
+          src="<%= aboutImages.exportProcess %>"
+          alt="Five-stage agricultural export workflow: Product Sourcing, Quality Inspection, Processing and Packaging, Documentation and Compliance, Shipment and Delivery"
+          width="1916"
+          height="821"
+          loading="lazy"
+        >
+      </div>
       <% const steps = [
-        { num: '01.', title: 'Product Sourcing', img: aboutImages.productSourcing, alt: 'Indian farmer inspecting agricultural produce at harvest' },
-        { num: '02.', title: 'Quality Inspection', img: aboutImages.qualityInspection, alt: 'Agricultural quality inspection and laboratory testing' },
-        { num: '03.', title: 'Processing & Packaging', img: aboutImages.processingPackaging, alt: 'Hygienic agricultural processing and export packaging' },
-        { num: '04.', title: 'Documentation & Compliance', img: aboutImages.documentationCompliance, alt: 'International trade documentation and export compliance paperwork' },
-        { num: '05.', title: 'Shipment & Delivery', img: aboutImages.shipmentDelivery, alt: 'Cargo ship, shipping containers, and international port logistics' }
+        { num: '01.', title: 'Product Sourcing' },
+        { num: '02.', title: 'Quality Inspection' },
+        { num: '03.', title: 'Processing & Packaging' },
+        { num: '04.', title: 'Documentation & Compliance' },
+        { num: '05.', title: 'Shipment & Delivery' }
       ]; %>
       <div class="about-process-grid">
         <% steps.forEach((step) => { %>
           <article class="process-stage">
-            <div class="process-stage-media">
-              <img
-                src="<%= step.img %>"
-                alt="<%= step.alt %>"
-                width="420"
-                height="280"
-                loading="lazy"
-              >
-            </div>
             <div class="process-stage-caption">
               <span class="process-step-num"><%= step.num %></span>
               <h3 class="process-step-title"><%= step.title %></h3>

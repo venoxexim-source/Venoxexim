@@ -47,6 +47,7 @@
   width: 100%;
   max-width: 720px;
   height: auto;
+  mix-blend-mode: multiply;
 }
 
 .gp-copy-col {
@@ -147,8 +148,8 @@
 
 .gp-photo-frame img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
+  display: block;
 }
 
 /* Section 02 & 04 Clean Numbered Lists */
