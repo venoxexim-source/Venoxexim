@@ -85,7 +85,7 @@ const DEFAULT_PRODUCTS = [
   { name: 'Black Peppercorns', slug: 'black-peppercorns', categorySlug: 'spices', image: '/images/products/cardamom-pepper.jpg', altText: 'Whole Indian black peppercorns for export', displayOrder: 4 },
   { name: 'Cumin Seeds', slug: 'cumin-seeds', categorySlug: 'spices', image: '/images/products/cumin-coriander.jpg', altText: 'Cleaned Indian cumin seeds in wooden bowl', displayOrder: 5 },
   { name: 'Coriander Seeds', slug: 'coriander-seeds', categorySlug: 'spices', image: '/images/products/cumin-coriander.jpg', altText: 'Whole golden Indian coriander seeds', displayOrder: 6 },
-  { name: 'Cinnamon & Star Anise', slug: 'cinnamon-and-star-anise', categorySlug: 'spices', image: '/images/home/hero-products.webp', altText: 'Export quality cinnamon quills and whole star anise', displayOrder: 7 },
+  { name: 'Cinnamon & Star Anise', slug: 'cinnamon-and-star-anise', categorySlug: 'spices', image: '/images/hero-spices.jpg', altText: 'Export quality cinnamon quills and whole star anise', displayOrder: 7 },
   { name: 'Red Chilli Flakes', slug: 'red-chilli-flakes', categorySlug: 'spices', image: '/images/products/red-chillies.jpg', altText: 'Crushed Indian red chilli flakes for wholesale spice buyers', displayOrder: 8 },
   { name: 'Fresh Red Onions', slug: 'fresh-red-onions', categorySlug: 'vegetables', image: '/images/products/vegetables.jpg', altText: 'Indian export-grade fresh red onions and vegetables', displayOrder: 9 },
   { name: 'Fresh Indian Mangoes', slug: 'fresh-indian-mangoes', categorySlug: 'fruits', image: '/images/products/placeholder-agri.svg', altText: 'Export-grade Indian tropical fruits', displayOrder: 10 },

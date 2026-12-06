@@ -15,7 +15,6 @@ const WHY_IMG_DIR = path.join(__dirname, '..', 'public', 'images', 'why-choose-u
  */
 function resolveWhyChooseImages() {
   const resolved = {
-    clientEmblem: '/images/why-choose-us/client-emblem.webp',
     goldLaurelLeft: '/images/why-choose-us/gold-laurel-left.svg',
     goldLaurelRight: '/images/why-choose-us/gold-laurel-right.svg',
     icons: {
