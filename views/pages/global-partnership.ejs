@@ -1,46 +1,246 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
 
-<main id="mainContent" class="inner-main">
-  <section class="page-banner">
-    <div class="container">
-      <div class="eyebrow-inline">
-        <span class="eyebrow-rule" aria-hidden="true"></span>
-        <span class="eyebrow-text">INTERNATIONAL TRADE</span>
-        <span class="eyebrow-rule" aria-hidden="true"></span>
+<main id="mainContent" class="gp-main">
+  <!-- SECTION 01 — Connecting Global Markets (World Map Left, Content Right) -->
+  <section class="gp-band gp-intro" aria-labelledby="gp-intro-heading">
+    <div class="container gp-grid gp-grid--map-left">
+      <div class="gp-map-col">
+        <img
+          src="<%= gpImages.globalMap %>"
+          alt="Olive-green world map highlighting India with champagne-gold glow and global trade connection lines"
+          width="920"
+          height="480"
+          loading="eager"
+          fetchpriority="high"
+          class="gp-world-map"
+        >
       </div>
-      <h1 class="page-title">Global Partnership</h1>
-      <p class="page-lead"><%= settings.pageContent.partnershipIntro %></p>
+
+      <div class="gp-copy-col">
+        <div class="gp-eyebrow">
+          <span class="gp-eyebrow-rule" aria-hidden="true"></span>
+          <span class="gp-eyebrow-text">GLOBAL PARTNERSHIP</span>
+          <span class="gp-eyebrow-rule" aria-hidden="true"></span>
+        </div>
+
+        <h1 id="gp-intro-heading" class="gp-hero-title">
+          Connecting Markets,<br>
+          Building <em class="gp-italic">Partnerships.</em>
+        </h1>
+
+        <p class="gp-subheading">
+          From India to the World. Growing Together.
+        </p>
+
+        <p class="gp-body">
+          At VENOX EXIM, we believe international trade is more than exchanging products. It is about connecting markets, building meaningful relationships and creating opportunities for sustainable business growth across borders.
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="editorial-section">
-    <div class="container editorial-grid">
-      <article class="editorial-card">
-        <h2>Importers &amp; Wholesalers</h2>
-        <p>
-          Structured FCL and bulk commodity supply programs tailored for regional wholesale distributors across the Middle East, Europe, Asia-Pacific, Africa, and the Americas.
-        </p>
-      </article>
-      <article class="editorial-card">
-        <h2>Food Processors &amp; Spice Blenders</h2>
-        <p>
-          Consistent raw material grades—whole spices, oilseeds, groundnut kernels, and pulses—aligned with industrial cleaning and processing requirements.
-        </p>
-      </article>
-      <article class="editorial-card">
-        <h2>Long-Term Supply Relationships</h2>
-        <p>
-          Transparent pricing structures, clear shipment schedules, and dedicated account coordination for recurring seasonal and year-round contracts.
-        </p>
-      </article>
-    </div>
+  <!-- SECTION 02 — Who We Partner With (List Left, Networking Photo Right) -->
+  <section class="gp-band gp-partners" aria-labelledby="gp-partners-heading">
+    <div class="container gp-grid gp-grid--balanced">
+      <div class="gp-copy-col">
+        <div class="gp-eyebrow">
+          <span class="gp-eyebrow-rule" aria-hidden="true"></span>
+          <span class="gp-eyebrow-text">WHO WE PARTNER WITH</span>
+          <span class="gp-eyebrow-rule" aria-hidden="true"></span>
+        </div>
 
-    <div class="container editorial-cta">
-      <a href="/contact-us?product=Global%20Distribution%20Partnership" class="btn btn-primary">Partner With Us &rarr;</a>
-      <a href="/products" class="btn btn-outline">View Product Range</a>
+        <h2 id="gp-partners-heading" class="gp-section-title">
+          Connecting with<br>
+          Businesses Across<br>
+          the <em class="gp-italic">Globe.</em>
+        </h2>
+
+        <p class="gp-body gp-body--spaced">
+          We welcome businesses seeking reliable agricultural sourcing from India and long-term commercial partnerships.
+        </p>
+
+        <ol class="gp-num-list">
+          <% const partnerTypes = [
+            'International Importers',
+            'Wholesalers',
+            'Distributors',
+            'Retail Chains',
+            'Food Manufacturers',
+            'International Trading Companies'
+          ]; %>
+          <% partnerTypes.forEach((label, idx) => { %>
+            <li class="gp-num-item">
+              <span class="gp-num-badge">0<%= idx + 1 %>.</span>
+              <span class="gp-num-text"><%= label %></span>
+            </li>
+          <% }); %>
+        </ol>
+      </div>
+
+      <div class="gp-media-col">
+        <div class="gp-photo-frame">
+          <img
+            src="<%= gpImages.internationalNetwork %>"
+            alt="International business representatives shaking hands in a professional trade discussion"
+            width="1280"
+            height="856"
+            loading="lazy"
+          >
+        </div>
+      </div>
     </div>
   </section>
+
+  <!-- SECTION 03 — Built for Mutual Growth (Photo Left, Numbered Services Right) -->
+  <section class="gp-band gp-growth" aria-labelledby="gp-growth-heading">
+    <div class="container gp-grid gp-grid--balanced gp-grid--media-left">
+      <div class="gp-media-col">
+        <div class="gp-photo-frame">
+          <img
+            src="<%= gpImages.processingPackaging %>"
+            alt="Clean automated food processing and export packaging facility"
+            width="1280"
+            height="960"
+            loading="lazy"
+          >
+        </div>
+      </div>
+
+      <div class="gp-copy-col">
+        <div class="gp-eyebrow">
+          <span class="gp-eyebrow-rule" aria-hidden="true"></span>
+          <span class="gp-eyebrow-text">GLOBAL PARTNERSHIP</span>
+          <span class="gp-eyebrow-rule" aria-hidden="true"></span>
+        </div>
+
+        <h2 id="gp-growth-heading" class="gp-section-title">
+          Built for Mutual <em class="gp-italic">Growth.</em>
+        </h2>
+
+        <p class="gp-subheading">
+          Your Business Needs. Our Commitment.
+        </p>
+
+        <ol class="gp-sep-list">
+          <% const mutualServices = [
+            'Bulk Order Supply',
+            'Customized Packaging',
+            'Buyer-Specific Product Requirements',
+            'Long-Term Supply Agreements',
+            'Flexible Business Collaboration',
+            'New Market Development'
+          ]; %>
+          <% mutualServices.forEach((label, idx) => { %>
+            <li class="gp-sep-item">
+              <span class="gp-sep-num">0<%= idx + 1 %>.</span>
+              <span class="gp-sep-text"><%= label %></span>
+            </li>
+          <% }); %>
+        </ol>
+
+        <p class="gp-body gp-body--footnote">
+          Our approach is to understand our partners' requirements and create opportunities for shared success.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04 — Global Distribution Partnership (Content Left, Softly Blended Warehouse Photo Right) -->
+  <section class="gp-band gp-distribution" aria-labelledby="gp-dist-heading">
+    <div class="gp-dist-visual" aria-hidden="true">
+      <img
+        src="<%= gpImages.distributionPartner %>"
+        alt="Modern organized export warehouse with pallet storage racks and logistics infrastructure"
+        width="1280"
+        height="997"
+        loading="lazy"
+      >
+      <div class="gp-dist-fade"></div>
+    </div>
+
+    <div class="container gp-dist-container">
+      <div class="gp-copy-col gp-copy-col--dist">
+        <h2 id="gp-dist-heading" class="gp-section-title">
+          Become Our Global<br>
+          Distribution <em class="gp-italic">Partner.</em>
+        </h2>
+
+        <p class="gp-subheading">
+          Your Market. Our Products. Shared Success.
+        </p>
+
+        <p class="gp-body gp-body--spaced">
+          Join hands with VENOX EXIM and explore opportunities to introduce quality Indian agricultural products to your local market. We welcome ambitious businesses and entrepreneurs who wish to establish distribution relationships and grow together through international trade.
+        </p>
+
+        <ol class="gp-num-list gp-num-list--compact">
+          <% const distItems = [
+            'Country-wise Distribution',
+            'Local Market Representation',
+            'Reliable Product Supply',
+            'Long-Term Business Collaboration',
+            'Mutual Business Growth'
+          ]; %>
+          <% distItems.forEach((label, idx) => { %>
+            <li class="gp-num-item">
+              <span class="gp-num-badge">0<%= idx + 1 %>.</span>
+              <span class="gp-num-text"><%= label %></span>
+            </li>
+          <% }); %>
+        </ol>
+
+        <p class="gp-body gp-body--invite">
+          Interested in becoming our global distribution partner? Submit your partnership request and explore business opportunities with VENOX EXIM.
+        </p>
+
+        <div class="gp-dist-action">
+          <a href="/contact-us?inquiryType=global-partnership" class="gp-pill-btn">
+            Become Our Global Partner
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05 — Let's Grow Together (Meeting Photo Left, Content Right) -->
+  <section class="gp-band gp-together" aria-labelledby="gp-together-heading">
+    <div class="container gp-grid gp-grid--balanced gp-grid--media-left">
+      <div class="gp-media-col">
+        <div class="gp-photo-frame">
+          <img
+            src="<%= gpImages.businessMeeting %>"
+            alt="International corporate trade representatives shaking hands at a business meeting"
+            width="1280"
+            height="853"
+            loading="lazy"
+          >
+        </div>
+      </div>
+
+      <div class="gp-copy-col">
+        <h2 id="gp-together-heading" class="gp-section-title">
+          Let's Grow <em class="gp-italic">Together.</em>
+        </h2>
+
+        <p class="gp-subheading">
+          One Partnership. Endless Possibilities.
+        </p>
+
+        <p class="gp-body gp-body--spaced">
+          We invite businesses worldwide to explore new opportunities with VENOX EXIM. Together, we aim to build lasting partnerships based on trust, commitment and mutual growth.
+        </p>
+
+        <p class="gp-closing-statement">
+          Building Relationships. Connecting Opportunities.<br>
+          Growing Beyond Borders.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06 — Shared Contact CTA -->
+  <%- include('../partials/contact-cta') %>
 </main>
 
 <%- include('../partials/footer') %>

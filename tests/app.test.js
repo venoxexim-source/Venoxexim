@@ -122,6 +122,20 @@ test('Express routes render approved Homepage, B2B catalogue, and SEO endpoints'
   assert.match(whyWithEmblem.body, /gold-laurel-left\.svg/);
   delete process.env.SHOW_LEGACY_EMBLEM;
 
+  // Global Partnership
+  const gp = await requestUrl(server, '/global-partnership');
+  assert.equal(gp.status, 200);
+  assert.match(gp.body, /Global Partnership \| VENOX EXIM – International Agricultural Trade Partnerships/);
+  assert.match(gp.body, /Connecting Markets,/);
+  assert.match(gp.body, /Connecting with/);
+  assert.match(gp.body, /Built for Mutual/);
+  assert.match(gp.body, /Become Our Global/);
+  assert.match(gp.body, /\/contact-us\?inquiryType=global-partnership/);
+  assert.match(gp.body, /Let&#39;s Grow|Let's Grow/);
+  assert.match(gp.body, /Growing Beyond Borders\./);
+  assert.match(gp.body, /\/css\/global-partnership\.css/);
+  assert.match(gp.body, /global-connectivity-map\.svg/);
+
   const sitemap = await requestUrl(server, '/sitemap.xml');
   assert.equal(sitemap.status, 200);
   assert.match(sitemap.body, /<urlset/);

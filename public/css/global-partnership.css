@@ -1,0 +1,563 @@
+/* ==========================================================================
+   VENOX EXIM — Global Partnership Page Styles (Scoped Strictly)
+   Preserves seamless ivory scroll, alternating layout, and approved typography
+   ========================================================================== */
+
+.gp-main {
+  padding-top: var(--header-height);
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+}
+
+.gp-band {
+  position: relative;
+  background-color: var(--bg-ivory);
+  padding: clamp(56px, 6vw, 96px) 0;
+  overflow: hidden;
+}
+
+.gp-intro {
+  padding-top: clamp(44px, 5.5vw, 84px);
+}
+
+.gp-grid {
+  display: grid;
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 72px);
+}
+
+.gp-grid--map-left {
+  grid-template-columns: 1.08fr 0.92fr;
+}
+
+.gp-grid--balanced {
+  grid-template-columns: 0.96fr 1.04fr;
+}
+
+.gp-grid--media-left {
+  grid-template-columns: 1.04fr 0.96fr;
+}
+
+.gp-map-col {
+  display: flex;
+  justify-content: center;
+}
+
+.gp-world-map {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+}
+
+.gp-copy-col {
+  max-width: 560px;
+}
+
+/* Eyebrow */
+.gp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.gp-eyebrow-rule {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background-color: var(--rule-muted);
+}
+
+.gp-eyebrow-text {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Typography */
+.gp-hero-title {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(36px, 3.5vw, 54px);
+  line-height: 1.13;
+  letter-spacing: -0.015em;
+  color: var(--brown-heading);
+}
+
+.gp-section-title {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(31px, 3vw, 46px);
+  line-height: 1.15;
+  color: var(--brown-heading);
+}
+
+.gp-italic {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--olive-italic);
+}
+
+.gp-subheading {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(18px, 1.4vw, 21px);
+  line-height: 1.4;
+  color: var(--olive-hover);
+}
+
+.gp-body {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: var(--text-charcoal);
+}
+
+.gp-body--spaced {
+  margin-bottom: 24px;
+}
+
+.gp-body--footnote {
+  margin-top: 22px;
+  color: var(--text-muted);
+}
+
+.gp-body--invite {
+  margin-top: 22px;
+  margin-bottom: 22px;
+  font-size: 15.5px;
+  color: var(--text-muted);
+}
+
+/* Rectangular Photographic Frames (per Sections 02, 03, 05 of reference) */
+.gp-media-col {
+  width: 100%;
+}
+
+.gp-photo-frame {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-cream);
+}
+
+.gp-photo-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Section 02 & 04 Clean Numbered Lists */
+.gp-num-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gp-num-list--compact {
+  gap: 10px;
+}
+
+.gp-num-item {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.gp-num-badge {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 16px;
+  color: #B49A5C;
+  min-width: 28px;
+}
+
+.gp-num-text {
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--brown-heading);
+}
+
+/* Section 03 Numbered List with Champagne-Gold Vertical Separators */
+.gp-sep-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gp-sep-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gp-sep-num {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 15.5px;
+  color: #B49A5C;
+  padding-right: 14px;
+  border-right: 1px solid var(--champagne-gold);
+  min-width: 44px;
+}
+
+.gp-sep-text {
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--brown-heading);
+}
+
+/* Section 04 Distribution Partnership (Soft Edge-Blended Warehouse Photo Right) */
+.gp-distribution {
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+}
+
+.gp-dist-visual {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gp-dist-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gp-dist-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #FDFCF8 0%,
+      #FDFCF8 14%,
+      rgba(253, 252, 248, 0.88) 32%,
+      rgba(253, 252, 248, 0.35) 54%,
+      rgba(253, 252, 248, 0) 76%
+    ),
+    linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0) 16%,
+      rgba(253, 252, 248, 0) 84%,
+      #FDFCF8 100%
+    );
+}
+
+.gp-dist-container {
+  position: relative;
+  z-index: 2;
+}
+
+.gp-copy-col--dist {
+  max-width: 560px;
+}
+
+.gp-dist-action {
+  margin-top: 8px;
+}
+
+.gp-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 30px;
+  background-color: var(--olive-primary);
+  color: var(--bg-ivory);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid var(--olive-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.gp-pill-btn:hover,
+.gp-pill-btn:focus-visible {
+  background-color: var(--olive-hover);
+  border-color: var(--olive-hover);
+  outline: 2px solid var(--champagne-gold);
+  outline-offset: 2px;
+}
+
+/* Section 05 Closing Statement */
+.gp-closing-statement {
+  margin: 26px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(19px, 1.5vw, 22px);
+  line-height: 1.48;
+  color: var(--olive-italic);
+}
+
+/* ==========================================================================
+   Shared Contact CTA & Deep-Green Footer Styles
+   ========================================================================== */
+
+.editorial-cta-band {
+  padding: clamp(72px, 8vw, 128px) 0;
+  text-align: center;
+  background-color: var(--bg-ivory);
+}
+
+.editorial-cta-inner {
+  max-width: 680px;
+}
+
+.editorial-cta-eyebrow {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.editorial-cta-title {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(36px, 3.6vw, 56px);
+  line-height: 1.12;
+  color: #284B38;
+}
+
+.editorial-cta-italic {
+  font-style: italic;
+  font-weight: 500;
+  color: #8A7A58;
+}
+
+.editorial-cta-text {
+  margin: 0 auto 32px;
+  max-width: 520px;
+  font-size: 16.5px;
+  color: var(--text-muted);
+}
+
+.editorial-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.editorial-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 28px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.editorial-btn-primary {
+  background-color: #284B38;
+  border-color: #284B38;
+  color: var(--bg-ivory);
+}
+
+.editorial-btn-primary:hover {
+  background-color: #1F3C2D;
+  border-color: #1F3C2D;
+}
+
+.editorial-btn-secondary {
+  background-color: transparent;
+  border-color: #CFC8B4;
+  color: var(--brown-heading);
+}
+
+.editorial-btn-secondary:hover {
+  background-color: var(--bg-cream);
+  border-color: #284B38;
+}
+
+.about-footer {
+  background-color: #284B38;
+  color: rgba(253, 252, 248, 0.88);
+  padding-top: 64px;
+}
+
+.about-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr 1fr;
+  gap: 36px;
+  padding-bottom: 48px;
+}
+
+.about-footer-logo {
+  display: inline-block;
+  background-color: var(--bg-ivory);
+  padding: 8px 14px;
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+
+.about-footer-logo img {
+  height: 46px;
+  width: auto;
+}
+
+.about-footer-tagline {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(253, 252, 248, 0.78);
+}
+
+.about-footer-heading {
+  margin: 0 0 16px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.about-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14.5px;
+  color: rgba(253, 252, 248, 0.8);
+}
+
+.about-footer-links a:hover,
+.about-footer-cta-link:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.about-footer-meta {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  color: rgba(253, 252, 248, 0.82);
+}
+
+.about-footer-cta-link {
+  color: #FFFFFF;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(253, 252, 248, 0.45);
+  padding-bottom: 2px;
+}
+
+.about-footer-bottom {
+  border-top: 1px solid rgba(253, 252, 248, 0.14);
+  padding: 20px 0;
+  font-size: 13.5px;
+  color: rgba(253, 252, 248, 0.7);
+}
+
+.about-footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.about-footer-bottom p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1920, 1440, 1366, 1024, 768, 430, 390, 360)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .gp-grid--map-left,
+  .gp-grid--balanced,
+  .gp-grid--media-left {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* On mobile/tablet stack text first, photo below for natural reading flow on media-left sections */
+  .gp-grid--media-left .gp-copy-col {
+    order: 1;
+  }
+
+  .gp-grid--media-left .gp-media-col {
+    order: 2;
+  }
+
+  .gp-copy-col,
+  .gp-copy-col--dist {
+    max-width: 100%;
+  }
+
+  .gp-distribution {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 24px;
+  }
+
+  .gp-dist-container {
+    order: 1;
+    padding-bottom: 24px;
+  }
+
+  .gp-dist-visual {
+    position: relative;
+    order: 2;
+    width: 100%;
+    height: 320px;
+  }
+
+  .gp-dist-fade {
+    background: linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0.35) 18%,
+      rgba(253, 252, 248, 0) 40%,
+      rgba(253, 252, 248, 0) 76%,
+      #FDFCF8 100%
+    );
+  }
+
+  .about-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .gp-pill-btn,
+  .editorial-cta-buttons .editorial-btn {
+    width: 100%;
+  }
+
+  .about-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

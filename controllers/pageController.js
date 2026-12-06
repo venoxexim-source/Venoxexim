@@ -4,6 +4,7 @@ const { isDatabaseReady } = require('../config/database');
 const { getSiteSettings, DEFAULT_CATEGORIES } = require('../utils/defaultSettings');
 const { resolveAboutImages } = require('../utils/aboutAssets');
 const { resolveWhyChooseImages } = require('../utils/whyChooseAssets');
+const { resolveGlobalPartnershipImages } = require('../utils/globalPartnershipAssets');
 
 function buildSeoLocals(settings, pageKey, pathUrl, overrides = {}) {
   const baseUrl = (process.env.BASE_URL || settings.websiteUrl || 'https://venoxexim.com').replace(/\/$/, '');
@@ -102,12 +103,22 @@ exports.getWhyChooseUs = async (req, res, next) => {
 exports.getGlobalPartnership = async (req, res, next) => {
   try {
     const settings = await getSiteSettings();
-    const seo = buildSeoLocals(settings, 'partnership', '/global-partnership');
+    const seo = buildSeoLocals(settings, 'partnership', '/global-partnership', {
+      title: 'Global Partnership | VENOX EXIM – International Agricultural Trade Partnerships',
+      metaDescription:
+        'Partner with VENOX EXIM for Indian agricultural sourcing, bulk supply, customized packaging, distribution opportunities and long-term international business relationships.'
+    });
+    const gpImages = resolveGlobalPartnershipImages();
+
     res.render('pages/global-partnership', {
       ...seo,
       settings,
       activePage: 'global-partnership',
-      isHomepage: false
+      isHomepage: false,
+      pageStylesheets: ['/css/global-partnership.css'],
+      footerVariant: 'editorial-green',
+      footerBottomTagline: "From India's Farms to the World.",
+      gpImages
     });
   } catch (err) {
     next(err);

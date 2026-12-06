@@ -47,7 +47,7 @@
   <div class="about-footer-bottom">
     <div class="container about-footer-bottom-inner">
       <p>Copyright &copy; <%= settings.companyName %>. <%= currentYear %>.</p>
-      <p>All Rights Reserved.</p>
+      <p><%= typeof footerBottomTagline !== 'undefined' && footerBottomTagline ? footerBottomTagline : 'All Rights Reserved.' %></p>
     </div>
   </div>
 </footer>
