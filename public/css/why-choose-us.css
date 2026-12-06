@@ -221,6 +221,14 @@
   max-width: 680px;
 }
 
+.emblem-supplied-img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+
 .emblem-eyebrow {
   margin: 0 0 10px;
   font-size: 13px;

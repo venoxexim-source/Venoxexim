@@ -136,7 +136,7 @@ test('Express routes render approved Homepage, B2B catalogue, and SEO endpoints'
   const whyWithEmblem = await requestUrl(server, '/why-choose-us');
   assert.equal(whyWithEmblem.status, 200);
   assert.match(whyWithEmblem.body, /1,500\+/);
-  assert.match(whyWithEmblem.body, /gold-laurel-left\.svg/);
+  assert.match(whyWithEmblem.body, /client-emblem\.webp/);
   delete process.env.SHOW_LEGACY_EMBLEM;
 
   // Global Partnership
@@ -151,7 +151,7 @@ test('Express routes render approved Homepage, B2B catalogue, and SEO endpoints'
   assert.match(gp.body, /Let&#39;s Grow|Let's Grow/);
   assert.match(gp.body, /Growing Beyond Borders\./);
   assert.match(gp.body, /\/css\/global-partnership\.css/);
-  assert.match(gp.body, /global-connectivity-map\.svg/);
+  assert.match(gp.body, /global-connectivity-map\.webp/);
 
   const sitemap = await requestUrl(server, '/sitemap.xml');
   assert.equal(sitemap.status, 200);

@@ -111,6 +111,7 @@ a {
   height: 66px;
   width: auto;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .primary-nav {
@@ -297,19 +298,21 @@ a {
 
 .hero-visual {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 60%;
   z-index: 1;
   pointer-events: none;
 }
 
 .hero-photo {
   position: absolute;
-  top: 0;
-  right: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: center bottom;
 }
 
 /* Smooth blend into left-side ivory background */
@@ -320,15 +323,14 @@ a {
     linear-gradient(
       90deg,
       #FDFCF8 0%,
-      #FDFCF8 34%,
-      rgba(253, 252, 248, 0.92) 45%,
-      rgba(253, 252, 248, 0.45) 58%,
-      rgba(253, 252, 248, 0.0) 74%
+      rgba(253, 252, 248, 0.9) 14%,
+      rgba(253, 252, 248, 0.32) 36%,
+      rgba(253, 252, 248, 0.0) 62%
     ),
     linear-gradient(
       180deg,
-      rgba(253, 252, 248, 0.72) 0%,
-      rgba(253, 252, 248, 0.0) 20%
+      rgba(253, 252, 248, 0.78) 0%,
+      rgba(253, 252, 248, 0.0) 22%
     );
 }
 
@@ -879,6 +881,7 @@ a {
   height: 58px;
   width: auto;
   margin-bottom: 14px;
+  mix-blend-mode: multiply;
 }
 
 .footer-desc {
@@ -1047,6 +1050,7 @@ a {
   .hero-visual {
     position: relative;
     order: 2;
+    width: 100%;
     height: 360px;
   }
 

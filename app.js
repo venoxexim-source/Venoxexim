@@ -102,7 +102,7 @@ function createApp() {
       res.locals.settings = settings;
       res.locals.baseUrl = baseUrl;
       res.locals.canonicalUrl = `${baseUrl}${req.path}`;
-      res.locals.ogImage = `${baseUrl}/images/hero-spices.jpg`;
+      res.locals.ogImage = `${baseUrl}/images/home/hero-products.webp`;
       res.locals.isHomepage = false;
       res.locals.activePage = '';
       res.locals.currentPath = req.path;
