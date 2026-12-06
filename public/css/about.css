@@ -20,63 +20,45 @@
 .about-story,
 .about-gujarat,
 .about-future {
-  min-height: 540px;
-  display: flex;
-  align-items: center;
-  padding: clamp(64px, 7vw, 112px) 0;
+  padding: clamp(48px, 5.5vw, 88px) 0;
 }
 
 .about-intro {
-  padding-top: clamp(48px, 6vw, 88px);
+  padding-top: clamp(36px, 4.5vw, 68px);
 }
 
-.about-split-container {
-  position: relative;
-  z-index: 2;
+.about-split-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
 }
 
 .about-copy-col {
-  max-width: 560px;
+  max-width: 540px;
 }
 
-/* Right-side seamlessly blended photography */
-.about-split-visual {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 60%;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.about-split-visual img {
+/* Centered, uncropped, softly edge-feathered media container */
+.about-media-box {
+  position: relative;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  overflow: hidden;
+  border-radius: 6px;
 }
 
-/* Multi-edge smooth ivory fade (no hard edges or visible joins) */
-.about-visual-fade {
+.about-media-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-media-fade {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background:
-    linear-gradient(
-      90deg,
-      #FDFCF8 0%,
-      #FDFCF8 14%,
-      rgba(253, 252, 248, 0.88) 32%,
-      rgba(253, 252, 248, 0.35) 52%,
-      rgba(253, 252, 248, 0) 72%
-    ),
-    linear-gradient(
-      180deg,
-      #FDFCF8 0%,
-      rgba(253, 252, 248, 0) 18%,
-      rgba(253, 252, 248, 0) 82%,
-      #FDFCF8 100%
-    );
+    linear-gradient(90deg, #FDFCF8 0%, rgba(253, 252, 248, 0.4) 8%, rgba(253, 252, 248, 0) 20%, rgba(253, 252, 248, 0) 86%, rgba(253, 252, 248, 0.55) 96%, #FDFCF8 100%),
+    linear-gradient(180deg, #FDFCF8 0%, rgba(253, 252, 248, 0.35) 7%, rgba(253, 252, 248, 0) 18%, rgba(253, 252, 248, 0) 84%, rgba(253, 252, 248, 0.45) 95%, #FDFCF8 100%);
 }
 
 /* Typography matching approved About Us reference */
@@ -511,15 +493,9 @@
    ========================================================================== */
 
 @media (max-width: 1024px) {
-  .about-intro,
-  .about-story,
-  .about-gujarat,
-  .about-future {
-    min-height: 460px;
-  }
-
-  .about-split-visual {
-    width: 54%;
+  .about-split-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .about-vision-grid {
@@ -529,12 +505,6 @@
   .about-process-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px 16px;
-  }
-
-  .process-stage:first-child .process-stage-media,
-  .process-stage:last-child .process-stage-media {
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
   }
 
   .about-footer-grid {
@@ -547,33 +517,7 @@
   .about-story,
   .about-gujarat,
   .about-future {
-    min-height: auto;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 44px 0 24px;
-  }
-
-  .about-split-container {
-    order: 1;
-    padding-bottom: 24px;
-  }
-
-  .about-split-visual {
-    position: relative;
-    order: 2;
-    width: 100%;
-    height: 300px;
-  }
-
-  .about-visual-fade {
-    background: linear-gradient(
-      180deg,
-      #FDFCF8 0%,
-      rgba(253, 252, 248, 0.35) 18%,
-      rgba(253, 252, 248, 0) 40%,
-      rgba(253, 252, 248, 0) 75%,
-      #FDFCF8 100%
-    );
+    padding: 36px 0 24px;
   }
 
   .about-copy-col,

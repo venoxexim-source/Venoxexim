@@ -4,19 +4,7 @@
 <main id="mainContent" class="about-main">
   <!-- SECTION 01 — Company Introduction -->
   <section class="about-band about-intro" aria-labelledby="about-intro-heading">
-    <div class="about-split-visual about-split-visual--hero" aria-hidden="true">
-      <img
-        src="<%= aboutImages.indianFarmer %>"
-        alt="Indian farmer standing confidently with folded arms in sunlit green agricultural farmland"
-        width="800"
-        height="520"
-        loading="eager"
-        fetchpriority="high"
-      >
-      <div class="about-visual-fade"></div>
-    </div>
-
-    <div class="container about-split-container">
+    <div class="container about-split-grid">
       <div class="about-copy-col">
         <h1 id="about-intro-heading" class="about-hero-title">
           Rooted in India,<br>
@@ -30,23 +18,24 @@
           VENOX EXIM is an agricultural export company based in Gujarat, India. Our purpose is to bring India's rich agricultural produce to international markets through responsible sourcing, a commitment to quality and meaningful business relationships.
         </p>
       </div>
+
+      <div class="about-media-box">
+        <img
+          src="<%= aboutImages.indianFarmer %>"
+          alt="Indian farmer standing confidently with folded arms in sunlit green agricultural farmland"
+          width="1448"
+          height="1086"
+          loading="eager"
+          fetchpriority="high"
+        >
+        <div class="about-media-fade" aria-hidden="true"></div>
+      </div>
     </div>
   </section>
 
   <!-- SECTION 02 — Our Story -->
   <section class="about-band about-story" aria-labelledby="about-story-heading">
-    <div class="about-split-visual" aria-hidden="true">
-      <img
-        src="<%= aboutImages.ourStory %>"
-        alt="Farmers and agricultural business professionals discussing fresh produce at an Indian agricultural marketplace"
-        width="800"
-        height="520"
-        loading="lazy"
-      >
-      <div class="about-visual-fade"></div>
-    </div>
-
-    <div class="container about-split-container">
+    <div class="container about-split-grid">
       <div class="about-copy-col">
         <h2 id="about-story-heading" class="about-section-title">
           A Vision Born<br>
@@ -59,23 +48,23 @@
           VENOX EXIM was founded with a vision to connect India's agricultural potential with global demand. Our journey is driven by a passion for international trade, a respect for Indian agriculture and a commitment to building lasting business relationships.
         </p>
       </div>
+
+      <div class="about-media-box">
+        <img
+          src="<%= aboutImages.ourStory %>"
+          alt="Farmers and agricultural business professionals discussing fresh produce at an Indian agricultural marketplace"
+          width="1448"
+          height="1086"
+          loading="lazy"
+        >
+        <div class="about-media-fade" aria-hidden="true"></div>
+      </div>
     </div>
   </section>
 
   <!-- SECTION 03 — Our Roots in Gujarat -->
   <section class="about-band about-gujarat" aria-labelledby="about-gujarat-heading">
-    <div class="about-split-visual" aria-hidden="true">
-      <img
-        src="<%= aboutImages.gujaratHeritage %>"
-        alt="Statue of Unity rising above green Gujarat farmland and traditional rural countryside"
-        width="800"
-        height="520"
-        loading="lazy"
-      >
-      <div class="about-visual-fade"></div>
-    </div>
-
-    <div class="container about-split-container">
+    <div class="container about-split-grid">
       <div class="about-copy-col">
         <h2 id="about-gujarat-heading" class="about-section-title">
           From the Heart of<br>
@@ -87,6 +76,17 @@
         <p class="about-body">
           Rooted in the agricultural heritage of Gujarat and Saurashtra, we recognize the dedication of Indian farmers and the richness of our land. Our aim is to bring the value of Indian agricultural produce to markets across the world.
         </p>
+      </div>
+
+      <div class="about-media-box">
+        <img
+          src="<%= aboutImages.gujaratHeritage %>"
+          alt="Statue of Unity rising above green Gujarat farmland and traditional rural countryside"
+          width="1448"
+          height="1086"
+          loading="lazy"
+        >
+        <div class="about-media-fade" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -200,18 +200,7 @@
 
   <!-- SECTION 06 — Our Global Future -->
   <section class="about-band about-future" aria-labelledby="about-future-heading">
-    <div class="about-split-visual" aria-hidden="true">
-      <img
-        src="<%= aboutImages.globalFuture %>"
-        alt="International trade exhibition environment featuring globe, international flags, and world map"
-        width="800"
-        height="520"
-        loading="lazy"
-      >
-      <div class="about-visual-fade"></div>
-    </div>
-
-    <div class="container about-split-container">
+    <div class="container about-split-grid">
       <div class="about-copy-col">
         <h2 id="about-future-heading" class="about-section-title">
           Building Our<br>
@@ -223,6 +212,17 @@
         <p class="about-body">
           Our journey is focused on understanding global markets, developing supplier relationships, exploring new opportunities and building a strong foundation for international trade. We believe meaningful progress begins with consistent effort, learning and long-term commitment.
         </p>
+      </div>
+
+      <div class="about-media-box">
+        <img
+          src="<%= aboutImages.globalFuture %>"
+          alt="International trade exhibition environment featuring globe, international flags, and world map"
+          width="1448"
+          height="1086"
+          loading="lazy"
+        >
+        <div class="about-media-fade" aria-hidden="true"></div>
       </div>
     </div>
   </section>

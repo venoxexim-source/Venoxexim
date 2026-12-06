@@ -218,53 +218,27 @@
   color: var(--brown-heading);
 }
 
-/* Section 04 Distribution Partnership (Soft Edge-Blended Warehouse Photo Right) */
-.gp-distribution {
-  min-height: 580px;
-  display: flex;
-  align-items: center;
-}
-
-.gp-dist-visual {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 55%;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.gp-dist-visual img {
+/* Section 04 Distribution Partnership (Centered, Uncropped Warehouse Photo Right) */
+.gp-dist-media-box {
+  position: relative;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.gp-dist-media-box img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .gp-dist-fade {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background:
-    linear-gradient(
-      90deg,
-      #FDFCF8 0%,
-      #FDFCF8 14%,
-      rgba(253, 252, 248, 0.88) 32%,
-      rgba(253, 252, 248, 0.35) 54%,
-      rgba(253, 252, 248, 0) 76%
-    ),
-    linear-gradient(
-      180deg,
-      #FDFCF8 0%,
-      rgba(253, 252, 248, 0) 16%,
-      rgba(253, 252, 248, 0) 84%,
-      #FDFCF8 100%
-    );
-}
-
-.gp-dist-container {
-  position: relative;
-  z-index: 2;
+    linear-gradient(90deg, #FDFCF8 0%, rgba(253, 252, 248, 0.38) 7%, rgba(253, 252, 248, 0) 18%, rgba(253, 252, 248, 0) 84%, rgba(253, 252, 248, 0.45) 95%, #FDFCF8 100%),
+    linear-gradient(180deg, #FDFCF8 0%, rgba(253, 252, 248, 0.3) 6%, rgba(253, 252, 248, 0) 16%, rgba(253, 252, 248, 0) 84%, rgba(253, 252, 248, 0.4) 95%, #FDFCF8 100%);
 }
 
 .gp-copy-col--dist {
@@ -509,36 +483,6 @@
   .gp-copy-col,
   .gp-copy-col--dist {
     max-width: 100%;
-  }
-
-  .gp-distribution {
-    min-height: auto;
-    flex-direction: column;
-    align-items: stretch;
-    padding-bottom: 24px;
-  }
-
-  .gp-dist-container {
-    order: 1;
-    padding-bottom: 24px;
-  }
-
-  .gp-dist-visual {
-    position: relative;
-    order: 2;
-    width: 100%;
-    height: 320px;
-  }
-
-  .gp-dist-fade {
-    background: linear-gradient(
-      180deg,
-      #FDFCF8 0%,
-      rgba(253, 252, 248, 0.35) 18%,
-      rgba(253, 252, 248, 0) 40%,
-      rgba(253, 252, 248, 0) 76%,
-      #FDFCF8 100%
-    );
   }
 
   .about-footer-grid {
