@@ -146,9 +146,20 @@
     </div>
   </section>
 
-  <!-- SECTION 04 — Global Distribution Partnership (Content Left, Softly Blended Warehouse Photo Right) -->
+  <!-- SECTION 04 — Global Distribution Partnership (Content Left, Larger Softly Blended Warehouse Photo Right) -->
   <section class="gp-band gp-distribution" aria-labelledby="gp-dist-heading">
-    <div class="container gp-grid gp-grid--balanced">
+    <div class="gp-dist-visual" aria-hidden="true">
+      <img
+        src="<%= gpImages.distributionPartner %>"
+        alt="Confident distribution executive holding tablet in modern export warehouse with pallet storage racks"
+        width="1672"
+        height="941"
+        loading="lazy"
+      >
+      <div class="gp-dist-fade"></div>
+    </div>
+
+    <div class="container gp-dist-container">
       <div class="gp-copy-col gp-copy-col--dist">
         <h2 id="gp-dist-heading" class="gp-section-title">
           Become Our Global<br>
@@ -187,19 +198,6 @@
           <a href="/contact-us?inquiryType=global-partnership" class="gp-pill-btn">
             Become Our Global Partner
           </a>
-        </div>
-      </div>
-
-      <div class="gp-media-col">
-        <div class="gp-dist-media-box">
-          <img
-            src="<%= gpImages.distributionPartner %>"
-            alt="Confident distribution executive holding tablet in modern export warehouse with pallet storage racks"
-            width="1672"
-            height="941"
-            loading="lazy"
-          >
-          <div class="gp-dist-fade" aria-hidden="true"></div>
         </div>
       </div>
     </div>

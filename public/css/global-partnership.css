@@ -218,31 +218,58 @@
   color: var(--brown-heading);
 }
 
-/* Section 04 Distribution Partnership (Centered, Uncropped Warehouse Photo Right) */
-.gp-dist-media-box {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 6px;
+/* Section 04 Distribution Partnership (Larger Edge-Blended Warehouse Photo Right) */
+.gp-distribution {
+  min-height: 600px;
+  display: flex;
+  align-items: center;
 }
 
-.gp-dist-media-box img {
+.gp-dist-visual {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gp-dist-visual img {
   width: 100%;
-  height: auto;
-  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
 }
 
 .gp-dist-fade {
   position: absolute;
   inset: 0;
-  pointer-events: none;
   background:
-    linear-gradient(90deg, #FDFCF8 0%, rgba(253, 252, 248, 0.38) 7%, rgba(253, 252, 248, 0) 18%, rgba(253, 252, 248, 0) 84%, rgba(253, 252, 248, 0.45) 95%, #FDFCF8 100%),
-    linear-gradient(180deg, #FDFCF8 0%, rgba(253, 252, 248, 0.3) 6%, rgba(253, 252, 248, 0) 16%, rgba(253, 252, 248, 0) 84%, rgba(253, 252, 248, 0.4) 95%, #FDFCF8 100%);
+    linear-gradient(
+      90deg,
+      #FDFCF8 0%,
+      #FDFCF8 14%,
+      rgba(253, 252, 248, 0.88) 32%,
+      rgba(253, 252, 248, 0.34) 52%,
+      rgba(253, 252, 248, 0) 74%
+    ),
+    linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0) 14%,
+      rgba(253, 252, 248, 0) 86%,
+      #FDFCF8 100%
+    );
+}
+
+.gp-dist-container {
+  position: relative;
+  z-index: 2;
 }
 
 .gp-copy-col--dist {
-  max-width: 560px;
+  max-width: 550px;
 }
 
 .gp-dist-action {
@@ -483,6 +510,41 @@
   .gp-copy-col,
   .gp-copy-col--dist {
     max-width: 100%;
+  }
+
+  .gp-distribution {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 24px;
+  }
+
+  .gp-dist-container {
+    order: 1;
+    padding-bottom: 24px;
+  }
+
+  .gp-dist-visual {
+    position: relative;
+    order: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .gp-dist-visual img {
+    object-position: center center;
+  }
+
+  .gp-dist-fade {
+    background: linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0.35) 16%,
+      rgba(253, 252, 248, 0) 38%,
+      rgba(253, 252, 248, 0) 76%,
+      #FDFCF8 100%
+    );
   }
 
   .about-footer-grid {
