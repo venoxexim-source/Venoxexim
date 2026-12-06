@@ -2,6 +2,13 @@ const mongoose = require('mongoose');
 
 const inquirySchema = new mongoose.Schema(
   {
+    inquiryRef: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      index: true
+    },
     fullName: {
       type: String,
       required: true,
@@ -10,7 +17,7 @@ const inquirySchema = new mongoose.Schema(
     },
     companyName: {
       type: String,
-      required: true,
+      default: '',
       trim: true,
       maxlength: 160
     },
@@ -26,7 +33,8 @@ const inquirySchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      maxlength: 100
+      maxlength: 100,
+      index: true
     },
     phoneWhatsapp: {
       type: String,
@@ -34,21 +42,46 @@ const inquirySchema = new mongoose.Schema(
       trim: true,
       maxlength: 40
     },
-    product: {
+    inquiryType: {
       type: String,
-      required: true,
+      enum: ['General Inquiry', 'Product Inquiry', 'Global Partnership Inquiry'],
+      default: 'General Inquiry',
+      index: true
+    },
+    productSlug: {
+      type: String,
+      default: '',
       trim: true,
       maxlength: 140
     },
+    product: {
+      type: String,
+      default: '',
+      trim: true,
+      maxlength: 140,
+      index: true
+    },
+    productCategory: {
+      type: String,
+      default: '',
+      trim: true,
+      maxlength: 100
+    },
+    inquirySource: {
+      type: String,
+      default: 'contact-page',
+      trim: true,
+      maxlength: 80
+    },
     requiredQuantity: {
       type: String,
-      required: true,
+      default: '',
       trim: true,
       maxlength: 100
     },
     deliveryPort: {
       type: String,
-      required: true,
+      default: '',
       trim: true,
       maxlength: 140
     },
@@ -60,7 +93,7 @@ const inquirySchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['New', 'Reviewed', 'Quoted', 'Closed'],
+      enum: ['New', 'Contacted', 'In Discussion', 'Completed', 'Closed', 'Reviewed', 'Quoted'],
       default: 'New',
       index: true
     },
@@ -76,6 +109,20 @@ const inquirySchema = new mongoose.Schema(
     emailSent: {
       type: Boolean,
       default: false
+    },
+    emailStatus: {
+      type: String,
+      enum: ['Pending', 'Sent', 'Failed'],
+      default: 'Pending'
+    },
+    emailError: {
+      type: String,
+      default: '',
+      maxlength: 400
+    },
+    emailLastAttemptAt: {
+      type: Date,
+      default: null
     },
     ipHash: {
       type: String,

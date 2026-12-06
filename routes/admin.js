@@ -47,6 +47,7 @@ router.post('/admin/categories/:id/delete', requireAdmin, verifyCsrfToken, admin
 router.get('/admin/inquiries', requireAdmin, adminController.getInquiries);
 router.get('/admin/inquiries/export', requireAdmin, adminController.exportInquiriesCsv);
 router.post('/admin/inquiries/:id/status', requireAdmin, verifyCsrfToken, adminController.updateInquiryStatus);
+router.post('/admin/inquiries/:id/retry-email', requireAdmin, verifyCsrfToken, adminController.retryInquiryEmail);
 
 router.get('/admin/settings', requireAdmin, adminController.getSettings);
 router.post('/admin/settings', requireAdmin, verifyCsrfToken, adminController.updateSettings);

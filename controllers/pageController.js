@@ -5,6 +5,8 @@ const { getSiteSettings, DEFAULT_CATEGORIES } = require('../utils/defaultSetting
 const { resolveAboutImages } = require('../utils/aboutAssets');
 const { resolveWhyChooseImages } = require('../utils/whyChooseAssets');
 const { resolveGlobalPartnershipImages } = require('../utils/globalPartnershipAssets');
+const { resolveContactAssets, COUNTRIES } = require('../utils/contactAssets');
+const { resolveVerifiedProduct } = require('../utils/catalogLookup');
 
 function buildSeoLocals(settings, pageKey, pathUrl, overrides = {}) {
   const baseUrl = (process.env.BASE_URL || settings.websiteUrl || 'https://venoxexim.com').replace(/\/$/, '');
@@ -128,28 +130,60 @@ exports.getGlobalPartnership = async (req, res, next) => {
 exports.getContact = async (req, res, next) => {
   try {
     const settings = await getSiteSettings();
-    const seo = buildSeoLocals(settings, 'contact', '/contact-us');
-    const prefilledProduct = typeof req.query.product === 'string' ? req.query.product.trim().slice(0, 140) : '';
+    const seo = buildSeoLocals(settings, 'contact', '/contact-us', {
+      title: 'Contact Us | VENOX EXIM – Agricultural Export & Global Business Inquiries',
+      metaDescription:
+        'Contact VENOX EXIM, an Indian agricultural export company based in Surat, Gujarat, for product inquiries, international trade, distribution partnerships and global business opportunities.'
+    });
+
+    const rawType = String(req.query.inquiryType || '').toLowerCase().trim();
+    const verifiedProduct = await resolveVerifiedProduct(req.query.product);
+
+    let inquiryType = 'General Inquiry';
+    let inquirySource = 'contact-page';
+    let prepopulatedMessage = '';
+
+    if (rawType === 'global-partnership') {
+      inquiryType = 'Global Partnership Inquiry';
+      inquirySource = 'global-partnership-page';
+      prepopulatedMessage =
+        'I am interested in becoming a global distribution partner of VENOX EXIM. Please share further details regarding partnership opportunities and business collaboration.';
+    } else if (verifiedProduct) {
+      inquiryType = 'Product Inquiry';
+      inquirySource = 'product-catalogue';
+      prepopulatedMessage = `I am interested in importing ${verifiedProduct.name}. Please share product specifications, packaging options, minimum order quantity and quotation.`;
+    } else if (rawType === 'product') {
+      inquiryType = 'Product Inquiry';
+      inquirySource = 'product-catalogue';
+    }
 
     res.render('pages/contact', {
       ...seo,
       settings,
       activePage: 'contact',
       isHomepage: false,
-      prefilledProduct,
+      pageStylesheets: ['/css/contact.css'],
+      footerVariant: 'editorial-green',
+      footerBottomTagline: "From India's Farms to the World.",
+      contactAssets: resolveContactAssets(),
+      countries: COUNTRIES,
+      inquiryContext: {
+        inquiryType,
+        productSlug: verifiedProduct ? verifiedProduct.slug : '',
+        productName: verifiedProduct ? verifiedProduct.name : '',
+        productCategory: verifiedProduct ? verifiedProduct.categoryName : '',
+        inquirySource
+      },
       formData: {
         fullName: '',
-        companyName: '',
+        phoneWhatsapp: '',
         email: '',
         country: '',
-        phoneWhatsapp: '',
-        product: prefilledProduct,
-        requiredQuantity: '',
-        deliveryPort: '',
-        message: ''
+        message: prepopulatedMessage
       },
       errors: [],
-      successMessage: null
+      successMessage: null,
+      successRef: null
     });
   } catch (err) {
     next(err);

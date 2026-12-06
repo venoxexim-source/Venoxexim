@@ -1,141 +1,341 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
 
-<main id="mainContent" class="inner-main">
-  <section class="page-banner">
-    <div class="container">
-      <div class="eyebrow-inline">
-        <span class="eyebrow-rule" aria-hidden="true"></span>
-        <span class="eyebrow-text">INTERNATIONAL TRADE DESK</span>
-        <span class="eyebrow-rule" aria-hidden="true"></span>
+<main id="mainContent" class="contact-main">
+  <!-- SECTION 01 — Contact Us Hero -->
+  <section class="contact-hero" aria-labelledby="contact-hero-heading">
+    <div class="contact-hero-bg" aria-hidden="true">
+      <% if (contactAssets.heroLandscape) { %>
+        <img
+          src="<%= contactAssets.heroLandscape %>"
+          alt="Sunlit green Indian agricultural hills under soft morning light"
+          width="1920"
+          height="1440"
+          loading="eager"
+          fetchpriority="high"
+        >
+      <% } %>
+      <div class="contact-hero-sky-fade"></div>
+      <div class="contact-hero-sunlight"></div>
+    </div>
+
+    <% if (contactAssets.decorativeLeaves) { %>
+      <img
+        src="<%= contactAssets.decorativeLeaves %>"
+        alt=""
+        width="108"
+        height="142"
+        loading="eager"
+        class="contact-hero-leaves"
+        aria-hidden="true"
+      >
+    <% } %>
+
+    <div class="container contact-hero-container">
+      <div class="contact-hero-card">
+        <div class="contact-eyebrow">
+          <span class="contact-eyebrow-rule" aria-hidden="true"></span>
+          <span class="contact-eyebrow-text">CONTACT US</span>
+          <span class="contact-eyebrow-rule" aria-hidden="true"></span>
+        </div>
+
+        <h1 id="contact-hero-heading" class="contact-hero-title">
+          Connect With VENOX EXIM
+        </h1>
+        <p class="contact-hero-subtitle">
+          For Inquiries, Partnerships and Global Business Opportunities.
+        </p>
       </div>
-      <h1 class="page-title">Contact Us</h1>
-      <p class="page-lead">
-        Submit your bulk agricultural export requirements below. Our export team in Surat, Gujarat responds promptly with product specifications, packaging options, and trade terms.
-      </p>
     </div>
   </section>
 
-  <section class="contact-section">
-    <div class="container contact-grid">
-      <!-- Verified Corporate Contact Details -->
-      <aside class="contact-info-panel">
-        <h2 class="section-heading">Head Office — India</h2>
-        <p class="contact-company"><%= settings.companyName %></p>
-        <p class="contact-address"><%= settings.address %></p>
+  <!-- SECTION 02 — Company Contact Information (3 Cards) -->
+  <section class="contact-cards-section" aria-label="Company Contact Information">
+    <div class="container">
+      <div class="contact-cards-grid">
+        <!-- Card 01: Phone / WhatsApp -->
+        <article class="contact-info-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <img src="/images/contact/icons/phone.svg" alt="" width="24" height="24">
+          </div>
+          <div class="contact-card-divider" aria-hidden="true"></div>
+          <div class="contact-card-body">
+            <h2 class="contact-card-title">Phone / WhatsApp</h2>
+            <p class="contact-card-value">
+              <a href="tel:+919664781530" aria-label="Call VENOX EXIM at +91 96647 81530">+91 96647 81530</a>
+            </p>
+            <p class="contact-card-sublinks">
+              <a href="tel:+919664781530">Call</a>
+              <span aria-hidden="true">&middot;</span>
+              <a href="https://wa.me/919664781530" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+            </p>
+          </div>
+        </article>
 
-        <div class="contact-methods">
-          <div class="contact-method-row">
-            <span class="method-label">Email</span>
-            <a href="mailto:<%= settings.email %>" class="method-value"><%= settings.email %></a>
+        <!-- Card 02: Email Address -->
+        <article class="contact-info-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <img src="/images/contact/icons/email.svg" alt="" width="24" height="24">
           </div>
-          <div class="contact-method-row">
-            <span class="method-label">Telephone</span>
-            <a href="tel:<%= settings.phone.replace(/\s+/g, '') %>" class="method-value"><%= settings.phone %></a>
+          <div class="contact-card-divider" aria-hidden="true"></div>
+          <div class="contact-card-body">
+            <h2 class="contact-card-title">Email Address</h2>
+            <p class="contact-card-value">
+              <a href="mailto:<%= settings.email %>"><%= settings.email %></a>
+            </p>
           </div>
-          <div class="contact-method-row">
-            <span class="method-label">WhatsApp</span>
-            <a
-              href="https://wa.me/<%= settings.whatsapp.replace(/[^0-9]/g, '') %>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="method-value"
-            ><%= settings.whatsapp %></a>
+        </article>
+
+        <!-- Card 03: Registered Office -->
+        <article class="contact-info-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <img src="/images/contact/icons/location.svg" alt="" width="24" height="24">
+          </div>
+          <div class="contact-card-divider" aria-hidden="true"></div>
+          <div class="contact-card-body">
+            <h2 class="contact-card-title">Registered Office</h2>
+            <p class="contact-card-address">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=403%2C+4th+Floor%2C+Pavitraa+Point%2C+Near+Savliya+Circle%2C+Yogi+Chowk%2C+Surat+395010%2C+Gujarat%2C+India"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open VENOX EXIM Surat office address in Google Maps"
+              >
+                403, 4th Floor, Pavitraa Point,<br>
+                Near Savliya Circle, Yogi Chowk,<br>
+                Surat – 395010, Gujarat, India.
+              </a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03, 04, 05 — Send Us Message, Inquiry Form, Follow Us & Founder Portrait -->
+  <section class="contact-workspace-section" aria-labelledby="send-message-heading">
+    <img
+      src="<%= contactAssets.goldCurves %>"
+      alt=""
+      width="600"
+      height="240"
+      loading="lazy"
+      class="contact-gold-curves"
+      aria-hidden="true"
+    >
+
+    <div class="container contact-workspace-grid">
+      <!-- Left Side: Send Us Message + Inquiry Form + Follow Us -->
+      <div class="contact-form-column">
+        <div class="send-heading-row">
+          <h2 id="send-message-heading" class="send-heading">Send Us Message</h2>
+          <span class="send-heading-line" aria-hidden="true"></span>
+        </div>
+
+        <p class="send-intro">
+          We welcome inquiries, partnerships and global business opportunities. Share your details and our team will connect with you shortly.
+        </p>
+
+        <div class="contact-form-card">
+          <% if (successMessage) { %>
+            <div class="contact-alert contact-alert--success" role="status" id="contactAlertBox">
+              <p class="alert-main-text"><%= successMessage %></p>
+              <% if (successRef) { %>
+                <p class="alert-ref-text">Inquiry Reference: <strong><%= successRef %></strong></p>
+              <% } %>
+            </div>
+          <% } else if (errors && errors.length > 0) { %>
+            <div class="contact-alert contact-alert--error" role="alert" id="contactAlertBox">
+              <ul>
+                <% errors.forEach((err) => { %>
+                  <li><%= err %></li>
+                <% }); %>
+              </ul>
+            </div>
+          <% } else { %>
+            <div class="contact-alert" id="contactAlertBox" hidden></div>
+          <% } %>
+
+          <form action="/contact-us" method="POST" class="contact-inquiry-form" id="contactInquiryForm" novalidate>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="_renderedAt" id="_renderedAt" value="<%= Date.now() %>">
+            <input type="hidden" name="inquiryType" id="inquiryType" value="<%= inquiryContext.inquiryType %>">
+            <input type="hidden" name="productSlug" id="productSlug" value="<%= inquiryContext.productSlug %>">
+            <input type="hidden" name="inquirySource" id="inquirySource" value="<%= inquiryContext.inquirySource %>">
+
+            <!-- Honeypot field -->
+            <div class="hp-trap" aria-hidden="true">
+              <label for="website_url">Website</label>
+              <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- Row 01: Your Name + Phone/WhatsApp No. -->
+            <div class="contact-form-row">
+              <div class="input-icon-wrap">
+                <label for="fullName" class="sr-only">Your Name</label>
+                <span class="field-svg-icon" aria-hidden="true">
+                  <img src="/images/contact/icons/user.svg" alt="" width="18" height="18">
+                </span>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  required
+                  maxlength="120"
+                  autocomplete="name"
+                  value="<%= formData.fullName %>"
+                  placeholder="Your Name"
+                >
+              </div>
+
+              <div class="input-icon-wrap">
+                <label for="phoneWhatsapp" class="sr-only">Phone/WhatsApp No.</label>
+                <span class="field-svg-icon" aria-hidden="true">
+                  <img src="/images/contact/icons/whatsapp.svg" alt="" width="18" height="18">
+                </span>
+                <input
+                  type="tel"
+                  id="phoneWhatsapp"
+                  name="phoneWhatsapp"
+                  required
+                  maxlength="40"
+                  autocomplete="tel"
+                  value="<%= formData.phoneWhatsapp %>"
+                  placeholder="Phone/WhatsApp No."
+                >
+              </div>
+            </div>
+
+            <!-- Row 02: Your Email + Country -->
+            <div class="contact-form-row">
+              <div class="input-icon-wrap">
+                <label for="email" class="sr-only">Your Email</label>
+                <span class="field-svg-icon" aria-hidden="true">
+                  <img src="/images/contact/icons/email.svg" alt="" width="18" height="18">
+                </span>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  maxlength="160"
+                  autocomplete="email"
+                  value="<%= formData.email %>"
+                  placeholder="Your Email"
+                >
+              </div>
+
+              <div class="input-icon-wrap input-icon-wrap--select">
+                <label for="country" class="sr-only">Country</label>
+                <span class="field-svg-icon" aria-hidden="true">
+                  <img src="/images/contact/icons/location.svg" alt="" width="18" height="18">
+                </span>
+                <select id="country" name="country" required autocomplete="country-name">
+                  <option value="" <%= !formData.country ? 'selected' : '' %> disabled>Country</option>
+                  <% countries.forEach((countryName) => { %>
+                    <option value="<%= countryName %>" <%= formData.country === countryName ? 'selected' : '' %>><%= countryName %></option>
+                  <% }); %>
+                </select>
+              </div>
+            </div>
+
+            <!-- Row 03: Share your requirements -->
+            <div class="input-icon-wrap input-icon-wrap--textarea">
+              <label for="message" class="sr-only">Share your requirements</label>
+              <span class="field-svg-icon field-svg-icon--top" aria-hidden="true">
+                <img src="/images/contact/icons/message.svg" alt="" width="18" height="18">
+              </span>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                maxlength="2500"
+                placeholder="Share your requirements"
+              ><%= formData.message %></textarea>
+            </div>
+
+            <!-- Row 04: Submit Now -> -->
+            <button type="submit" class="contact-submit-btn" id="contactSubmitBtn">
+              <span id="contactSubmitLabel">Submit Now</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+
+            <p class="contact-privacy-note">
+              We use your details solely to respond to your business inquiry. Read our <a href="/privacy-policy">Privacy Policy</a>.
+            </p>
+          </form>
+        </div>
+
+        <!-- SECTION 05 — Follow Us (LinkedIn, Instagram, Facebook, YouTube, WhatsApp, Telegram — NO X/Twitter) -->
+        <div class="follow-us-block">
+          <div class="follow-heading-row">
+            <h2 class="follow-heading">Follow Us</h2>
+            <span class="follow-heading-line" aria-hidden="true"></span>
+            <div class="follow-icons" aria-label="VENOX EXIM Official Social Media Channels">
+              <% const socials = settings.socialLinks || {}; %>
+              <% if (socials.linkedin) { %>
+                <a href="<%= socials.linkedin %>" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="follow-icon-btn">
+                  <img src="/images/contact/icons/linkedin.svg" alt="" width="18" height="18">
+                </a>
+              <% } %>
+              <% if (socials.instagram) { %>
+                <a href="<%= socials.instagram %>" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="follow-icon-btn">
+                  <img src="/images/contact/icons/instagram.svg" alt="" width="18" height="18">
+                </a>
+              <% } %>
+              <% if (socials.facebook) { %>
+                <a href="<%= socials.facebook %>" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="follow-icon-btn">
+                  <img src="/images/contact/icons/facebook.svg" alt="" width="18" height="18">
+                </a>
+              <% } %>
+              <% if (socials.youtube) { %>
+                <a href="<%= socials.youtube %>" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="follow-icon-btn">
+                  <img src="/images/contact/icons/youtube.svg" alt="" width="18" height="18">
+                </a>
+              <% } %>
+              <a href="https://wa.me/919664781530" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" class="follow-icon-btn">
+                <img src="/images/contact/icons/whatsapp.svg" alt="" width="18" height="18">
+              </a>
+              <% if (socials.telegram) { %>
+                <a href="<%= socials.telegram %>" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram" class="follow-icon-btn">
+                  <img src="/images/contact/icons/telegram.svg" alt="" width="18" height="18">
+                </a>
+              <% } %>
+            </div>
           </div>
         </div>
-      </aside>
-
-      <!-- Buyer Inquiry Form -->
-      <div class="contact-form-panel">
-        <h2 class="section-heading">Buyer Inquiry Form</h2>
-
-        <% if (successMessage) { %>
-          <div class="alert alert-success" role="status" id="inquiryAlert">
-            <%= successMessage %>
-          </div>
-        <% } else if (errors && errors.length > 0) { %>
-          <div class="alert alert-error" role="alert" id="inquiryAlert">
-            <ul>
-              <% errors.forEach((err) => { %>
-                <li><%= err %></li>
-              <% }); %>
-            </ul>
-          </div>
-        <% } else { %>
-          <div class="alert" id="inquiryAlert" hidden></div>
-        <% } %>
-
-        <form action="/contact-us" method="POST" class="inquiry-form" id="buyerInquiryForm" novalidate>
-          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-          <input type="hidden" name="_renderedAt" id="_renderedAt" value="<%= Date.now() %>">
-
-          <!-- Honeypot field for spam protection -->
-          <div class="hp-field" aria-hidden="true">
-            <label for="website_url">Website</label>
-            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
-              <input type="text" id="fullName" name="fullName" required maxlength="120" value="<%= formData.fullName %>" placeholder="Your full name">
-            </div>
-
-            <div class="form-group">
-              <label for="companyName">Company Name <span aria-hidden="true">*</span></label>
-              <input type="text" id="companyName" name="companyName" required maxlength="160" value="<%= formData.companyName %>" placeholder="Registered business name">
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="email">Email Address <span aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email" required maxlength="160" value="<%= formData.email %>" placeholder="buyer@company.com">
-            </div>
-
-            <div class="form-group">
-              <label for="country">Country <span aria-hidden="true">*</span></label>
-              <input type="text" id="country" name="country" required maxlength="100" value="<%= formData.country %>" placeholder="Destination country">
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="phoneWhatsapp">Phone / WhatsApp Number <span aria-hidden="true">*</span></label>
-              <input type="tel" id="phoneWhatsapp" name="phoneWhatsapp" required maxlength="40" value="<%= formData.phoneWhatsapp %>" placeholder="+1 555 000 0000">
-            </div>
-
-            <div class="form-group">
-              <label for="product">Required Product <span aria-hidden="true">*</span></label>
-              <input type="text" id="product" name="product" required maxlength="140" value="<%= formData.product %>" placeholder="e.g., Whole Dried Red Chillies">
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="requiredQuantity">Required Quantity <span aria-hidden="true">*</span></label>
-              <input type="text" id="requiredQuantity" name="requiredQuantity" required maxlength="100" value="<%= formData.requiredQuantity %>" placeholder="e.g., 1 x 20ft FCL / 10 MT">
-            </div>
-
-            <div class="form-group">
-              <label for="deliveryPort">Delivery Port <span aria-hidden="true">*</span></label>
-              <input type="text" id="deliveryPort" name="deliveryPort" required maxlength="140" value="<%= formData.deliveryPort %>" placeholder="e.g., Jebel Ali / Rotterdam / Felixstowe">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="message">Message <span aria-hidden="true">*</span></label>
-            <textarea id="message" name="message" rows="5" required maxlength="2500" placeholder="Specify grade, packaging preference, Incoterms (FOB/CIF), or inspection requirements..."><%= formData.message %></textarea>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary" id="submitInquiryBtn">Submit Inquiry</button>
-            <button type="button" class="btn btn-outline" id="clearInquiryBtn">Clear</button>
-          </div>
-        </form>
       </div>
+
+      <!-- Right Side: Founder & CEO Portrait -->
+      <aside class="founder-column" aria-label="Founder and CEO">
+        <div class="founder-portrait-frame">
+          <% if (contactAssets.founderPortrait) { %>
+            <img
+              src="<%= contactAssets.founderPortrait %>"
+              alt="Jaydip Padashala — Founder & CEO of VENOX EXIM"
+              width="192"
+              height="228"
+              loading="lazy"
+            >
+          <% } else { %>
+            <p class="founder-portrait-missing">Original Founder &amp; CEO portrait asset pending upload.</p>
+          <% } %>
+        </div>
+
+        <div class="founder-caption">
+          <div class="founder-name-row">
+            <span class="founder-name-rule" aria-hidden="true"></span>
+            <h2 class="founder-name">Jaydip Padashala</h2>
+            <span class="founder-name-rule" aria-hidden="true"></span>
+          </div>
+          <p class="founder-role">Founder &amp; CEO</p>
+          <p class="founder-company">VENOX EXIM</p>
+        </div>
+      </aside>
     </div>
   </section>
 </main>
 
+<script src="/js/contact.js" defer></script>
 <%- include('../partials/footer') %>

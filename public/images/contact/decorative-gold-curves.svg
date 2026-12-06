@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldCurve" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8B584" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#C8B584" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#B99C5B" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 220 C220 215 440 165 595 25" stroke="url(#goldCurve)" stroke-width="1.4"/>
+  <path d="M90 232 C280 225 465 185 600 65" stroke="url(#goldCurve)" stroke-width="1"/>
+</svg>

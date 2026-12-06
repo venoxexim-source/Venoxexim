@@ -7,6 +7,7 @@ const SiteSetting = require('../models/SiteSetting');
 const { isDatabaseReady } = require('../config/database');
 const { getSiteSettings, DEFAULT_SETTINGS } = require('../utils/defaultSettings');
 const { slugify } = require('../utils/slugify');
+const { sendInquiryNotification } = require('../config/mail');
 
 exports.getLogin = (req, res) => {
   res.render('admin/login', {
@@ -271,27 +272,44 @@ exports.getInquiries = async (req, res, next) => {
   try {
     const dbReady = isDatabaseReady();
     const statusFilter = String(req.query.status || '').trim();
+    const inquiryTypeFilter = String(req.query.inquiryType || '').trim();
+    const countryFilter = String(req.query.country || '').trim();
+    const productFilter = String(req.query.product || '').trim();
     const searchQuery = String(req.query.q || '').trim();
 
     let inquiries = [];
+    let countriesList = [];
     if (dbReady) {
       const query = {};
-      if (['New', 'Reviewed', 'Quoted', 'Closed'].includes(statusFilter)) {
+      if (['New', 'Contacted', 'In Discussion', 'Completed', 'Closed', 'Reviewed', 'Quoted'].includes(statusFilter)) {
         query.status = statusFilter;
+      }
+      if (['General Inquiry', 'Product Inquiry', 'Global Partnership Inquiry'].includes(inquiryTypeFilter)) {
+        query.inquiryType = inquiryTypeFilter;
+      }
+      if (countryFilter) {
+        query.country = new RegExp(`^${countryFilter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i');
+      }
+      if (productFilter) {
+        query.product = new RegExp(productFilter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
       }
       if (searchQuery) {
         const escaped = searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const regex = new RegExp(escaped, 'i');
         query.$or = [
+          { inquiryRef: regex },
           { fullName: regex },
           { companyName: regex },
           { email: regex },
           { country: regex },
           { product: regex },
-          { deliveryPort: regex }
+          { message: regex }
         ];
       }
-      inquiries = await Inquiry.find(query).sort({ createdAt: -1 }).lean();
+      [inquiries, countriesList] = await Promise.all([
+        Inquiry.find(query).sort({ createdAt: -1 }).lean(),
+        Inquiry.distinct('country')
+      ]);
     }
 
     res.render('admin/inquiries', {
@@ -299,9 +317,14 @@ exports.getInquiries = async (req, res, next) => {
       activeTab: 'inquiries',
       dbReady,
       inquiries,
+      countriesList: countriesList.filter(Boolean).sort(),
       statusFilter,
+      inquiryTypeFilter,
+      countryFilter,
+      productFilter,
       searchQuery,
-      flash: req.query.msg || null
+      flash: req.query.msg || null,
+      error: req.query.err || null
     });
   } catch (err) {
     next(err);
@@ -311,7 +334,7 @@ exports.getInquiries = async (req, res, next) => {
 exports.updateInquiryStatus = async (req, res, next) => {
   try {
     const status = String(req.body.status || '').trim();
-    if (!['New', 'Reviewed', 'Quoted', 'Closed'].includes(status)) {
+    if (!['New', 'Contacted', 'In Discussion', 'Completed', 'Closed', 'Reviewed', 'Quoted'].includes(status)) {
       return res.redirect('/admin/inquiries');
     }
     await Inquiry.findByIdAndUpdate(req.params.id, {
@@ -319,6 +342,38 @@ exports.updateInquiryStatus = async (req, res, next) => {
       adminNotes: String(req.body.adminNotes || '').trim().slice(0, 2000)
     });
     res.redirect('/admin/inquiries?msg=Inquiry+status+updated');
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.retryInquiryEmail = async (req, res, next) => {
+  try {
+    const inquiry = await Inquiry.findById(req.params.id);
+    if (!inquiry) {
+      return res.redirect('/admin/inquiries?err=Inquiry+not+found');
+    }
+
+    inquiry.emailLastAttemptAt = new Date();
+    try {
+      const result = await sendInquiryNotification(inquiry);
+      if (result.sent) {
+        inquiry.emailSent = true;
+        inquiry.emailStatus = 'Sent';
+        inquiry.emailError = '';
+        await inquiry.save();
+        return res.redirect('/admin/inquiries?msg=Inquiry+notification+email+sent+successfully');
+      }
+      inquiry.emailStatus = 'Failed';
+      inquiry.emailError = result.reason || 'SMTP not configured';
+      await inquiry.save();
+      return res.redirect('/admin/inquiries?err=SMTP+is+not+configured+in+.env');
+    } catch (mailErr) {
+      inquiry.emailStatus = 'Failed';
+      inquiry.emailError = String(mailErr.message || 'Retry failed').slice(0, 350);
+      await inquiry.save();
+      return res.redirect(`/admin/inquiries?err=${encodeURIComponent(inquiry.emailError)}`);
+    }
   } catch (err) {
     next(err);
   }
@@ -335,30 +390,34 @@ exports.exportInquiriesCsv = async (req, res, next) => {
   try {
     const inquiries = await Inquiry.find().sort({ createdAt: -1 }).lean();
     const headers = [
+      'Reference',
       'Date',
+      'Inquiry Type',
       'Status',
+      'Email Status',
       'Full Name',
-      'Company Name',
+      'Phone / WhatsApp',
       'Email',
       'Country',
-      'Phone / WhatsApp',
-      'Product',
-      'Required Quantity',
-      'Delivery Port',
+      'Selected Product',
+      'Product Category',
+      'Source',
       'Message'
     ];
 
     const rows = inquiries.map((inq) => [
+      inq.inquiryRef || '',
       new Date(inq.createdAt).toISOString(),
+      inq.inquiryType || 'General Inquiry',
       inq.status,
+      inq.emailStatus || (inq.emailSent ? 'Sent' : 'Pending'),
       inq.fullName,
-      inq.companyName,
+      inq.phoneWhatsapp,
       inq.email,
       inq.country,
-      inq.phoneWhatsapp,
-      inq.product,
-      inq.requiredQuantity,
-      inq.deliveryPort,
+      inq.product || '',
+      inq.productCategory || '',
+      inq.inquirySource || '',
       inq.message
     ]);
 

@@ -6,13 +6,27 @@
 </div>
 
 <% if (flash) { %><div class="admin-alert admin-alert-success"><%= flash %></div><% } %>
+<% if (error) { %><div class="admin-alert admin-alert-error"><%= error %></div><% } %>
 
 <section class="admin-card">
   <form action="/admin/inquiries" method="GET" class="admin-filter-bar">
-    <input type="text" name="q" value="<%= searchQuery %>" placeholder="Search company, buyer, email, country, product, port...">
+    <input type="text" name="q" value="<%= searchQuery %>" placeholder="Search reference, buyer, email, product...">
+    <select name="inquiryType">
+      <option value="">All Inquiry Types</option>
+      <% ['General Inquiry', 'Product Inquiry', 'Global Partnership Inquiry'].forEach((t) => { %>
+        <option value="<%= t %>" <%= inquiryTypeFilter === t ? 'selected' : '' %>><%= t %></option>
+      <% }); %>
+    </select>
+    <select name="country">
+      <option value="">All Countries</option>
+      <% (countriesList || []).forEach((c) => { %>
+        <option value="<%= c %>" <%= countryFilter === c ? 'selected' : '' %>><%= c %></option>
+      <% }); %>
+    </select>
+    <input type="text" name="product" value="<%= productFilter %>" placeholder="Filter by product" style="max-width:180px;">
     <select name="status">
       <option value="">All Statuses</option>
-      <% ['New', 'Reviewed', 'Quoted', 'Closed'].forEach((st) => { %>
+      <% ['New', 'Contacted', 'In Discussion', 'Completed', 'Closed'].forEach((st) => { %>
         <option value="<%= st %>" <%= statusFilter === st ? 'selected' : '' %>><%= st %></option>
       <% }); %>
     </select>
@@ -29,38 +43,53 @@
       <table class="admin-table">
         <thead>
           <tr>
-            <th>Date &amp; Time</th>
-            <th>Buyer &amp; Company</th>
+            <th>Reference &amp; Date</th>
+            <th>Buyer &amp; Country</th>
             <th>Contact</th>
-            <th>Requirement</th>
-            <th>Message</th>
+            <th>Type &amp; Product</th>
+            <th>Requirements</th>
+            <th>Email Delivery</th>
             <th>Status &amp; Notes</th>
           </tr>
         </thead>
         <tbody>
           <% inquiries.forEach((inq) => { %>
             <tr>
-              <td><%= new Date(inq.createdAt).toLocaleString('en-GB') %></td>
               <td>
-                <strong><%= inq.companyName %></strong><br>
-                <%= inq.fullName %><br>
-                <small><%= inq.country %></small>
+                <strong><%= inq.inquiryRef || 'N/A' %></strong><br>
+                <small><%= new Date(inq.createdAt).toLocaleString('en-GB') %></small>
+              </td>
+              <td>
+                <strong><%= inq.fullName %></strong><br>
+                <%= inq.country %>
+                <% if (inq.companyName) { %><br><small><%= inq.companyName %></small><% } %>
               </td>
               <td>
                 <a href="mailto:<%= inq.email %>"><%= inq.email %></a><br>
                 <small><%= inq.phoneWhatsapp %></small>
               </td>
               <td>
-                <strong><%= inq.product %></strong><br>
-                Qty: <%= inq.requiredQuantity %><br>
-                Port: <%= inq.deliveryPort %>
+                <span class="status-pill status-reviewed"><%= inq.inquiryType || 'General Inquiry' %></span><br>
+                <% if (inq.product) { %><strong><%= inq.product %></strong><% } %>
+                <% if (inq.productCategory) { %><br><small><%= inq.productCategory %></small><% } %>
               </td>
               <td style="max-width:260px; white-space:pre-line;"><%= inq.message %></td>
+              <td>
+                <span class="status-pill <%= inq.emailStatus === 'Sent' ? 'status-new' : 'status-quoted' %>">
+                  <%= inq.emailStatus || (inq.emailSent ? 'Sent' : 'Pending') %>
+                </span>
+                <% if (inq.emailStatus !== 'Sent') { %>
+                  <form action="/admin/inquiries/<%= inq._id %>/retry-email" method="POST" style="margin-top:6px;">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button type="submit" class="btn-admin-secondary">Retry Email</button>
+                  </form>
+                <% } %>
+              </td>
               <td>
                 <form action="/admin/inquiries/<%= inq._id %>/status" method="POST" class="inline-edit-form">
                   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <select name="status">
-                    <% ['New', 'Reviewed', 'Quoted', 'Closed'].forEach((st) => { %>
+                    <% ['New', 'Contacted', 'In Discussion', 'Completed', 'Closed'].forEach((st) => { %>
                       <option value="<%= st %>" <%= inq.status === st ? 'selected' : '' %>><%= st %></option>
                     <% }); %>
                   </select>

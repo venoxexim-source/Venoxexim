@@ -80,10 +80,27 @@ test('Express routes render approved Homepage, B2B catalogue, and SEO endpoints'
   assert.equal(spices.status, 200);
   assert.match(spices.body, /Spices/);
 
-  const contact = await requestUrl(server, '/contact-us?product=Cumin%20Seeds');
+  const contact = await requestUrl(server, '/contact-us');
   assert.equal(contact.status, 200);
-  assert.match(contact.body, /value="Cumin Seeds"/);
-  assert.match(contact.body, /info@venoxexim\.com/);
+  assert.match(contact.body, /Contact Us \| VENOX EXIM – Agricultural Export &amp; Global Business Inquiries/);
+  assert.match(contact.body, /Connect With VENOX EXIM/);
+  assert.match(contact.body, /tel:\+919664781530/);
+  assert.match(contact.body, /https:\/\/wa\.me\/919664781530/);
+  assert.match(contact.body, /mailto:info@venoxexim\.com/);
+  assert.match(contact.body, /https:\/\/www\.google\.com\/maps\/search\/\?api=1/);
+  assert.match(contact.body, /Jaydip Padashala/);
+  assert.match(contact.body, /Founder &amp; CEO/);
+  assert.match(contact.body, /\/css\/contact\.css/);
+  assert.match(contact.body, /\/js\/contact\.js/);
+  assert.equal(/twitter\.svg|x\.svg/i.test(contact.body), false);
+
+  const contactProduct = await requestUrl(server, '/contact-us?product=whole-dried-red-chillies&inquiryType=product');
+  assert.equal(contactProduct.status, 200);
+  assert.match(contactProduct.body, /I am interested in importing Whole Dried Red Chillies\./);
+
+  const contactPartner = await requestUrl(server, '/contact-us?inquiryType=global-partnership');
+  assert.equal(contactPartner.status, 200);
+  assert.match(contactPartner.body, /I am interested in becoming a global distribution partner of VENOX EXIM\./);
 
   const about = await requestUrl(server, '/about-us');
   assert.equal(about.status, 200);
