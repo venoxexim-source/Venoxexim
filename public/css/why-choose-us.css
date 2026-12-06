@@ -572,6 +572,15 @@
 }
 
 @media (max-width: 480px) {
+  .why-eyebrow-rule {
+    width: 18px;
+  }
+
+  .why-eyebrow-text {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+
   .why-highlights-grid {
     grid-template-columns: 1fr;
     gap: 14px;

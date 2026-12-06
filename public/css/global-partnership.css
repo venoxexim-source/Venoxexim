@@ -546,6 +546,15 @@
 }
 
 @media (max-width: 480px) {
+  .gp-eyebrow-rule {
+    width: 20px;
+  }
+
+  .gp-eyebrow-text {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+
   .gp-pill-btn,
   .editorial-cta-buttons .editorial-btn {
     width: 100%;

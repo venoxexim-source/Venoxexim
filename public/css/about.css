@@ -511,6 +511,12 @@
     gap: 24px 16px;
   }
 
+  .process-stage:first-child .process-stage-media,
+  .process-stage:last-child .process-stage-media {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  }
+
   .about-footer-grid {
     grid-template-columns: 1fr 1fr;
   }
