@@ -1,0 +1,90 @@
+<header class="site-header <%= isHomepage ? 'site-header--transparent' : 'site-header--solid' %>" id="siteHeader">
+  <div class="container header-inner">
+    <a href="/" class="brand-logo" aria-label="VENOX EXIM Home">
+      <img
+        src="/images/venox-exim-logo.png"
+        alt="VENOX EXIM — Indian Agricultural Exports"
+        width="285"
+        height="98"
+        loading="eager"
+      >
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary Navigation">
+      <ul class="nav-list">
+        <li>
+          <a href="/" class="nav-link <%= activePage === 'home' ? 'is-active' : '' %>" data-i18n="nav.home">Home</a>
+        </li>
+        <li>
+          <a href="/about-us" class="nav-link <%= activePage === 'about' ? 'is-active' : '' %>" data-i18n="nav.about">About Us</a>
+        </li>
+        <li>
+          <a href="/products" class="nav-link <%= activePage === 'products' ? 'is-active' : '' %>" data-i18n="nav.products">Product</a>
+        </li>
+        <li>
+          <a href="/why-choose-us" class="nav-link <%= activePage === 'why-choose-us' ? 'is-active' : '' %>" data-i18n="nav.why">Why Choose Us</a>
+        </li>
+        <li>
+          <a href="/global-partnership" class="nav-link <%= activePage === 'global-partnership' ? 'is-active' : '' %>" data-i18n="nav.partnership">Global Partnership</a>
+        </li>
+        <li>
+          <a href="/contact-us" class="nav-link <%= activePage === 'contact' ? 'is-active' : '' %>" data-i18n="nav.contact">Contact Us</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-selector" id="langSelector">
+        <button
+          type="button"
+          class="lang-toggle"
+          id="langToggleBtn"
+          aria-label="Select Global Language"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M2.5 12h19"></path>
+            <path d="M12 2.5a14.5 14.5 0 0 1 0 19"></path>
+            <path d="M12 2.5a14.5 14.5 0 0 0 0 19"></path>
+            <path d="M4.8 7.5h14.4"></path>
+            <path d="M4.8 16.5h14.4"></path>
+          </svg>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu" aria-label="Language options">
+          <button type="button" class="lang-option is-selected" data-lang="en" role="menuitem">English (EN)</button>
+          <button type="button" class="lang-option" data-lang="ar" role="menuitem">العربية (AR)</button>
+          <button type="button" class="lang-option" data-lang="fr" role="menuitem">Français (FR)</button>
+          <button type="button" class="lang-option" data-lang="es" role="menuitem">Español (ES)</button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-label="Toggle Navigation Menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <nav aria-label="Mobile Navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="/" class="mobile-nav-link <%= activePage === 'home' ? 'is-active' : '' %>">Home</a></li>
+        <li><a href="/about-us" class="mobile-nav-link <%= activePage === 'about' ? 'is-active' : '' %>">About Us</a></li>
+        <li><a href="/products" class="mobile-nav-link <%= activePage === 'products' ? 'is-active' : '' %>">Product</a></li>
+        <li><a href="/why-choose-us" class="mobile-nav-link <%= activePage === 'why-choose-us' ? 'is-active' : '' %>">Why Choose Us</a></li>
+        <li><a href="/global-partnership" class="mobile-nav-link <%= activePage === 'global-partnership' ? 'is-active' : '' %>">Global Partnership</a></li>
+        <li><a href="/contact-us" class="mobile-nav-link <%= activePage === 'contact' ? 'is-active' : '' %>">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

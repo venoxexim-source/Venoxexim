@@ -1,0 +1,141 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="mainContent" class="inner-main">
+  <section class="page-banner">
+    <div class="container">
+      <div class="eyebrow-inline">
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span class="eyebrow-text">INTERNATIONAL TRADE DESK</span>
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+      </div>
+      <h1 class="page-title">Contact Us</h1>
+      <p class="page-lead">
+        Submit your bulk agricultural export requirements below. Our export team in Surat, Gujarat responds promptly with product specifications, packaging options, and trade terms.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container contact-grid">
+      <!-- Verified Corporate Contact Details -->
+      <aside class="contact-info-panel">
+        <h2 class="section-heading">Head Office — India</h2>
+        <p class="contact-company"><%= settings.companyName %></p>
+        <p class="contact-address"><%= settings.address %></p>
+
+        <div class="contact-methods">
+          <div class="contact-method-row">
+            <span class="method-label">Email</span>
+            <a href="mailto:<%= settings.email %>" class="method-value"><%= settings.email %></a>
+          </div>
+          <div class="contact-method-row">
+            <span class="method-label">Telephone</span>
+            <a href="tel:<%= settings.phone.replace(/\s+/g, '') %>" class="method-value"><%= settings.phone %></a>
+          </div>
+          <div class="contact-method-row">
+            <span class="method-label">WhatsApp</span>
+            <a
+              href="https://wa.me/<%= settings.whatsapp.replace(/[^0-9]/g, '') %>"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="method-value"
+            ><%= settings.whatsapp %></a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Buyer Inquiry Form -->
+      <div class="contact-form-panel">
+        <h2 class="section-heading">Buyer Inquiry Form</h2>
+
+        <% if (successMessage) { %>
+          <div class="alert alert-success" role="status" id="inquiryAlert">
+            <%= successMessage %>
+          </div>
+        <% } else if (errors && errors.length > 0) { %>
+          <div class="alert alert-error" role="alert" id="inquiryAlert">
+            <ul>
+              <% errors.forEach((err) => { %>
+                <li><%= err %></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% } else { %>
+          <div class="alert" id="inquiryAlert" hidden></div>
+        <% } %>
+
+        <form action="/contact-us" method="POST" class="inquiry-form" id="buyerInquiryForm" novalidate>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="_renderedAt" id="_renderedAt" value="<%= Date.now() %>">
+
+          <!-- Honeypot field for spam protection -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website_url">Website</label>
+            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="fullName" name="fullName" required maxlength="120" value="<%= formData.fullName %>" placeholder="Your full name">
+            </div>
+
+            <div class="form-group">
+              <label for="companyName">Company Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="companyName" name="companyName" required maxlength="160" value="<%= formData.companyName %>" placeholder="Registered business name">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="email">Email Address <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" required maxlength="160" value="<%= formData.email %>" placeholder="buyer@company.com">
+            </div>
+
+            <div class="form-group">
+              <label for="country">Country <span aria-hidden="true">*</span></label>
+              <input type="text" id="country" name="country" required maxlength="100" value="<%= formData.country %>" placeholder="Destination country">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="phoneWhatsapp">Phone / WhatsApp Number <span aria-hidden="true">*</span></label>
+              <input type="tel" id="phoneWhatsapp" name="phoneWhatsapp" required maxlength="40" value="<%= formData.phoneWhatsapp %>" placeholder="+1 555 000 0000">
+            </div>
+
+            <div class="form-group">
+              <label for="product">Required Product <span aria-hidden="true">*</span></label>
+              <input type="text" id="product" name="product" required maxlength="140" value="<%= formData.product %>" placeholder="e.g., Whole Dried Red Chillies">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="requiredQuantity">Required Quantity <span aria-hidden="true">*</span></label>
+              <input type="text" id="requiredQuantity" name="requiredQuantity" required maxlength="100" value="<%= formData.requiredQuantity %>" placeholder="e.g., 1 x 20ft FCL / 10 MT">
+            </div>
+
+            <div class="form-group">
+              <label for="deliveryPort">Delivery Port <span aria-hidden="true">*</span></label>
+              <input type="text" id="deliveryPort" name="deliveryPort" required maxlength="140" value="<%= formData.deliveryPort %>" placeholder="e.g., Jebel Ali / Rotterdam / Felixstowe">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="5" required maxlength="2500" placeholder="Specify grade, packaging preference, Incoterms (FOB/CIF), or inspection requirements..."><%= formData.message %></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitInquiryBtn">Submit Inquiry</button>
+            <button type="button" class="btn btn-outline" id="clearInquiryBtn">Clear</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

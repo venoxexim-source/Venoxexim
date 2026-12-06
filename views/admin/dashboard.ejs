@@ -1,0 +1,65 @@
+<%- include('./_layout_start') %>
+
+<h1 class="admin-page-title">Overview</h1>
+
+<% if (!dbReady) { %>
+  <div class="admin-alert admin-alert-warn">MongoDB is currently disconnected.</div>
+<% } %>
+
+<div class="admin-stats-grid">
+  <div class="admin-stat-card">
+    <span class="stat-label">Total Products</span>
+    <strong class="stat-value"><%= stats.productCount %></strong>
+  </div>
+  <div class="admin-stat-card">
+    <span class="stat-label">Categories</span>
+    <strong class="stat-value"><%= stats.categoryCount %></strong>
+  </div>
+  <div class="admin-stat-card">
+    <span class="stat-label">Total Inquiries</span>
+    <strong class="stat-value"><%= stats.inquiryCount %></strong>
+  </div>
+  <div class="admin-stat-card">
+    <span class="stat-label">New Inquiries</span>
+    <strong class="stat-value"><%= stats.newInquiryCount %></strong>
+  </div>
+</div>
+
+<section class="admin-card">
+  <div class="admin-card-head">
+    <h2>Recent Buyer Inquiries</h2>
+    <a href="/admin/inquiries" class="btn-admin-secondary">Manage All &rarr;</a>
+  </div>
+  <% if (recentInquiries.length === 0) { %>
+    <p class="admin-muted">No inquiries recorded yet.</p>
+  <% } else { %>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Company / Buyer</th>
+            <th>Country</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentInquiries.forEach((inq) => { %>
+            <tr>
+              <td><%= new Date(inq.createdAt).toLocaleDateString('en-GB') %></td>
+              <td><strong><%= inq.companyName %></strong><br><small><%= inq.fullName %></small></td>
+              <td><%= inq.country %></td>
+              <td><%= inq.product %></td>
+              <td><%= inq.requiredQuantity %></td>
+              <td><span class="status-pill status-<%= inq.status.toLowerCase() %>"><%= inq.status %></span></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('./_layout_end') %>

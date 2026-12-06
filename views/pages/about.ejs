@@ -1,0 +1,255 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="mainContent" class="about-main">
+  <!-- SECTION 01 — Company Introduction -->
+  <section class="about-band about-intro" aria-labelledby="about-intro-heading">
+    <div class="about-split-visual about-split-visual--hero" aria-hidden="true">
+      <img
+        src="<%= aboutImages.indianFarmer %>"
+        alt="Indian farmer standing confidently with folded arms in sunlit green agricultural farmland"
+        width="800"
+        height="520"
+        loading="eager"
+        fetchpriority="high"
+      >
+      <div class="about-visual-fade"></div>
+    </div>
+
+    <div class="container about-split-container">
+      <div class="about-copy-col">
+        <h1 id="about-intro-heading" class="about-hero-title">
+          Rooted in India,<br>
+          Connected to the <em class="about-italic">World.</em>
+        </h1>
+        <p class="about-subheading">
+          Connecting Indian Agriculture<br>
+          with Global Opportunities.
+        </p>
+        <p class="about-body">
+          VENOX EXIM is an agricultural export company based in Gujarat, India. Our purpose is to bring India's rich agricultural produce to international markets through responsible sourcing, a commitment to quality and meaningful business relationships.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02 — Our Story -->
+  <section class="about-band about-story" aria-labelledby="about-story-heading">
+    <div class="about-split-visual" aria-hidden="true">
+      <img
+        src="<%= aboutImages.ourStory %>"
+        alt="Farmers and agricultural business professionals discussing fresh produce at an Indian agricultural marketplace"
+        width="800"
+        height="520"
+        loading="lazy"
+      >
+      <div class="about-visual-fade"></div>
+    </div>
+
+    <div class="container about-split-container">
+      <div class="about-copy-col">
+        <h2 id="about-story-heading" class="about-section-title">
+          A Vision Born<br>
+          in <em class="about-italic">India.</em>
+        </h2>
+        <p class="about-subheading about-subheading--italic">
+          Inspired by Agriculture. Driven by Opportunity.
+        </p>
+        <p class="about-body">
+          VENOX EXIM was founded with a vision to connect India's agricultural potential with global demand. Our journey is driven by a passion for international trade, a respect for Indian agriculture and a commitment to building lasting business relationships.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03 — Our Roots in Gujarat -->
+  <section class="about-band about-gujarat" aria-labelledby="about-gujarat-heading">
+    <div class="about-split-visual" aria-hidden="true">
+      <img
+        src="<%= aboutImages.gujaratHeritage %>"
+        alt="Statue of Unity rising above green Gujarat farmland and traditional rural countryside"
+        width="800"
+        height="520"
+        loading="lazy"
+      >
+      <div class="about-visual-fade"></div>
+    </div>
+
+    <div class="container about-split-container">
+      <div class="about-copy-col">
+        <h2 id="about-gujarat-heading" class="about-section-title">
+          From the Heart of<br>
+          <em class="about-italic">Gujarat.</em>
+        </h2>
+        <p class="about-subheading about-subheading--italic">
+          Indian Soil. Indian Farmers. Global Opportunities.
+        </p>
+        <p class="about-body">
+          Rooted in the agricultural heritage of Gujarat and Saurashtra, we recognize the dedication of Indian farmers and the richness of our land. Our aim is to bring the value of Indian agricultural produce to markets across the world.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04 — Our Vision & Mission -->
+  <section class="about-band about-vision" aria-labelledby="about-vision-heading">
+    <div class="container about-vision-grid">
+      <div class="about-copy-col">
+        <h2 id="about-vision-heading" class="about-section-title">
+          Growing<br>
+          Beyond <em class="about-italic">Borders.</em>
+        </h2>
+
+        <div class="vision-block">
+          <h3 class="vision-label">
+            <span class="vision-leaf" aria-hidden="true">
+              <svg width="20" height="14" viewBox="0 0 24 16" fill="none">
+                <path d="M12 13 C6 12 3 8 4 4 C8.5 4.2 11.2 7.5 12 13 Z" fill="#546718"/>
+                <path d="M12 13 C18 12 21 8 20 4 C15.5 4.2 12.8 7.5 12 13 Z" fill="#637C04"/>
+              </svg>
+            </span>
+            Our Vision:
+          </h3>
+          <p class="about-body">
+            To become a trusted name in global agricultural trade, representing Indian produce with quality, integrity and reliability.
+          </p>
+        </div>
+
+        <div class="vision-block">
+          <h3 class="vision-label">
+            <span class="vision-leaf" aria-hidden="true">
+              <svg width="20" height="14" viewBox="0 0 24 16" fill="none">
+                <path d="M12 13 C6 12 3 8 4 4 C8.5 4.2 11.2 7.5 12 13 Z" fill="#546718"/>
+                <path d="M12 13 C18 12 21 8 20 4 C15.5 4.2 12.8 7.5 12 13 Z" fill="#637C04"/>
+              </svg>
+            </span>
+            Our Mission:
+          </h3>
+          <p class="about-body">
+            To connect Indian agricultural suppliers with international buyers through responsible sourcing, transparent communication and dependable export services.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-map-col">
+        <img
+          src="<%= aboutImages.globalVisionMap %>"
+          alt="Muted olive-green world map highlighting India with global agricultural trade connection lines"
+          width="900"
+          height="460"
+          loading="lazy"
+          class="about-world-map"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05 — How We Work (5-Stage Process) -->
+  <section class="about-band about-process" aria-labelledby="about-process-heading">
+    <div class="container about-process-head">
+      <h2 id="about-process-heading" class="about-section-title about-section-title--center">
+        From Sourcing to Shipment.<br>
+        <em class="about-italic">Care in Every Step.</em>
+      </h2>
+      <div class="about-center-leaf" aria-hidden="true">
+        <span class="about-leaf-rule"></span>
+        <svg width="28" height="16" viewBox="0 0 36 20" fill="none">
+          <path d="M18 17 C18 11 18 6 18 3" stroke="#546718" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M17.4 13.5 C10.8 12.2 6.8 7.5 8 3.2 C13 3.7 16.5 7.8 17.4 13.5 Z" fill="#546718"/>
+          <path d="M18.6 13.5 C25.2 12.2 29.2 7.5 28 3.2 C23 3.7 19.5 7.8 18.6 13.5 Z" fill="#637C04"/>
+        </svg>
+        <span class="about-leaf-rule"></span>
+      </div>
+    </div>
+
+    <div class="about-process-strip">
+      <% const steps = [
+        { num: '01.', title: 'Product Sourcing', img: aboutImages.productSourcing, alt: 'Indian farmer inspecting agricultural produce at harvest' },
+        { num: '02.', title: 'Quality Inspection', img: aboutImages.qualityInspection, alt: 'Agricultural quality inspection and laboratory testing' },
+        { num: '03.', title: 'Processing & Packaging', img: aboutImages.processingPackaging, alt: 'Hygienic agricultural processing and export packaging' },
+        { num: '04.', title: 'Documentation & Compliance', img: aboutImages.documentationCompliance, alt: 'International trade documentation and export compliance paperwork' },
+        { num: '05.', title: 'Shipment & Delivery', img: aboutImages.shipmentDelivery, alt: 'Cargo ship, shipping containers, and international port logistics' }
+      ]; %>
+      <div class="about-process-grid">
+        <% steps.forEach((step) => { %>
+          <article class="process-stage">
+            <div class="process-stage-media">
+              <img
+                src="<%= step.img %>"
+                alt="<%= step.alt %>"
+                width="420"
+                height="280"
+                loading="lazy"
+              >
+            </div>
+            <div class="process-stage-caption">
+              <span class="process-step-num"><%= step.num %></span>
+              <h3 class="process-step-title"><%= step.title %></h3>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="about-process-footnote">
+        Every stage is guided by attention to detail and customer requirements.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 06 — Our Global Future -->
+  <section class="about-band about-future" aria-labelledby="about-future-heading">
+    <div class="about-split-visual" aria-hidden="true">
+      <img
+        src="<%= aboutImages.globalFuture %>"
+        alt="International trade exhibition environment featuring globe, international flags, and world map"
+        width="800"
+        height="520"
+        loading="lazy"
+      >
+      <div class="about-visual-fade"></div>
+    </div>
+
+    <div class="container about-split-container">
+      <div class="about-copy-col">
+        <h2 id="about-future-heading" class="about-section-title">
+          Building Our<br>
+          Global <em class="about-italic">Future.</em>
+        </h2>
+        <p class="about-subheading about-subheading--italic">
+          Every Step Towards a Greater Tomorrow.
+        </p>
+        <p class="about-body">
+          Our journey is focused on understanding global markets, developing supplier relationships, exploring new opportunities and building a strong foundation for international trade. We believe meaningful progress begins with consistent effort, learning and long-term commitment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 07 — Contact CTA -->
+  <section class="about-band about-cta" aria-labelledby="about-cta-heading">
+    <div class="container about-cta-inner">
+      <p class="about-cta-eyebrow">CONTACT US</p>
+      <h2 id="about-cta-heading" class="about-cta-title">
+        Let's start<br>
+        <em class="about-cta-italic">a conversation.</em>
+      </h2>
+      <p class="about-cta-text">
+        Tell us about your product requirements, destination and preferred quantity.
+      </p>
+      <div class="about-cta-buttons">
+        <a href="/contact-us" class="about-btn about-btn-primary">
+          <span>Send Business Inquiry</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="/products" class="about-btn about-btn-secondary">
+          <span>Explore Products</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

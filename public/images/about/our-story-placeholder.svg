@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="Indian Agricultural Marketplace">
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#EBF0DF" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#F6F3E8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#FDFCF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="520" fill="#FDFCF8"/>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <g transform="translate(400,225)" fill="none" stroke="#6B8220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+    <path d="M0 32 L0 -18"/>
+    <path d="M0 -4 C-20 -10 -32 -26 -28 -40 C-12 -38 2 -24 0 -4 Z" fill="#6B8220" fill-opacity="0.14"/>
+    <path d="M0 -12 C20 -18 32 -34 28 -48 C12 -46 -2 -32 0 -12 Z" fill="#6B8220" fill-opacity="0.14"/>
+  </g>
+  <text x="400" y="295" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#24170F" opacity="0.82">Indian Agricultural Marketplace</text>
+  <text x="400" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#546718" letter-spacing="1" opacity="0.72">Place our-story.webp here</text>
+</svg>

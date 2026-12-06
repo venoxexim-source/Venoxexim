@@ -1,0 +1,133 @@
+<%- include('./_layout_start') %>
+
+<h1 class="admin-page-title">Website Content, Contact &amp; SEO</h1>
+
+<% if (flash) { %><div class="admin-alert admin-alert-success"><%= flash %></div><% } %>
+
+<form action="/admin/settings" method="POST" class="admin-settings-form">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <section class="admin-card">
+    <h2>Company Contact Information</h2>
+    <div class="admin-form-grid">
+      <div class="admin-field-full">
+        <label for="address">Office Address</label>
+        <input type="text" id="address" name="address" value="<%= settings.address %>">
+      </div>
+      <div class="admin-field">
+        <label for="email">Inquiry Email</label>
+        <input type="email" id="email" name="email" value="<%= settings.email %>">
+      </div>
+      <div class="admin-field">
+        <label for="phone">Telephone</label>
+        <input type="text" id="phone" name="phone" value="<%= settings.phone %>">
+      </div>
+      <div class="admin-field">
+        <label for="whatsapp">WhatsApp Number</label>
+        <input type="text" id="whatsapp" name="whatsapp" value="<%= settings.whatsapp %>">
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-card">
+    <h2>Verified Social Media URLs</h2>
+    <div class="admin-form-grid">
+      <div class="admin-field">
+        <label for="linkedin">LinkedIn URL</label>
+        <input type="url" id="linkedin" name="linkedin" value="<%= settings.socialLinks.linkedin %>" placeholder="https://www.linkedin.com/company/...">
+      </div>
+      <div class="admin-field">
+        <label for="instagram">Instagram URL</label>
+        <input type="url" id="instagram" name="instagram" value="<%= settings.socialLinks.instagram %>" placeholder="https://www.instagram.com/...">
+      </div>
+      <div class="admin-field">
+        <label for="facebook">Facebook URL</label>
+        <input type="url" id="facebook" name="facebook" value="<%= settings.socialLinks.facebook %>" placeholder="https://www.facebook.com/...">
+      </div>
+      <div class="admin-field">
+        <label for="youtube">YouTube URL</label>
+        <input type="url" id="youtube" name="youtube" value="<%= settings.socialLinks.youtube %>" placeholder="https://www.youtube.com/...">
+      </div>
+      <div class="admin-field">
+        <label for="socialWhatsapp">WhatsApp Link</label>
+        <input type="url" id="socialWhatsapp" name="socialWhatsapp" value="<%= settings.socialLinks.whatsapp %>">
+      </div>
+      <div class="admin-field">
+        <label for="telegram">Telegram URL</label>
+        <input type="url" id="telegram" name="telegram" value="<%= settings.socialLinks.telegram %>" placeholder="https://t.me/...">
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-card">
+    <h2>Homepage &amp; Editorial Content</h2>
+    <div class="admin-form-grid">
+      <div class="admin-field">
+        <label for="smallHeading">Hero Small Heading</label>
+        <input type="text" id="smallHeading" name="smallHeading" value="<%= settings.homeContent.smallHeading %>">
+      </div>
+      <div class="admin-field">
+        <label for="mainHeadingLine1">Hero Title Line 1</label>
+        <input type="text" id="mainHeadingLine1" name="mainHeadingLine1" value="<%= settings.homeContent.mainHeadingLine1 %>">
+      </div>
+      <div class="admin-field">
+        <label for="mainHeadingLine2Prefix">Hero Title Line 2 Prefix</label>
+        <input type="text" id="mainHeadingLine2Prefix" name="mainHeadingLine2Prefix" value="<%= settings.homeContent.mainHeadingLine2Prefix %>">
+      </div>
+      <div class="admin-field">
+        <label for="mainHeadingHighlight">Hero Italic Olive Highlight</label>
+        <input type="text" id="mainHeadingHighlight" name="mainHeadingHighlight" value="<%= settings.homeContent.mainHeadingHighlight %>">
+      </div>
+      <div class="admin-field-full">
+        <label for="supportingText">Hero Supporting Text</label>
+        <input type="text" id="supportingText" name="supportingText" value="<%= settings.homeContent.supportingText %>">
+      </div>
+      <div class="admin-field-full">
+        <label for="aboutIntro">About Us Intro</label>
+        <textarea id="aboutIntro" name="aboutIntro" rows="2"><%= settings.pageContent.aboutIntro %></textarea>
+      </div>
+      <div class="admin-field-full">
+        <label for="whyChooseIntro">Why Choose Us Intro</label>
+        <textarea id="whyChooseIntro" name="whyChooseIntro" rows="2"><%= settings.pageContent.whyChooseIntro %></textarea>
+      </div>
+      <div class="admin-field-full">
+        <label for="partnershipIntro">Global Partnership Intro</label>
+        <textarea id="partnershipIntro" name="partnershipIntro" rows="2"><%= settings.pageContent.partnershipIntro %></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-card">
+    <h2>SEO Meta Titles &amp; Descriptions</h2>
+    <div class="admin-form-grid">
+      <div class="admin-field">
+        <label for="homeTitle">Home Title</label>
+        <input type="text" id="homeTitle" name="homeTitle" value="<%= settings.seo.homeTitle %>">
+      </div>
+      <div class="admin-field">
+        <label for="homeDescription">Home Meta Description</label>
+        <input type="text" id="homeDescription" name="homeDescription" value="<%= settings.seo.homeDescription %>">
+      </div>
+      <div class="admin-field">
+        <label for="productsTitle">Products Title</label>
+        <input type="text" id="productsTitle" name="productsTitle" value="<%= settings.seo.productsTitle %>">
+      </div>
+      <div class="admin-field">
+        <label for="productsDescription">Products Meta Description</label>
+        <input type="text" id="productsDescription" name="productsDescription" value="<%= settings.seo.productsDescription %>">
+      </div>
+      <div class="admin-field">
+        <label for="contactTitle">Contact Title</label>
+        <input type="text" id="contactTitle" name="contactTitle" value="<%= settings.seo.contactTitle %>">
+      </div>
+      <div class="admin-field">
+        <label for="contactDescription">Contact Meta Description</label>
+        <input type="text" id="contactDescription" name="contactDescription" value="<%= settings.seo.contactDescription %>">
+      </div>
+    </div>
+  </section>
+
+  <button type="submit" class="btn-admin-primary">Save All Settings</button>
+</form>
+
+<%- include('./_layout_end') %>

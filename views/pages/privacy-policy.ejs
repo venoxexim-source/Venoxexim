@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="mainContent" class="inner-main">
+  <section class="page-banner">
+    <div class="container">
+      <div class="eyebrow-inline">
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span class="eyebrow-text">LEGAL &amp; DATA PROTECTION</span>
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+      </div>
+      <h1 class="page-title">Privacy Policy</h1>
+      <p class="page-lead">How <%= settings.companyName %> collects, uses, and safeguards B2B inquiry information.</p>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="container policy-content">
+      <h2>1. Information We Collect</h2>
+      <p>
+        When you submit a buyer inquiry on <strong>venoxexim.com</strong>, we collect only the business contact and trade details you provide: full name, company name, email address, country, phone/WhatsApp number, required product, quantity, delivery port, and message.
+      </p>
+
+      <h2>2. How We Use Your Information</h2>
+      <p>
+        Inquiry data is used strictly to evaluate your export request, prepare trade quotations, communicate regarding logistics or specifications, and maintain business correspondence. We do not sell or rent buyer data to third parties.
+      </p>
+
+      <h2>3. Data Security &amp; Retention</h2>
+      <p>
+        Inquiries are transmitted over encrypted connections and stored in access-controlled systems for legitimate commercial follow-up and regulatory record keeping.
+      </p>
+
+      <h2>4. Contact for Privacy Requests</h2>
+      <p>
+        To update or request deletion of your business inquiry records, contact us at <a href="mailto:<%= settings.email %>"><%= settings.email %></a> or write to <%= settings.address %>.
+      </p>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

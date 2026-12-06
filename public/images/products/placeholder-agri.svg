@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="VENOX EXIM Agricultural Export Product">
+  <rect width="800" height="600" fill="#F7F4EC"/>
+  <rect x="28" y="28" width="744" height="544" fill="none" stroke="#D8D2C2" stroke-width="2"/>
+  <g transform="translate(400,265)" fill="none" stroke="#546718" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 36 C0 10 0 -10 0 -30"/>
+    <path d="M0 -8 C-26 -14 -42 -36 -38 -56 C-16 -54 2 -34 0 -8 Z" fill="#546718" fill-opacity="0.12"/>
+    <path d="M0 -18 C26 -24 42 -46 38 -66 C16 -64 -2 -44 0 -18 Z" fill="#546718" fill-opacity="0.12"/>
+    <path d="M-24 36 L24 36"/>
+  </g>
+  <text x="400" y="360" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#24170F" letter-spacing="2">VENOX EXIM</text>
+  <text x="400" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#546718" letter-spacing="3">INDIAN AGRICULTURAL EXPORTS</text>
+</svg>

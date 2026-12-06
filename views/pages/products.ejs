@@ -1,0 +1,87 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="mainContent" class="inner-main">
+  <section class="page-banner">
+    <div class="container">
+      <div class="eyebrow-inline">
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span class="eyebrow-text">B2B EXPORT CATALOGUE</span>
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+      </div>
+      <h1 class="page-title">Indian Agricultural Export Products</h1>
+      <p class="page-lead">
+        Explore our export-grade commodities sourced across India for international importers, wholesalers, and food processors. Select any item to submit a direct trade inquiry.
+      </p>
+    </div>
+  </section>
+
+  <section class="catalog-section">
+    <div class="container">
+      <!-- Category Filter Navigation -->
+      <nav class="category-tabs" aria-label="Product Categories">
+        <a href="/products" class="category-tab <%= !activeCategory ? 'is-active' : '' %>">All Products</a>
+        <% categories.forEach((cat) => { %>
+          <a
+            href="/products/<%= cat.slug %>"
+            class="category-tab <%= activeCategory && activeCategory.slug === cat.slug ? 'is-active' : '' %>"
+          ><%= cat.name %></a>
+        <% }); %>
+      </nav>
+
+      <!-- Product Grid (Photo + English Product Name + Inquiry Now ONLY) -->
+      <% if (products && products.length > 0) { %>
+        <div class="products-grid">
+          <% products.forEach((product) => { %>
+            <article class="product-card">
+              <div class="product-image-wrap">
+                <img
+                  src="<%= product.image %>"
+                  alt="<%= product.altText || product.name %>"
+                  width="400"
+                  height="300"
+                  loading="lazy"
+                >
+              </div>
+              <div class="product-card-body">
+                <h2 class="product-name"><%= product.name %></h2>
+                <a
+                  href="/contact-us?product=<%= encodeURIComponent(product.name) %>"
+                  class="btn btn-primary btn-inquiry"
+                >
+                  Inquiry Now
+                </a>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+
+        <!-- Pagination (10 Products Per Page) -->
+        <% if (pagination.totalPages > 1) { %>
+          <nav class="pagination" aria-label="Catalogue Pagination">
+            <% if (pagination.currentPage > 1) { %>
+              <a href="?page=<%= pagination.currentPage - 1 %>" class="pagination-link">&larr; Previous</a>
+            <% } %>
+            <% for (let i = 1; i <= pagination.totalPages; i++) { %>
+              <a
+                href="?page=<%= i %>"
+                class="pagination-link <%= pagination.currentPage === i ? 'is-active' : '' %>"
+                aria-current="<%= pagination.currentPage === i ? 'page' : 'false' %>"
+              ><%= i %></a>
+            <% } %>
+            <% if (pagination.currentPage < pagination.totalPages) { %>
+              <a href="?page=<%= pagination.currentPage + 1 %>" class="pagination-link">Next &rarr;</a>
+            <% } %>
+          </nav>
+        <% } %>
+      <% } else { %>
+        <div class="empty-state">
+          <p>No export products are currently listed in this section. Please contact our export desk for custom sourcing requirements.</p>
+          <a href="/contact-us" class="btn btn-primary">Contact Export Desk</a>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

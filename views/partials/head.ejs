@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <meta name="description" content="<%= metaDescription %>">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="<%= canonicalUrl %>">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:site_name" content="VENOX EXIM">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= metaDescription %>">
+  <meta property="og:url" content="<%= canonicalUrl %>">
+  <meta property="og:image" content="<%= ogImage %>">
+
+  <!-- Twitter Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= title %>">
+  <meta name="twitter:description" content="<%= metaDescription %>">
+  <meta name="twitter:image" content="<%= ogImage %>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="/images/venox-exim-logo.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <% if (typeof pageStylesheets !== 'undefined' && Array.isArray(pageStylesheets)) { %>
+    <% pageStylesheets.forEach((href) => { %>
+      <link rel="stylesheet" href="<%= href %>">
+    <% }); %>
+  <% } %>
+
+  <!-- Organization Structured Data -->
+  <script type="application/ld+json">
+  <%- JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": settings.companyName || "VENOX EXIM",
+    "url": baseUrl,
+    "logo": `${baseUrl}/images/venox-exim-logo.png`,
+    "email": settings.email,
+    "telephone": settings.phone,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "403, 4th Floor, Pavitraa Point, Near Savliya Circle, Yogi Chowk",
+      "addressLocality": "Surat",
+      "addressRegion": "Gujarat",
+      "postalCode": "395010",
+      "addressCountry": "IN"
+    }
+  }) %>
+  </script>
+</head>
+<body class="<%= isHomepage ? 'page-home' : 'page-inner' %>">

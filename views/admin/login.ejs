@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/images/venox-exim-logo.png">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-login-body">
+  <div class="admin-login-card">
+    <div class="admin-login-logo">
+      <img src="/images/venox-exim-logo.png" alt="VENOX EXIM" width="210" height="72">
+    </div>
+    <h1>Admin Portal</h1>
+    <p class="admin-login-sub">Authorized VENOX EXIM Export Management</p>
+
+    <% if (!dbReady) { %>
+      <div class="admin-alert admin-alert-warn">
+        MongoDB is not connected. Configure <code>MONGODB_URI</code> and run <code>npm run seed</code> to initialize admin credentials.
+      </div>
+    <% } %>
+
+    <% if (error) { %>
+      <div class="admin-alert admin-alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/admin/login" method="POST" class="admin-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="admin-field">
+        <label for="email">Admin Email</label>
+        <input type="email" id="email" name="email" required autocomplete="username" placeholder="admin@venoxexim.com">
+      </div>
+      <div class="admin-field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter password">
+      </div>
+      <button type="submit" class="btn-admin-primary">Sign In</button>
+    </form>
+    <p class="admin-back-link"><a href="/">&larr; Return to venoxexim.com</a></p>
+  </div>
+</body>
+</html>

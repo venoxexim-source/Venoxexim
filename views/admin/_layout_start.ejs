@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/images/venox-exim-logo.png">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <img src="/images/venox-exim-logo.png" alt="VENOX EXIM" width="160" height="55">
+        <span class="admin-badge">Export Admin</span>
+      </div>
+      <nav class="admin-nav" aria-label="Admin Navigation">
+        <a href="/admin" class="<%= activeTab === 'dashboard' ? 'is-active' : '' %>">Dashboard</a>
+        <a href="/admin/products" class="<%= activeTab === 'products' ? 'is-active' : '' %>">Products</a>
+        <a href="/admin/categories" class="<%= activeTab === 'categories' ? 'is-active' : '' %>">Categories</a>
+        <a href="/admin/inquiries" class="<%= activeTab === 'inquiries' ? 'is-active' : '' %>">Buyer Inquiries</a>
+        <a href="/admin/settings" class="<%= activeTab === 'settings' ? 'is-active' : '' %>">Content, Contact &amp; SEO</a>
+        <a href="/" target="_blank" rel="noopener">View Website &rarr;</a>
+      </nav>
+      <form action="/admin/logout" method="POST" class="admin-logout-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="btn-admin-logout">Sign Out</button>
+      </form>
+    </aside>
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <span class="admin-user-label">Signed in as <strong><%= adminUser ? adminUser.email : 'Admin' %></strong></span>
+      </header>
+      <main class="admin-content">

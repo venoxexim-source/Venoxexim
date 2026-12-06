@@ -1,0 +1,22 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="mainContent" class="inner-main">
+  <section class="page-banner">
+    <div class="container">
+      <div class="eyebrow-inline">
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span class="eyebrow-text">ERROR <%= statusCode %></span>
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+      </div>
+      <h1 class="page-title"><%= heading %></h1>
+      <p class="page-lead"><%= message %></p>
+      <div class="editorial-cta">
+        <a href="/" class="btn btn-primary">Return Home &rarr;</a>
+        <a href="/products" class="btn btn-outline">Explore Products</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

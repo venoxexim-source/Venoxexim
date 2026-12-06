@@ -1,0 +1,100 @@
+<%- include('./_layout_start') %>
+
+<h1 class="admin-page-title">Manage Products</h1>
+
+<% if (flash) { %><div class="admin-alert admin-alert-success"><%= flash %></div><% } %>
+<% if (error) { %><div class="admin-alert admin-alert-error"><%= error %></div><% } %>
+
+<section class="admin-card">
+  <h2>Add New Export Product</h2>
+  <form action="/admin/products" method="POST" enctype="multipart/form-data" class="admin-form-grid">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="admin-field">
+      <label for="name">English Product Name *</label>
+      <input type="text" id="name" name="name" required placeholder="e.g., Guntur Sannam S4 Red Chilli">
+    </div>
+    <div class="admin-field">
+      <label for="categoryId">Category *</label>
+      <select id="categoryId" name="categoryId" required>
+        <option value="">Select Category</option>
+        <% categories.forEach((cat) => { %>
+          <option value="<%= cat._id %>"><%= cat.name %></option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="admin-field">
+      <label for="imageFile">Upload Product Photo (JPG/PNG/WebP/AVIF)</label>
+      <input type="file" id="imageFile" name="imageFile" accept=".jpg,.jpeg,.png,.webp,.avif">
+    </div>
+    <div class="admin-field">
+      <label for="imageUrl">Or Existing Image Path</label>
+      <input type="text" id="imageUrl" name="imageUrl" placeholder="/images/products/red-chillies.jpg">
+    </div>
+    <div class="admin-field">
+      <label for="altText">Image ALT Text (SEO)</label>
+      <input type="text" id="altText" name="altText" placeholder="Descriptive ALT text">
+    </div>
+    <div class="admin-field">
+      <label for="displayOrder">Display Order</label>
+      <input type="number" id="displayOrder" name="displayOrder" value="0">
+    </div>
+    <div class="admin-field-full">
+      <button type="submit" class="btn-admin-primary">Add Product</button>
+    </div>
+  </form>
+</section>
+
+<section class="admin-card">
+  <h2>Product Catalogue (<%= products.length %>)</h2>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Product Name &amp; Edit</th>
+          <th>Category</th>
+          <th>Order &amp; Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach((p) => { %>
+          <tr>
+            <td><img src="<%= p.image %>" alt="<%= p.name %>" class="admin-thumb"></td>
+            <td>
+              <form action="/admin/products/<%= p._id %>/update" method="POST" enctype="multipart/form-data" class="inline-edit-form">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="text" name="name" value="<%= p.name %>" required aria-label="Product name">
+                <input type="text" name="altText" value="<%= p.altText %>" placeholder="ALT text" aria-label="ALT text">
+                <input type="text" name="imageUrl" value="<%= p.image %>" placeholder="Image path" aria-label="Image path">
+                <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp,.avif" aria-label="Upload replacement image">
+            </td>
+            <td>
+                <select name="categoryId" required aria-label="Category">
+                  <% categories.forEach((cat) => { %>
+                    <option value="<%= cat._id %>" <%= p.category && p.category._id.toString() === cat._id.toString() ? 'selected' : '' %>><%= cat.name %></option>
+                  <% }); %>
+                </select>
+            </td>
+            <td>
+                <input type="number" name="displayOrder" value="<%= p.displayOrder %>" style="width:70px" aria-label="Display order">
+                <label class="checkbox-inline">
+                  <input type="checkbox" name="isActive" <%= p.isActive ? 'checked' : '' %>> Active
+                </label>
+            </td>
+            <td class="actions-cell">
+                <button type="submit" class="btn-admin-secondary">Save</button>
+              </form>
+              <form action="/admin/products/<%= p._id %>/delete" method="POST" onsubmit="return confirm('Delete this product?');">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="btn-admin-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('./_layout_end') %>

@@ -1,0 +1,208 @@
+const Category = require('../models/Category');
+const Product = require('../models/Product');
+const { isDatabaseReady } = require('../config/database');
+const { getSiteSettings, DEFAULT_CATEGORIES } = require('../utils/defaultSettings');
+const { resolveAboutImages } = require('../utils/aboutAssets');
+
+function buildSeoLocals(settings, pageKey, pathUrl, overrides = {}) {
+  const baseUrl = (process.env.BASE_URL || settings.websiteUrl || 'https://venoxexim.com').replace(/\/$/, '');
+  const titleMap = {
+    home: settings.seo.homeTitle,
+    about: settings.seo.aboutTitle,
+    products: settings.seo.productsTitle,
+    why: settings.seo.whyTitle,
+    partnership: settings.seo.partnershipTitle,
+    contact: settings.seo.contactTitle,
+    privacy: settings.seo.privacyTitle
+  };
+  const descMap = {
+    home: settings.seo.homeDescription,
+    about: settings.seo.aboutDescription,
+    products: settings.seo.productsDescription,
+    why: settings.seo.whyDescription,
+    partnership: settings.seo.partnershipDescription,
+    contact: settings.seo.contactDescription,
+    privacy: settings.seo.privacyDescription
+  };
+
+  return {
+    title: overrides.title || titleMap[pageKey] || 'VENOX EXIM | Indian Agricultural Exports',
+    metaDescription: overrides.metaDescription || descMap[pageKey] || settings.seo.homeDescription,
+    canonicalUrl: `${baseUrl}${pathUrl}`,
+    ogImage: `${baseUrl}/images/hero-spices.jpg`,
+    baseUrl
+  };
+}
+
+exports.getHome = async (req, res, next) => {
+  try {
+    const settings = await getSiteSettings();
+    const seo = buildSeoLocals(settings, 'home', '/');
+    res.render('pages/home', {
+      ...seo,
+      settings,
+      activePage: 'home',
+      isHomepage: true
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getAbout = async (req, res, next) => {
+  try {
+    const settings = await getSiteSettings();
+    const seo = buildSeoLocals(settings, 'about', '/about-us', {
+      title: 'About Us | VENOX EXIM – Indian Agricultural Export Company',
+      metaDescription:
+        'Learn about VENOX EXIM, a Gujarat-based Indian agricultural export company connecting Indian agricultural suppliers with international markets through responsible sourcing and dependable export services.'
+    });
+    const aboutImages = resolveAboutImages();
+    res.render('pages/about', {
+      ...seo,
+      settings,
+      activePage: 'about',
+      isHomepage: false,
+      pageStylesheets: ['/css/about.css'],
+      footerVariant: 'editorial-green',
+      aboutImages
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getWhyChooseUs = async (req, res, next) => {
+  try {
+    const settings = await getSiteSettings();
+    const seo = buildSeoLocals(settings, 'why', '/why-choose-us');
+    res.render('pages/why-choose-us', {
+      ...seo,
+      settings,
+      activePage: 'why-choose-us',
+      isHomepage: false
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getGlobalPartnership = async (req, res, next) => {
+  try {
+    const settings = await getSiteSettings();
+    const seo = buildSeoLocals(settings, 'partnership', '/global-partnership');
+    res.render('pages/global-partnership', {
+      ...seo,
+      settings,
+      activePage: 'global-partnership',
+      isHomepage: false
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getContact = async (req, res, next) => {
+  try {
+    const settings = await getSiteSettings();
+    const seo = buildSeoLocals(settings, 'contact', '/contact-us');
+    const prefilledProduct = typeof req.query.product === 'string' ? req.query.product.trim().slice(0, 140) : '';
+
+    res.render('pages/contact', {
+      ...seo,
+      settings,
+      activePage: 'contact',
+      isHomepage: false,
+      prefilledProduct,
+      formData: {
+        fullName: '',
+        companyName: '',
+        email: '',
+        country: '',
+        phoneWhatsapp: '',
+        product: prefilledProduct,
+        requiredQuantity: '',
+        deliveryPort: '',
+        message: ''
+      },
+      errors: [],
+      successMessage: null
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getPrivacyPolicy = async (req, res, next) => {
+  try {
+    const settings = await getSiteSettings();
+    const seo = buildSeoLocals(settings, 'privacy', '/privacy-policy');
+    res.render('pages/privacy-policy', {
+      ...seo,
+      settings,
+      activePage: '',
+      isHomepage: false
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getSitemapXml = async (req, res, next) => {
+  try {
+    const settings = await getSiteSettings();
+    const baseUrl = (process.env.BASE_URL || settings.websiteUrl || 'https://venoxexim.com').replace(/\/$/, '');
+    const staticPaths = [
+      '/',
+      '/about-us',
+      '/products',
+      '/why-choose-us',
+      '/global-partnership',
+      '/contact-us',
+      '/privacy-policy'
+    ];
+
+    let categories = DEFAULT_CATEGORIES;
+    if (isDatabaseReady()) {
+      const dbCategories = await Category.find({ isActive: true }).select('slug updatedAt').lean();
+      if (dbCategories.length > 0) {
+        categories = dbCategories;
+      }
+    }
+
+    const today = new Date().toISOString().split('T')[0];
+    const urls = [
+      ...staticPaths.map((p) => ({ loc: `${baseUrl}${p}`, lastmod: today, priority: p === '/' ? '1.0' : '0.8' })),
+      ...categories.map((c) => ({
+        loc: `${baseUrl}/products/${c.slug}`,
+        lastmod: c.updatedAt ? new Date(c.updatedAt).toISOString().split('T')[0] : today,
+        priority: '0.7'
+      }))
+    ];
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+      .map(
+        (u) =>
+          `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`
+      )
+      .join('\n')}\n</urlset>`;
+
+    res.type('application/xml').send(xml);
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getRobotsTxt = async (req, res) => {
+  const settings = await getSiteSettings();
+  const baseUrl = (process.env.BASE_URL || settings.websiteUrl || 'https://venoxexim.com').replace(/\/$/, '');
+  const content = [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /admin',
+    'Disallow: /api/',
+    `Sitemap: ${baseUrl}/sitemap.xml`
+  ].join('\n');
+
+  res.type('text/plain').send(content);
+};

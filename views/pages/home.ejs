@@ -1,0 +1,114 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="mainContent">
+  <!-- Hero Section (Master Approved Reference) -->
+  <section class="hero-section" aria-label="VENOX EXIM Indian Agricultural Exports">
+    <div class="hero-visual" aria-hidden="true">
+      <img
+        src="/images/hero-spices.jpg"
+        alt="Indian export spices including whole dried red chillies, coriander seeds, black pepper, green cardamom, turmeric powder, cinnamon, and star anise in wooden bowls and jute sacks"
+        class="hero-photo"
+        width="1376"
+        height="768"
+        loading="eager"
+        fetchpriority="high"
+      >
+      <div class="hero-ivory-blend"></div>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="eyebrow-text" data-i18n="hero.eyebrow"><%= settings.homeContent.smallHeading %></span>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-title-line" data-i18n="hero.line1"><%= settings.homeContent.mainHeadingLine1 %></span>
+          <span class="hero-title-line">
+            <span data-i18n="hero.line2Prefix"><%= settings.homeContent.mainHeadingLine2Prefix %></span>
+            <em class="hero-title-accent" data-i18n="hero.highlight"><%= settings.homeContent.mainHeadingHighlight %></em>
+          </span>
+        </h1>
+
+        <div class="hero-leaf-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg class="divider-leaf-svg" width="32" height="18" viewBox="0 0 36 20" fill="none">
+            <path d="M18 17 C18 11 18 6 18 3" stroke="#546718" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M17.4 13.5 C10.8 12.2 6.8 7.5 8 3.2 C13 3.7 16.5 7.8 17.4 13.5 Z" fill="#546718"/>
+            <path d="M18.6 13.5 C25.2 12.2 29.2 7.5 28 3.2 C23 3.7 19.5 7.8 18.6 13.5 Z" fill="#637C04"/>
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          <%= settings.homeContent.supportingText %>
+        </p>
+
+        <div class="hero-actions">
+          <a href="/products" class="btn btn-primary" data-i18n="hero.ctaPrimary">
+            <span><%= settings.homeContent.primaryCtaText %></span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="/contact-us" class="btn btn-outline" data-i18n="hero.ctaSecondary">
+            <%= settings.homeContent.secondaryCtaText %>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust & Business Highlights Strip -->
+  <section class="highlights-bar" aria-label="Key Export Strengths">
+    <div class="container highlights-grid">
+      <% const highlights = (settings.homeContent && settings.homeContent.highlights) || []; %>
+      <% highlights.forEach((item, index) => { %>
+        <div class="highlight-item">
+          <span class="highlight-icon" aria-hidden="true">
+            <% if (item.icon === 'leaf') { %>
+              <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 29C7 29 9 11 29 7C29 27 11 29 7 29Z"/>
+                <path d="M7 29L22 14"/>
+              </svg>
+            <% } else if (item.icon === 'handshake') { %>
+              <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15l5-5 6 4 4-3 5 3 8-5"/>
+                <path d="M4 15l6 9 4 2 6-5"/>
+                <path d="M32 14l-5 9-5 3-5-3"/>
+                <path d="M14 26l2 2c1 1 2.5 1 3.5 0l1.5-1.5"/>
+                <path d="M18 22l3 3"/>
+                <path d="M21 19l3 3"/>
+              </svg>
+            <% } else if (item.icon === 'truck') { %>
+              <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="10" width="19" height="14" rx="1.5"/>
+                <path d="M22 14h6l4 4v6h-10V14z"/>
+                <circle cx="9.5" cy="26.5" r="2.5"/>
+                <circle cx="27" cy="26.5" r="2.5"/>
+              </svg>
+            <% } else if (item.icon === 'shield') { %>
+              <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 4l11 4.5v8.5c0 7-4.7 12.2-11 14.5C11.7 29.2 7 24 7 17V8.5L18 4z"/>
+                <path d="M13 18.2l3.4 3.4 6.8-7.2"/>
+              </svg>
+            <% } else { %>
+              <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="18" r="13"/>
+                <path d="M5 18h26"/>
+                <path d="M18 5a19 19 0 0 1 0 26"/>
+                <path d="M18 5a19 19 0 0 0 0 26"/>
+                <path d="M8 11.5h20"/>
+                <path d="M8 24.5h20"/>
+              </svg>
+            <% } %>
+          </span>
+          <span class="highlight-text"><%= item.text %></span>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

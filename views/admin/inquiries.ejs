@@ -1,0 +1,79 @@
+<%- include('./_layout_start') %>
+
+<div class="admin-card-head">
+  <h1 class="admin-page-title">Buyer Inquiries</h1>
+  <a href="/admin/inquiries/export" class="btn-admin-primary">Export CSV</a>
+</div>
+
+<% if (flash) { %><div class="admin-alert admin-alert-success"><%= flash %></div><% } %>
+
+<section class="admin-card">
+  <form action="/admin/inquiries" method="GET" class="admin-filter-bar">
+    <input type="text" name="q" value="<%= searchQuery %>" placeholder="Search company, buyer, email, country, product, port...">
+    <select name="status">
+      <option value="">All Statuses</option>
+      <% ['New', 'Reviewed', 'Quoted', 'Closed'].forEach((st) => { %>
+        <option value="<%= st %>" <%= statusFilter === st ? 'selected' : '' %>><%= st %></option>
+      <% }); %>
+    </select>
+    <button type="submit" class="btn-admin-secondary">Filter</button>
+    <a href="/admin/inquiries" class="btn-admin-link">Reset</a>
+  </form>
+</section>
+
+<section class="admin-card">
+  <% if (inquiries.length === 0) { %>
+    <p class="admin-muted">No matching buyer inquiries found.</p>
+  <% } else { %>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Date &amp; Time</th>
+            <th>Buyer &amp; Company</th>
+            <th>Contact</th>
+            <th>Requirement</th>
+            <th>Message</th>
+            <th>Status &amp; Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% inquiries.forEach((inq) => { %>
+            <tr>
+              <td><%= new Date(inq.createdAt).toLocaleString('en-GB') %></td>
+              <td>
+                <strong><%= inq.companyName %></strong><br>
+                <%= inq.fullName %><br>
+                <small><%= inq.country %></small>
+              </td>
+              <td>
+                <a href="mailto:<%= inq.email %>"><%= inq.email %></a><br>
+                <small><%= inq.phoneWhatsapp %></small>
+              </td>
+              <td>
+                <strong><%= inq.product %></strong><br>
+                Qty: <%= inq.requiredQuantity %><br>
+                Port: <%= inq.deliveryPort %>
+              </td>
+              <td style="max-width:260px; white-space:pre-line;"><%= inq.message %></td>
+              <td>
+                <form action="/admin/inquiries/<%= inq._id %>/status" method="POST" class="inline-edit-form">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <select name="status">
+                    <% ['New', 'Reviewed', 'Quoted', 'Closed'].forEach((st) => { %>
+                      <option value="<%= st %>" <%= inq.status === st ? 'selected' : '' %>><%= st %></option>
+                    <% }); %>
+                  </select>
+                  <input type="text" name="adminNotes" value="<%= inq.adminNotes || '' %>" placeholder="Internal notes">
+                  <button type="submit" class="btn-admin-secondary">Update</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('./_layout_end') %>

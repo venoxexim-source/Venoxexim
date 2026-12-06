@@ -1,0 +1,583 @@
+/* ==========================================================================
+   VENOX EXIM — About Us Page Styles (Scoped Strictly to About Us)
+   Preserves seamless continuous ivory scroll and editorial layout
+   ========================================================================== */
+
+.about-main {
+  padding-top: var(--header-height);
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+}
+
+/* Continuous seamless bands */
+.about-band {
+  position: relative;
+  background-color: var(--bg-ivory);
+  overflow: hidden;
+}
+
+.about-intro,
+.about-story,
+.about-gujarat,
+.about-future {
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding: clamp(64px, 7vw, 112px) 0;
+}
+
+.about-intro {
+  padding-top: clamp(48px, 6vw, 88px);
+}
+
+.about-split-container {
+  position: relative;
+  z-index: 2;
+}
+
+.about-copy-col {
+  max-width: 560px;
+}
+
+/* Right-side seamlessly blended photography */
+.about-split-visual {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 60%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.about-split-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Multi-edge smooth ivory fade (no hard edges or visible joins) */
+.about-visual-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #FDFCF8 0%,
+      #FDFCF8 14%,
+      rgba(253, 252, 248, 0.88) 32%,
+      rgba(253, 252, 248, 0.35) 52%,
+      rgba(253, 252, 248, 0) 72%
+    ),
+    linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0) 18%,
+      rgba(253, 252, 248, 0) 82%,
+      #FDFCF8 100%
+    );
+}
+
+/* Typography matching approved About Us reference */
+.about-hero-title {
+  margin: 0 0 20px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(36px, 3.6vw, 56px);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--brown-heading);
+}
+
+.about-section-title {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(32px, 3.1vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--brown-heading);
+}
+
+.about-section-title--center {
+  text-align: center;
+}
+
+.about-italic {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--olive-italic);
+}
+
+.about-subheading {
+  margin: 0 0 18px;
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 1.45vw, 22px);
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--brown-heading);
+}
+
+.about-subheading--italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(17px, 1.3vw, 20px);
+  color: var(--olive-hover);
+}
+
+.about-body {
+  margin: 0;
+  max-width: 500px;
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: var(--text-charcoal);
+}
+
+/* ==========================================================================
+   Section 04 — Vision & Mission + World Map
+   ========================================================================== */
+
+.about-vision {
+  padding: clamp(64px, 7vw, 108px) 0;
+}
+
+.about-vision-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 500px) 1fr;
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.vision-block {
+  margin-top: 26px;
+}
+
+.vision-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--brown-heading);
+}
+
+.vision-leaf {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.about-map-col {
+  display: flex;
+  justify-content: center;
+}
+
+.about-world-map {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+}
+
+/* ==========================================================================
+   Section 05 — How We Work (5-Stage Continuous Process)
+   ========================================================================== */
+
+.about-process {
+  padding: clamp(64px, 7vw, 108px) 0;
+}
+
+.about-process-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.about-center-leaf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 260px;
+  margin: 18px auto 0;
+}
+
+.about-leaf-rule {
+  flex: 1;
+  height: 1px;
+  background-color: #D2CCB9;
+}
+
+.about-process-strip {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 48px);
+}
+
+.about-process-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+}
+
+.process-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.process-stage-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+}
+
+.process-stage:first-child .process-stage-media {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 16%, #000 100%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.process-stage:last-child .process-stage-media {
+  -webkit-mask-image:
+    linear-gradient(270deg, transparent 0%, #000 16%, #000 100%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.process-stage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.process-stage-caption {
+  padding: 18px 12px 6px;
+}
+
+.process-step-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--olive-primary);
+  margin-bottom: 4px;
+}
+
+.process-step-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--brown-heading);
+}
+
+.about-process-footnote {
+  margin: 34px auto 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Section 07 — Contact CTA
+   ========================================================================== */
+
+.about-cta {
+  padding: clamp(72px, 8vw, 128px) 0;
+  text-align: center;
+  background-color: var(--bg-ivory);
+}
+
+.about-cta-inner {
+  max-width: 680px;
+}
+
+.about-cta-eyebrow {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.about-cta-title {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(36px, 3.6vw, 56px);
+  line-height: 1.12;
+  color: #284B38;
+}
+
+.about-cta-italic {
+  font-style: italic;
+  font-weight: 500;
+  color: #8A7A58;
+}
+
+.about-cta-text {
+  margin: 0 auto 32px;
+  max-width: 520px;
+  font-size: 16.5px;
+  color: var(--text-muted);
+}
+
+.about-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 28px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.about-btn-primary {
+  background-color: #284B38;
+  border-color: #284B38;
+  color: var(--bg-ivory);
+}
+
+.about-btn-primary:hover {
+  background-color: #1F3C2D;
+  border-color: #1F3C2D;
+}
+
+.about-btn-secondary {
+  background-color: transparent;
+  border-color: #CFC8B4;
+  color: var(--brown-heading);
+}
+
+.about-btn-secondary:hover {
+  background-color: var(--bg-cream);
+  border-color: #284B38;
+}
+
+/* ==========================================================================
+   Section 08 — Approved About Us Deep-Green Footer
+   ========================================================================== */
+
+.about-footer {
+  background-color: #284B38;
+  color: rgba(253, 252, 248, 0.88);
+  padding-top: 64px;
+}
+
+.about-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr 1fr;
+  gap: 36px;
+  padding-bottom: 48px;
+}
+
+.about-footer-logo {
+  display: inline-block;
+  background-color: var(--bg-ivory);
+  padding: 8px 14px;
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+
+.about-footer-logo img {
+  height: 46px;
+  width: auto;
+}
+
+.about-footer-tagline {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(253, 252, 248, 0.78);
+}
+
+.about-footer-heading {
+  margin: 0 0 16px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.about-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14.5px;
+  color: rgba(253, 252, 248, 0.8);
+}
+
+.about-footer-links a:hover,
+.about-footer-cta-link:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.about-footer-meta {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  color: rgba(253, 252, 248, 0.82);
+}
+
+.about-footer-cta-link {
+  color: #FFFFFF;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(253, 252, 248, 0.45);
+  padding-bottom: 2px;
+}
+
+.about-footer-bottom {
+  border-top: 1px solid rgba(253, 252, 248, 0.14);
+  padding: 20px 0;
+  font-size: 13.5px;
+  color: rgba(253, 252, 248, 0.7);
+}
+
+.about-footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.about-footer-bottom p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1920, 1440, 1366, 1024, 768, 430, 390, 360)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .about-intro,
+  .about-story,
+  .about-gujarat,
+  .about-future {
+    min-height: 460px;
+  }
+
+  .about-split-visual {
+    width: 54%;
+  }
+
+  .about-vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-process-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 16px;
+  }
+
+  .about-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-intro,
+  .about-story,
+  .about-gujarat,
+  .about-future {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 44px 0 24px;
+  }
+
+  .about-split-container {
+    order: 1;
+    padding-bottom: 24px;
+  }
+
+  .about-split-visual {
+    position: relative;
+    order: 2;
+    width: 100%;
+    height: 300px;
+  }
+
+  .about-visual-fade {
+    background: linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0.35) 18%,
+      rgba(253, 252, 248, 0) 40%,
+      rgba(253, 252, 248, 0) 75%,
+      #FDFCF8 100%
+    );
+  }
+
+  .about-copy-col,
+  .about-body {
+    max-width: 100%;
+  }
+
+  .about-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-process-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-cta-buttons .about-btn {
+    width: 100%;
+  }
+
+  .about-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
