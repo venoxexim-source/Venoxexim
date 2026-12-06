@@ -3,6 +3,7 @@ const Product = require('../models/Product');
 const { isDatabaseReady } = require('../config/database');
 const { getSiteSettings, DEFAULT_CATEGORIES } = require('../utils/defaultSettings');
 const { resolveAboutImages } = require('../utils/aboutAssets');
+const { resolveWhyChooseImages } = require('../utils/whyChooseAssets');
 
 function buildSeoLocals(settings, pageKey, pathUrl, overrides = {}) {
   const baseUrl = (process.env.BASE_URL || settings.websiteUrl || 'https://venoxexim.com').replace(/\/$/, '');
@@ -75,12 +76,23 @@ exports.getAbout = async (req, res, next) => {
 exports.getWhyChooseUs = async (req, res, next) => {
   try {
     const settings = await getSiteSettings();
-    const seo = buildSeoLocals(settings, 'why', '/why-choose-us');
+    const seo = buildSeoLocals(settings, 'why', '/why-choose-us', {
+      title: 'Why Choose Us | VENOX EXIM – Indian Agricultural Export Company',
+      metaDescription:
+        'Discover why VENOX EXIM focuses on quality, reliable delivery, transparent business practices, agricultural expertise and lasting international trade partnerships.'
+    });
+    const whyImages = resolveWhyChooseImages();
+    const showLegacyEmblem = process.env.SHOW_LEGACY_EMBLEM === 'true';
+
     res.render('pages/why-choose-us', {
       ...seo,
       settings,
       activePage: 'why-choose-us',
-      isHomepage: false
+      isHomepage: false,
+      pageStylesheets: ['/css/why-choose-us.css'],
+      footerVariant: 'editorial-green',
+      whyImages,
+      showLegacyEmblem
     });
   } catch (err) {
     next(err);

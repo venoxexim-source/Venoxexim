@@ -1,0 +1,597 @@
+/* ==========================================================================
+   VENOX EXIM — Why Choose Us Page Styles (Scoped Strictly to Why Choose Us)
+   Preserves seamless continuous ivory scroll and alternating layout
+   ========================================================================== */
+
+.why-main {
+  padding-top: var(--header-height);
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+}
+
+.why-band {
+  position: relative;
+  background-color: var(--bg-ivory);
+  overflow: hidden;
+}
+
+.why-split {
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  padding: clamp(60px, 6.5vw, 108px) 0;
+}
+
+.why-split-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+}
+
+.why-split-container--right {
+  justify-content: flex-end;
+}
+
+.why-copy-col {
+  width: 100%;
+  max-width: 540px;
+}
+
+.why-copy-col--wide {
+  max-width: 590px;
+}
+
+/* Alternating Left / Right Edge-Blended Photographs */
+.why-split-visual {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 56%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.why-split-visual--right {
+  right: 0;
+}
+
+.why-split-visual--left {
+  left: 0;
+}
+
+.why-split-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.why-visual-fade {
+  position: absolute;
+  inset: 0;
+}
+
+.why-visual-fade--right {
+  background:
+    linear-gradient(
+      90deg,
+      #FDFCF8 0%,
+      #FDFCF8 14%,
+      rgba(253, 252, 248, 0.88) 32%,
+      rgba(253, 252, 248, 0.34) 54%,
+      rgba(253, 252, 248, 0) 76%
+    ),
+    linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0) 18%,
+      rgba(253, 252, 248, 0) 82%,
+      #FDFCF8 100%
+    );
+}
+
+.why-visual-fade--left {
+  background:
+    linear-gradient(
+      270deg,
+      #FDFCF8 0%,
+      #FDFCF8 14%,
+      rgba(253, 252, 248, 0.88) 32%,
+      rgba(253, 252, 248, 0.34) 54%,
+      rgba(253, 252, 248, 0) 76%
+    ),
+    linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0) 18%,
+      rgba(253, 252, 248, 0) 82%,
+      #FDFCF8 100%
+    );
+}
+
+/* Typography */
+.why-hero-title {
+  margin: 0 0 28px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(38px, 3.6vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--brown-heading);
+}
+
+.why-olive-brand {
+  color: var(--olive-deep);
+}
+
+.why-section-title {
+  margin: 0 0 26px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(32px, 3.1vw, 48px);
+  line-height: 1.15;
+  color: var(--brown-heading);
+}
+
+.why-section-title--expertise {
+  font-size: clamp(28px, 2.7vw, 42px);
+  margin-bottom: 18px;
+}
+
+.why-italic {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--olive-italic);
+}
+
+.why-point {
+  margin-top: 22px;
+}
+
+.why-point-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--olive-deep);
+}
+
+.why-body {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: var(--text-charcoal);
+}
+
+/* Expertise Eyebrow & Divider */
+.why-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.why-eyebrow-rule {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background-color: var(--rule-muted);
+}
+
+.why-eyebrow-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--olive-deep);
+}
+
+.why-leaf-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 280px;
+  margin: 16px 0 20px;
+}
+
+.why-divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: #D2CCB9;
+}
+
+.why-expertise-sub {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--brown-heading);
+}
+
+/* ==========================================================================
+   Section 04 — A Legacy of Trust (Configurable Achievement Emblem)
+   ========================================================================== */
+
+.why-emblem-band {
+  padding: clamp(56px, 6vw, 96px) 0;
+  text-align: center;
+}
+
+.why-emblem-inner {
+  max-width: 680px;
+}
+
+.emblem-eyebrow {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--brown-heading);
+}
+
+.emblem-laurel-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.5vw, 32px);
+}
+
+.emblem-laurel {
+  width: clamp(52px, 6vw, 84px);
+  height: auto;
+}
+
+.emblem-number {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(52px, 5.2vw, 76px);
+  line-height: 1;
+  color: var(--olive-deep);
+}
+
+.emblem-caption {
+  margin: 10px 0 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--brown-heading);
+}
+
+.emblem-subtext {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Section 05B — Agricultural Expertise 5-Item Horizontal Highlights
+   ========================================================================== */
+
+.why-expertise-highlights {
+  padding: 28px 0 clamp(48px, 5vw, 76px);
+}
+
+.why-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+}
+
+.why-highlight-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.why-highlight-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 36px;
+  background-color: #DED7C4;
+}
+
+.why-highlight-item img {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.why-highlight-item span {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--brown-heading);
+  max-width: 145px;
+}
+
+/* ==========================================================================
+   Section 06 — Shared Contact CTA & Deep-Green Footer Compatibility
+   ========================================================================== */
+
+.editorial-cta-band {
+  padding: clamp(72px, 8vw, 128px) 0;
+  text-align: center;
+  background-color: var(--bg-ivory);
+}
+
+.editorial-cta-inner {
+  max-width: 680px;
+}
+
+.editorial-cta-eyebrow {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.editorial-cta-title {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(36px, 3.6vw, 56px);
+  line-height: 1.12;
+  color: #284B38;
+}
+
+.editorial-cta-italic {
+  font-style: italic;
+  font-weight: 500;
+  color: #8A7A58;
+}
+
+.editorial-cta-text {
+  margin: 0 auto 32px;
+  max-width: 520px;
+  font-size: 16.5px;
+  color: var(--text-muted);
+}
+
+.editorial-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.editorial-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 28px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.editorial-btn-primary {
+  background-color: #284B38;
+  border-color: #284B38;
+  color: var(--bg-ivory);
+}
+
+.editorial-btn-primary:hover {
+  background-color: #1F3C2D;
+  border-color: #1F3C2D;
+}
+
+.editorial-btn-secondary {
+  background-color: transparent;
+  border-color: #CFC8B4;
+  color: var(--brown-heading);
+}
+
+.editorial-btn-secondary:hover {
+  background-color: var(--bg-cream);
+  border-color: #284B38;
+}
+
+/* Deep-Green Footer styles for shared editorial-green footer */
+.about-footer {
+  background-color: #284B38;
+  color: rgba(253, 252, 248, 0.88);
+  padding-top: 64px;
+}
+
+.about-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr 1fr;
+  gap: 36px;
+  padding-bottom: 48px;
+}
+
+.about-footer-logo {
+  display: inline-block;
+  background-color: var(--bg-ivory);
+  padding: 8px 14px;
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+
+.about-footer-logo img {
+  height: 46px;
+  width: auto;
+}
+
+.about-footer-tagline {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(253, 252, 248, 0.78);
+}
+
+.about-footer-heading {
+  margin: 0 0 16px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.about-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14.5px;
+  color: rgba(253, 252, 248, 0.8);
+}
+
+.about-footer-links a:hover,
+.about-footer-cta-link:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.about-footer-meta {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  color: rgba(253, 252, 248, 0.82);
+}
+
+.about-footer-cta-link {
+  color: #FFFFFF;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(253, 252, 248, 0.45);
+  padding-bottom: 2px;
+}
+
+.about-footer-bottom {
+  border-top: 1px solid rgba(253, 252, 248, 0.14);
+  padding: 20px 0;
+  font-size: 13.5px;
+  color: rgba(253, 252, 248, 0.7);
+}
+
+.about-footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.about-footer-bottom p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1920, 1440, 1366, 1024, 768, 430, 390, 360)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .why-split {
+    min-height: 460px;
+  }
+
+  .why-split-visual {
+    width: 52%;
+  }
+
+  .why-highlights-grid {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 20px;
+  }
+
+  .why-highlight-item:nth-child(3)::after {
+    display: none;
+  }
+
+  .about-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .why-split {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 44px 0 24px;
+  }
+
+  .why-split-container {
+    order: 1;
+    justify-content: flex-start;
+    padding-bottom: 24px;
+  }
+
+  .why-split-visual {
+    position: relative;
+    order: 2;
+    width: 100%;
+    height: 300px;
+  }
+
+  .why-visual-fade--right,
+  .why-visual-fade--left {
+    background: linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0.35) 18%,
+      rgba(253, 252, 248, 0) 40%,
+      rgba(253, 252, 248, 0) 75%,
+      #FDFCF8 100%
+    );
+  }
+
+  .why-copy-col,
+  .why-copy-col--wide {
+    max-width: 100%;
+  }
+
+  .why-highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 12px;
+  }
+
+  .why-highlight-item {
+    justify-content: flex-start;
+  }
+
+  .why-highlight-item::after {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .why-highlights-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .why-highlight-item span {
+    max-width: none;
+  }
+
+  .editorial-cta-buttons .editorial-btn {
+    width: 100%;
+  }
+
+  .about-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

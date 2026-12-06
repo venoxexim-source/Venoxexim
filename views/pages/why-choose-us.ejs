@@ -1,46 +1,213 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
 
-<main id="mainContent" class="inner-main">
-  <section class="page-banner">
-    <div class="container">
-      <div class="eyebrow-inline">
-        <span class="eyebrow-rule" aria-hidden="true"></span>
-        <span class="eyebrow-text">EXPORT CAPABILITIES</span>
-        <span class="eyebrow-rule" aria-hidden="true"></span>
+<main id="mainContent" class="why-main">
+  <!-- SECTION 01 — Quality & Reliability (Text Left, Photo Right) -->
+  <section class="why-band why-split why-split--right-media" aria-labelledby="why-hero-heading">
+    <div class="why-split-visual why-split-visual--right" aria-hidden="true">
+      <img
+        src="<%= whyImages.qualityAndReliability %>"
+        alt="Agricultural quality inspection specialist examining samples in laboratory with export spices and cargo logistics context"
+        width="1280"
+        height="853"
+        loading="eager"
+        fetchpriority="high"
+      >
+      <div class="why-visual-fade why-visual-fade--right"></div>
+    </div>
+
+    <div class="container why-split-container">
+      <div class="why-copy-col">
+        <h1 id="why-hero-heading" class="why-hero-title">
+          Why Choose<br>
+          <span class="why-olive-brand">VENOX EXIM?</span>
+        </h1>
+
+        <div class="why-point">
+          <h2 class="why-point-title">Quality &amp; Reliability</h2>
+          <p class="why-body">
+            We are committed to delivering quality agricultural products through careful sourcing, attention to detail and reliable export practices.
+          </p>
+        </div>
+
+        <div class="why-point">
+          <h2 class="why-point-title">On-Time Delivery</h2>
+          <p class="why-body">
+            We prioritize timely shipments, efficient coordination and dependable delivery to meet our clients' requirements.
+          </p>
+        </div>
       </div>
-      <h1 class="page-title">Why Choose VENOX EXIM</h1>
-      <p class="page-lead"><%= settings.pageContent.whyChooseIntro %></p>
     </div>
   </section>
 
-  <section class="editorial-section">
-    <div class="container editorial-grid">
-      <article class="editorial-card">
-        <h2>Direct Origin Sourcing</h2>
-        <p>
-          Direct procurement networks across Gujarat, Rajasthan, Madhya Pradesh, Andhra Pradesh, and Kerala help maintain traceability and reliable crop availability.
-        </p>
-      </article>
-      <article class="editorial-card">
-        <h2>Quality &amp; Food Safety Focus</h2>
-        <p>
-          Commodities are cleaned, sorted, and packed in moisture-resistant PP, jute, or customized bulk export packaging matched to buyer specifications.
-        </p>
-      </article>
-      <article class="editorial-card">
-        <h2>Reliable Export Logistics</h2>
-        <p>
-          Coordinated container stuffing, port clearance, phytosanitary and trade documentation, and responsive communication from inquiry through port delivery.
-        </p>
-      </article>
+  <!-- SECTION 02 — Transparency & Agricultural Roots (Photo Left, Text Right) -->
+  <section class="why-band why-split why-split--left-media" aria-labelledby="why-trust-heading">
+    <div class="why-split-visual why-split-visual--left" aria-hidden="true">
+      <img
+        src="<%= whyImages.farmerPartnership %>"
+        alt="Indian farmers in green agricultural fields representing farm-level transparency and sourcing roots"
+        width="1280"
+        height="960"
+        loading="lazy"
+      >
+      <div class="why-visual-fade why-visual-fade--left"></div>
     </div>
 
-    <div class="container editorial-cta">
-      <a href="/products" class="btn btn-primary">Browse Export Catalogue &rarr;</a>
-      <a href="/contact-us" class="btn btn-outline">Request Trade Quote</a>
+    <div class="container why-split-container why-split-container--right">
+      <div class="why-copy-col">
+        <h2 id="why-trust-heading" class="why-section-title">
+          Built on Trust,<br>
+          Rooted in <em class="why-italic">India.</em>
+        </h2>
+
+        <div class="why-point">
+          <h3 class="why-point-title">Transparency &amp; Trust</h3>
+          <p class="why-body">
+            We believe in honest communication, transparent business practices and building trust at every stage of international trade.
+          </p>
+        </div>
+
+        <div class="why-point">
+          <h3 class="why-point-title">Strong Agricultural Roots</h3>
+          <p class="why-body">
+            Deeply connected to Indian agriculture, we value the dedication of our farmers, respect our agricultural heritage and focus on sourcing quality produce from its origins.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
+
+  <!-- SECTION 03 — Long-Term Business Partnerships (Text Left, Photo Right) -->
+  <section class="why-band why-split why-split--right-media" aria-labelledby="why-passion-heading">
+    <div class="why-split-visual why-split-visual--right" aria-hidden="true">
+      <img
+        src="<%= whyImages.internationalPartnership %>"
+        alt="Business professionals shaking hands in corporate office representing long-term international trade partnerships"
+        width="1280"
+        height="853"
+        loading="lazy"
+      >
+      <div class="why-visual-fade why-visual-fade--right"></div>
+    </div>
+
+    <div class="container why-split-container">
+      <div class="why-copy-col">
+        <h2 id="why-passion-heading" class="why-section-title">
+          Driven by Passion,<br>
+          Connected by <em class="why-italic">Trust.</em>
+        </h2>
+
+        <div class="why-point">
+          <h3 class="why-point-title">Passion &amp; Long-Term Partnerships</h3>
+          <p class="why-body">
+            Our passion for international trade drives us to continuously improve, understand our clients' needs and build lasting business relationships based on mutual trust and shared growth.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <% if (showLegacyEmblem) { %>
+  <!-- SECTION 04 — A Legacy of Trust (Visible only when SHOW_LEGACY_EMBLEM=true after verification) -->
+  <section class="why-band why-emblem-band" aria-label="Client Achievement Emblem">
+    <div class="container why-emblem-inner">
+      <p class="emblem-eyebrow">A LEGACY OF TRUST</p>
+      <div class="emblem-laurel-row">
+        <img
+          src="<%= whyImages.goldLaurelLeft %>"
+          alt=""
+          width="90"
+          height="150"
+          loading="lazy"
+          class="emblem-laurel"
+          aria-hidden="true"
+        >
+        <p class="emblem-number">1,500+</p>
+        <img
+          src="<%= whyImages.goldLaurelRight %>"
+          alt=""
+          width="90"
+          height="150"
+          loading="lazy"
+          class="emblem-laurel"
+          aria-hidden="true"
+        >
+      </div>
+      <p class="emblem-caption">CLIENTS SUCCESSFULLY SERVED</p>
+      <p class="emblem-subtext">Deals Closed. Orders Shipped. Relationships Built.</p>
+    </div>
+  </section>
+  <% } %>
+
+  <!-- SECTION 05 — Our Agricultural Expertise (Photo Left, Text Right) -->
+  <section class="why-band why-split why-split--left-media" aria-labelledby="why-expertise-heading">
+    <div class="why-split-visual why-split-visual--left" aria-hidden="true">
+      <img
+        src="<%= whyImages.agriculturalExpertise %>"
+        alt="Agricultural crop field and experienced farmers inspecting produce in natural sunlight"
+        width="1280"
+        height="720"
+        loading="lazy"
+      >
+      <div class="why-visual-fade why-visual-fade--left"></div>
+    </div>
+
+    <div class="container why-split-container why-split-container--right">
+      <div class="why-copy-col why-copy-col--wide">
+        <div class="why-eyebrow">
+          <span class="why-eyebrow-rule" aria-hidden="true"></span>
+          <span class="why-eyebrow-text">OUR AGRICULTURAL EXPERTISE</span>
+          <span class="why-eyebrow-rule" aria-hidden="true"></span>
+        </div>
+
+        <h2 id="why-expertise-heading" class="why-section-title why-section-title--expertise">
+          Generations of Experience.<br>
+          Excellence in <em class="why-italic">Every Harvest.</em>
+        </h2>
+
+        <div class="why-leaf-divider" aria-hidden="true">
+          <span class="why-divider-line"></span>
+          <svg width="28" height="16" viewBox="0 0 36 20" fill="none">
+            <path d="M18 17 C18 11 18 6 18 3" stroke="#546718" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M17.4 13.5 C10.8 12.2 6.8 7.5 8 3.2 C13 3.7 16.5 7.8 17.4 13.5 Z" fill="#546718"/>
+            <path d="M18.6 13.5 C25.2 12.2 29.2 7.5 28 3.2 C23 3.7 19.5 7.8 18.6 13.5 Z" fill="#637C04"/>
+          </svg>
+          <span class="why-divider-line"></span>
+        </div>
+
+        <h3 class="why-expertise-sub">
+          Powered by Experienced Farmers and Agricultural Experts.
+        </h3>
+        <p class="why-body">
+          Our strength lies in the practical knowledge and extensive experience of our farming network and agricultural team. Their deep understanding of crops, soil, seasonal conditions and product quality helps us make informed sourcing decisions and select quality agricultural produce.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agricultural Expertise 5-Item Highlights -->
+  <section class="why-band why-expertise-highlights" aria-label="Agricultural Expertise Highlights">
+    <div class="container">
+      <div class="why-highlights-grid">
+        <% const expertiseHighlights = [
+          { icon: whyImages.icons.knowledge, label: 'Deep Agricultural Knowledge' },
+          { icon: whyImages.icons.experience, label: 'Hands-on Farming Experience' },
+          { icon: whyImages.icons.assessment, label: 'Crop & Quality Assessment' },
+          { icon: whyImages.icons.selection, label: 'Expert Product Selection' },
+          { icon: whyImages.icons.decisions, label: 'Informed Sourcing Decisions' }
+        ]; %>
+        <% expertiseHighlights.forEach((item) => { %>
+          <div class="why-highlight-item">
+            <img src="<%= item.icon %>" alt="" width="36" height="36" loading="lazy" aria-hidden="true">
+            <span><%= item.label %></span>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06 — Shared Contact CTA -->
+  <%- include('../partials/contact-cta') %>
 </main>
 
 <%- include('../partials/footer') %>

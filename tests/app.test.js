@@ -100,6 +100,28 @@ test('Express routes render approved Homepage, B2B catalogue, and SEO endpoints'
   assert.match(about.body, /\/css\/about\.css/);
   assert.match(about.body, /about-footer/);
 
+  // Why Choose Us (emblem hidden by default when SHOW_LEGACY_EMBLEM != 'true')
+  const whyDefault = await requestUrl(server, '/why-choose-us');
+  assert.equal(whyDefault.status, 200);
+  assert.match(whyDefault.body, /Why Choose Us \| VENOX EXIM – Indian Agricultural Export Company/);
+  assert.match(whyDefault.body, /Quality &amp; Reliability/);
+  assert.match(whyDefault.body, /Built on Trust,/);
+  assert.match(whyDefault.body, /Driven by Passion,/);
+  assert.match(whyDefault.body, /Generations of Experience\./);
+  assert.match(whyDefault.body, /Deep Agricultural Knowledge/);
+  assert.match(whyDefault.body, /Informed Sourcing Decisions/);
+  assert.match(whyDefault.body, /Send Business Inquiry/);
+  assert.match(whyDefault.body, /\/css\/why-choose-us\.css/);
+  assert.equal(/1,500\+/.test(whyDefault.body), false);
+
+  // Why Choose Us with SHOW_LEGACY_EMBLEM=true shows achievement emblem
+  process.env.SHOW_LEGACY_EMBLEM = 'true';
+  const whyWithEmblem = await requestUrl(server, '/why-choose-us');
+  assert.equal(whyWithEmblem.status, 200);
+  assert.match(whyWithEmblem.body, /1,500\+/);
+  assert.match(whyWithEmblem.body, /gold-laurel-left\.svg/);
+  delete process.env.SHOW_LEGACY_EMBLEM;
+
   const sitemap = await requestUrl(server, '/sitemap.xml');
   assert.equal(sitemap.status, 200);
   assert.match(sitemap.body, /<urlset/);
