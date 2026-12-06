@@ -164,4 +164,8 @@ test('Express routes render approved Homepage, B2B catalogue, and SEO endpoints'
   const adminRedirect = await requestUrl(server, '/admin');
   assert.equal(adminRedirect.status, 302);
   assert.equal(adminRedirect.headers.location, '/admin/login');
+
+  const notFound = await requestUrl(server, '/this-route-does-not-exist');
+  assert.equal(notFound.status, 404);
+  assert.match(notFound.body, /Page Not Found/);
 });

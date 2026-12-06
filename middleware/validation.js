@@ -34,25 +34,25 @@ function mongoInjectionGuard(req, res, next) {
 const inquiryValidationRules = [
   body('fullName')
     .trim()
-    .notEmpty().withMessage('Your Name is required.')
+    .notEmpty().withMessage('Your Name is required.').bail()
     .isLength({ min: 2, max: 120 }).withMessage('Name must be between 2 and 120 characters.'),
   body('phoneWhatsapp')
     .trim()
-    .notEmpty().withMessage('Phone / WhatsApp Number is required.')
-    .isLength({ min: 6, max: 40 }).withMessage('Please enter a valid international Phone / WhatsApp number.')
+    .notEmpty().withMessage('Phone / WhatsApp Number is required.').bail()
+    .isLength({ min: 6, max: 40 }).withMessage('Please enter a valid international Phone / WhatsApp number.').bail()
     .matches(/^\+?[0-9\s\-().]{6,40}$/).withMessage('Phone / WhatsApp number contains invalid characters.'),
   body('email')
     .trim()
-    .notEmpty().withMessage('Your Email is required.')
+    .notEmpty().withMessage('Your Email is required.').bail()
     .isEmail().withMessage('Please enter a valid email address.')
     .normalizeEmail(),
   body('country')
     .trim()
-    .notEmpty().withMessage('Please select your Country.')
+    .notEmpty().withMessage('Please select your Country.').bail()
     .isLength({ min: 2, max: 100 }).withMessage('Please select a valid country.'),
   body('message')
     .trim()
-    .notEmpty().withMessage('Please share your requirements.')
+    .notEmpty().withMessage('Please share your requirements.').bail()
     .isLength({ min: 10, max: 2500 }).withMessage('Please provide inquiry details (at least 10 characters).'),
   body('companyName').optional({ checkFalsy: true }).trim().isLength({ max: 160 }),
   body('product').optional({ checkFalsy: true }).trim().isLength({ max: 140 }),

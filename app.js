@@ -94,10 +94,17 @@ function createApp() {
   app.use(session(sessionConfig));
   app.use(attachCsrfToken);
 
-  // Attach shared site settings safely for all views (including error views)
+  // Attach shared site settings and safe fallback locals for all views (including 403/404/500)
   app.use(async (req, res, next) => {
     try {
-      res.locals.settings = await getSiteSettings();
+      const settings = await getSiteSettings();
+      const baseUrl = (process.env.BASE_URL || settings.websiteUrl || 'https://venoxexim.com').replace(/\/$/, '');
+      res.locals.settings = settings;
+      res.locals.baseUrl = baseUrl;
+      res.locals.canonicalUrl = `${baseUrl}${req.path}`;
+      res.locals.ogImage = `${baseUrl}/images/hero-spices.jpg`;
+      res.locals.isHomepage = false;
+      res.locals.activePage = '';
       res.locals.currentPath = req.path;
       res.locals.currentYear = new Date().getFullYear();
       next();
