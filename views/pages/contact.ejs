@@ -337,5 +337,6 @@
   </section>
 </main>
 
-<script src="/js/contact.js" defer></script>
+<% const vSuffix = (typeof assetVersion !== 'undefined' && assetVersion) ? ('?v=' + assetVersion) : ''; %>
+<script src="/js/contact.js<%= vSuffix %>" defer></script>
 <%- include('../partials/footer') %>

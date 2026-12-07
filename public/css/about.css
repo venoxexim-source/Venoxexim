@@ -42,6 +42,8 @@
 .about-media-box {
   position: relative;
   width: 100%;
+  max-width: 620px;
+  justify-self: end;
   overflow: hidden;
   border-radius: 6px;
 }
@@ -496,6 +498,11 @@
   .about-split-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .about-media-box {
+    max-width: 100%;
+    justify-self: stretch;
   }
 
   .about-vision-grid {

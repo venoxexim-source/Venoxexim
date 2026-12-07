@@ -60,11 +60,17 @@ function createApp() {
   // NoSQL injection & prototype pollution guard
   app.use(mongoInjectionGuard);
 
-  // Static assets with caching
+  // Static assets with sensible caching (images cached 7d; CSS/JS short TTL + ?v= cache-busting)
+  const assetVersion = '20261207b';
   app.use(
     express.static(path.join(__dirname, 'public'), {
       maxAge: isProd ? '7d' : 0,
-      etag: true
+      etag: true,
+      setHeaders: (res, filePath) => {
+        if (isProd && /\.(css|js)$/i.test(filePath)) {
+          res.setHeader('Cache-Control', 'public, max-age=3600');
+        }
+      }
     })
   );
 
@@ -107,6 +113,7 @@ function createApp() {
       res.locals.activePage = '';
       res.locals.currentPath = req.path;
       res.locals.currentYear = new Date().getFullYear();
+      res.locals.assetVersion = assetVersion;
       next();
     } catch (err) {
       next(err);

@@ -149,6 +149,7 @@
 </footer>
 <% } %>
 
-<script src="/js/main.js" defer></script>
+<% const vSuffix = (typeof assetVersion !== 'undefined' && assetVersion) ? ('?v=' + assetVersion) : ''; %>
+<script src="/js/main.js<%= vSuffix %>" defer></script>
 </body>
 </html>
