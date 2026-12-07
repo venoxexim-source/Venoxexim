@@ -2,9 +2,9 @@
 <%- include('../partials/header') %>
 
 <main id="mainContent" class="about-main">
-  <!-- SECTION 01 — Company Introduction -->
-  <section class="about-band about-intro" aria-labelledby="about-intro-heading">
-    <div class="about-split-visual about-split-visual--hero" aria-hidden="true">
+  <!-- SECTION 01 — Company Introduction (Content Left, Large Feathered Photo Right) -->
+  <section class="about-band about-intro about-split--right-media" aria-labelledby="about-intro-heading">
+    <div class="about-split-visual about-split-visual--right about-split-visual--hero" aria-hidden="true">
       <img
         src="<%= aboutImages.indianFarmer %>"
         alt="Indian farmer standing confidently with folded arms in sunlit green agricultural farmland"
@@ -14,7 +14,7 @@
         fetchpriority="high"
         class="about-img--farmer"
       >
-      <div class="about-visual-fade"></div>
+      <div class="about-visual-fade about-visual-fade--right"></div>
     </div>
 
     <div class="container about-split-container">
@@ -34,9 +34,9 @@
     </div>
   </section>
 
-  <!-- SECTION 02 — Our Story -->
-  <section class="about-band about-story" aria-labelledby="about-story-heading">
-    <div class="about-split-visual" aria-hidden="true">
+  <!-- SECTION 02 — Our Story (Large Feathered Photo Left, Content Right) -->
+  <section class="about-band about-story about-split--left-media" aria-labelledby="about-story-heading">
+    <div class="about-split-visual about-split-visual--left" aria-hidden="true">
       <img
         src="<%= aboutImages.ourStory %>"
         alt="Farmers and agricultural business professionals discussing fresh produce at an Indian agricultural marketplace"
@@ -45,10 +45,10 @@
         loading="lazy"
         class="about-img--story"
       >
-      <div class="about-visual-fade"></div>
+      <div class="about-visual-fade about-visual-fade--left"></div>
     </div>
 
-    <div class="container about-split-container">
+    <div class="container about-split-container about-split-container--right">
       <div class="about-copy-col">
         <h2 id="about-story-heading" class="about-section-title">
           A Vision Born<br>
@@ -64,9 +64,9 @@
     </div>
   </section>
 
-  <!-- SECTION 03 — Our Roots in Gujarat -->
-  <section class="about-band about-gujarat" aria-labelledby="about-gujarat-heading">
-    <div class="about-split-visual" aria-hidden="true">
+  <!-- SECTION 03 — Our Roots in Gujarat (Content Left, Large Feathered Photo Right) -->
+  <section class="about-band about-gujarat about-split--right-media" aria-labelledby="about-gujarat-heading">
+    <div class="about-split-visual about-split-visual--right" aria-hidden="true">
       <img
         src="<%= aboutImages.gujaratHeritage %>"
         alt="Statue of Unity rising above green Gujarat farmland and traditional rural countryside"
@@ -75,7 +75,7 @@
         loading="lazy"
         class="about-img--gujarat"
       >
-      <div class="about-visual-fade"></div>
+      <div class="about-visual-fade about-visual-fade--right"></div>
     </div>
 
     <div class="container about-split-container">
@@ -94,9 +94,20 @@
     </div>
   </section>
 
-  <!-- SECTION 04 — Our Vision & Mission -->
+  <!-- SECTION 04 — Our Vision & Mission (World Map Left, Content Right) -->
   <section class="about-band about-vision" aria-labelledby="about-vision-heading">
     <div class="container about-vision-grid">
+      <div class="about-map-col">
+        <img
+          src="<%= aboutImages.globalVisionMap %>"
+          alt="Muted olive-green world map highlighting India with global agricultural trade connection lines"
+          width="900"
+          height="460"
+          loading="lazy"
+          class="about-world-map"
+        >
+      </div>
+
       <div class="about-copy-col">
         <h2 id="about-vision-heading" class="about-section-title">
           Growing<br>
@@ -132,17 +143,6 @@
             To connect Indian agricultural suppliers with international buyers through responsible sourcing, transparent communication and dependable export services.
           </p>
         </div>
-      </div>
-
-      <div class="about-map-col">
-        <img
-          src="<%= aboutImages.globalVisionMap %>"
-          alt="Muted olive-green world map highlighting India with global agricultural trade connection lines"
-          width="900"
-          height="460"
-          loading="lazy"
-          class="about-world-map"
-        >
       </div>
     </div>
   </section>
@@ -201,9 +201,9 @@
     </div>
   </section>
 
-  <!-- SECTION 06 — Our Global Future -->
-  <section class="about-band about-future" aria-labelledby="about-future-heading">
-    <div class="about-split-visual" aria-hidden="true">
+  <!-- SECTION 06 — Our Global Future (Content Left, Large Feathered Photo Right) -->
+  <section class="about-band about-future about-split--right-media" aria-labelledby="about-future-heading">
+    <div class="about-split-visual about-split-visual--right" aria-hidden="true">
       <img
         src="<%= aboutImages.globalFuture %>"
         alt="International trade exhibition environment featuring globe, international flags, and world map"
@@ -212,7 +212,7 @@
         loading="lazy"
         class="about-img--future"
       >
-      <div class="about-visual-fade"></div>
+      <div class="about-visual-fade about-visual-fade--right"></div>
     </div>
 
     <div class="container about-split-container">
