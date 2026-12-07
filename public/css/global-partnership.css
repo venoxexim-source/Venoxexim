@@ -135,21 +135,107 @@
   color: var(--text-muted);
 }
 
-/* Rectangular Photographic Frames (per Sections 02, 03, 05 of reference) */
-.gp-media-col {
-  width: 100%;
+/* Large Edge-Blended Split Photography (Sections 02, 03, 05 matching Section 04 & About Us reference) */
+.gp-split {
+  min-height: clamp(500px, 42vw, 600px);
+  display: flex;
+  align-items: center;
 }
 
-.gp-photo-frame {
-  width: 100%;
+.gp-split-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+}
+
+.gp-split-container--right {
+  justify-content: flex-end;
+}
+
+.gp-split-visual {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 61%;
+  z-index: 1;
+  pointer-events: none;
   overflow: hidden;
-  background-color: var(--bg-cream);
 }
 
-.gp-photo-frame img {
+.gp-split-visual--right {
+  right: 0;
+}
+
+.gp-split-visual--left {
+  left: 0;
+}
+
+.gp-split-visual img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
+}
+
+.gp-visual--network img {
+  object-position: center 22%;
+}
+
+.gp-visual--packaging img {
+  object-position: 32% 28%;
+}
+
+.gp-visual--meeting img {
+  object-position: 45% 22%;
+}
+
+.gp-visual-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gp-visual-fade--right {
+  background:
+    linear-gradient(
+      90deg,
+      #FDFCF8 0%,
+      #FDFCF8 5%,
+      rgba(253, 252, 248, 0.88) 16%,
+      rgba(253, 252, 248, 0.36) 32%,
+      rgba(253, 252, 248, 0) 50%
+    ),
+    linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0.35) 7%,
+      rgba(253, 252, 248, 0) 18%,
+      rgba(253, 252, 248, 0) 80%,
+      rgba(253, 252, 248, 0.45) 92%,
+      #FDFCF8 100%
+    );
+}
+
+.gp-visual-fade--left {
+  background:
+    linear-gradient(
+      270deg,
+      #FDFCF8 0%,
+      #FDFCF8 5%,
+      rgba(253, 252, 248, 0.88) 16%,
+      rgba(253, 252, 248, 0.36) 32%,
+      rgba(253, 252, 248, 0) 50%
+    ),
+    linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0.35) 7%,
+      rgba(253, 252, 248, 0) 18%,
+      rgba(253, 252, 248, 0) 80%,
+      rgba(253, 252, 248, 0.45) 92%,
+      #FDFCF8 100%
+    );
 }
 
 /* Section 02 & 04 Clean Numbered Lists */
@@ -512,18 +598,22 @@
     max-width: 100%;
   }
 
+  .gp-split,
   .gp-distribution {
     min-height: auto;
     flex-direction: column;
     align-items: stretch;
-    padding-bottom: 24px;
+    padding: 40px 0 20px;
   }
 
+  .gp-split-container,
   .gp-dist-container {
     order: 1;
-    padding-bottom: 24px;
+    justify-content: flex-start;
+    padding-bottom: 20px;
   }
 
+  .gp-split-visual,
   .gp-dist-visual {
     position: relative;
     order: 2;
@@ -532,19 +622,30 @@
     aspect-ratio: 16 / 9;
   }
 
+  .gp-split-visual img,
   .gp-dist-visual img {
     object-position: center center;
   }
 
+  .gp-visual-fade--right,
+  .gp-visual-fade--left,
   .gp-dist-fade {
-    background: linear-gradient(
-      180deg,
-      #FDFCF8 0%,
-      rgba(253, 252, 248, 0.35) 16%,
-      rgba(253, 252, 248, 0) 38%,
-      rgba(253, 252, 248, 0) 76%,
-      #FDFCF8 100%
-    );
+    background:
+      linear-gradient(
+        180deg,
+        #FDFCF8 0%,
+        rgba(253, 252, 248, 0.42) 12%,
+        rgba(253, 252, 248, 0) 28%,
+        rgba(253, 252, 248, 0) 76%,
+        #FDFCF8 100%
+      ),
+      linear-gradient(
+        90deg,
+        #FDFCF8 0%,
+        rgba(253, 252, 248, 0) 8%,
+        rgba(253, 252, 248, 0) 92%,
+        #FDFCF8 100%
+      );
   }
 
   .about-footer-grid {

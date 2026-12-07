@@ -40,9 +40,20 @@
     </div>
   </section>
 
-  <!-- SECTION 02 — Who We Partner With (List Left, Networking Photo Right) -->
-  <section class="gp-band gp-partners" aria-labelledby="gp-partners-heading">
-    <div class="container gp-grid gp-grid--balanced">
+  <!-- SECTION 02 — Who We Partner With (List Left, Large Feathered Networking Photo Right) -->
+  <section class="gp-band gp-split gp-partners" aria-labelledby="gp-partners-heading">
+    <div class="gp-split-visual gp-split-visual--right gp-visual--network" aria-hidden="true">
+      <img
+        src="<%= gpImages.internationalNetwork %>"
+        alt="International business representatives shaking hands in a professional trade discussion"
+        width="1672"
+        height="941"
+        loading="lazy"
+      >
+      <div class="gp-visual-fade gp-visual-fade--right"></div>
+    </div>
+
+    <div class="container gp-split-container">
       <div class="gp-copy-col">
         <div class="gp-eyebrow">
           <span class="gp-eyebrow-rule" aria-hidden="true"></span>
@@ -77,36 +88,23 @@
           <% }); %>
         </ol>
       </div>
-
-      <div class="gp-media-col">
-        <div class="gp-photo-frame">
-          <img
-            src="<%= gpImages.internationalNetwork %>"
-            alt="International business representatives shaking hands in a professional trade discussion"
-            width="1280"
-            height="856"
-            loading="lazy"
-          >
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- SECTION 03 — Built for Mutual Growth (Photo Left, Numbered Services Right) -->
-  <section class="gp-band gp-growth" aria-labelledby="gp-growth-heading">
-    <div class="container gp-grid gp-grid--balanced gp-grid--media-left">
-      <div class="gp-media-col">
-        <div class="gp-photo-frame">
-          <img
-            src="<%= gpImages.processingPackaging %>"
-            alt="Clean automated food processing and export packaging facility"
-            width="1280"
-            height="960"
-            loading="lazy"
-          >
-        </div>
-      </div>
+  <!-- SECTION 03 — Built for Mutual Growth (Large Feathered Photo Left, Numbered Services Right) -->
+  <section class="gp-band gp-split gp-growth" aria-labelledby="gp-growth-heading">
+    <div class="gp-split-visual gp-split-visual--left gp-visual--packaging" aria-hidden="true">
+      <img
+        src="<%= gpImages.processingPackaging %>"
+        alt="Clean automated food processing and export packaging facility"
+        width="1672"
+        height="941"
+        loading="lazy"
+      >
+      <div class="gp-visual-fade gp-visual-fade--left"></div>
+    </div>
 
+    <div class="container gp-split-container gp-split-container--right">
       <div class="gp-copy-col">
         <div class="gp-eyebrow">
           <span class="gp-eyebrow-rule" aria-hidden="true"></span>
@@ -203,21 +201,20 @@
     </div>
   </section>
 
-  <!-- SECTION 05 — Let's Grow Together (Meeting Photo Left, Content Right) -->
-  <section class="gp-band gp-together" aria-labelledby="gp-together-heading">
-    <div class="container gp-grid gp-grid--balanced gp-grid--media-left">
-      <div class="gp-media-col">
-        <div class="gp-photo-frame">
-          <img
-            src="<%= gpImages.businessMeeting %>"
-            alt="International corporate trade representatives shaking hands at a business meeting"
-            width="1280"
-            height="853"
-            loading="lazy"
-          >
-        </div>
-      </div>
+  <!-- SECTION 05 — Let's Grow Together (Large Feathered Meeting Photo Left, Content Right) -->
+  <section class="gp-band gp-split gp-together" aria-labelledby="gp-together-heading">
+    <div class="gp-split-visual gp-split-visual--left gp-visual--meeting" aria-hidden="true">
+      <img
+        src="<%= gpImages.businessMeeting %>"
+        alt="International corporate trade representatives shaking hands at a business meeting"
+        width="1717"
+        height="916"
+        loading="lazy"
+      >
+      <div class="gp-visual-fade gp-visual-fade--left"></div>
+    </div>
 
+    <div class="container gp-split-container gp-split-container--right">
       <div class="gp-copy-col">
         <h2 id="gp-together-heading" class="gp-section-title">
           Let's Grow <em class="gp-italic">Together.</em>

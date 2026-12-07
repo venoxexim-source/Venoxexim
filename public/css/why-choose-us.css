@@ -16,53 +16,124 @@
 }
 
 .why-split {
-  padding: clamp(48px, 5.5vw, 88px) 0;
-}
-
-.why-grid {
-  display: grid;
+  min-height: clamp(500px, 42vw, 600px);
+  display: flex;
   align-items: center;
-  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(56px, 6vw, 96px) 0;
 }
 
-.why-grid--right-media {
-  grid-template-columns: 0.9fr 1.1fr;
+.why-split-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
 }
 
-.why-grid--left-media {
-  grid-template-columns: 1.1fr 0.9fr;
+.why-split-container--right {
+  justify-content: flex-end;
 }
 
 .why-copy-col {
   width: 100%;
-  max-width: 540px;
+  max-width: 495px;
 }
 
 .why-copy-col--wide {
-  max-width: 590px;
+  max-width: 530px;
 }
 
-/* Centered, uncropped, softly edge-feathered media container */
-.why-media-box {
-  position: relative;
-  width: 100%;
+/* Large Alternating Left / Right Edge-Blended Photographs */
+.why-split-visual {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 61%;
+  z-index: 1;
+  pointer-events: none;
   overflow: hidden;
-  border-radius: 6px;
 }
 
-.why-media-box img {
+.why-split-visual--right {
+  right: 0;
+}
+
+.why-split-visual--left {
+  left: 0;
+}
+
+.why-visual--quality {
+  width: 63%;
+}
+
+.why-split-visual img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
-.why-media-fade {
+.why-visual--quality img {
+  object-position: 28% 25%;
+}
+
+.why-visual--farmer img {
+  object-position: center 26%;
+}
+
+.why-visual--partner img {
+  object-position: 45% 24%;
+}
+
+.why-visual--expertise img {
+  object-position: center 24%;
+}
+
+.why-visual-fade {
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+
+.why-visual-fade--right {
   background:
-    linear-gradient(90deg, #FDFCF8 0%, rgba(253, 252, 248, 0.35) 7%, rgba(253, 252, 248, 0) 18%, rgba(253, 252, 248, 0) 84%, rgba(253, 252, 248, 0.45) 95%, #FDFCF8 100%),
-    linear-gradient(180deg, #FDFCF8 0%, rgba(253, 252, 248, 0.3) 6%, rgba(253, 252, 248, 0) 16%, rgba(253, 252, 248, 0) 84%, rgba(253, 252, 248, 0.4) 95%, #FDFCF8 100%);
+    linear-gradient(
+      90deg,
+      #FDFCF8 0%,
+      #FDFCF8 5%,
+      rgba(253, 252, 248, 0.88) 16%,
+      rgba(253, 252, 248, 0.36) 32%,
+      rgba(253, 252, 248, 0) 50%
+    ),
+    linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0.35) 7%,
+      rgba(253, 252, 248, 0) 18%,
+      rgba(253, 252, 248, 0) 80%,
+      rgba(253, 252, 248, 0.45) 92%,
+      #FDFCF8 100%
+    );
+}
+
+.why-visual-fade--left {
+  background:
+    linear-gradient(
+      270deg,
+      #FDFCF8 0%,
+      #FDFCF8 5%,
+      rgba(253, 252, 248, 0.88) 16%,
+      rgba(253, 252, 248, 0.36) 32%,
+      rgba(253, 252, 248, 0) 50%
+    ),
+    linear-gradient(
+      180deg,
+      #FDFCF8 0%,
+      rgba(253, 252, 248, 0.35) 7%,
+      rgba(253, 252, 248, 0) 18%,
+      rgba(253, 252, 248, 0) 80%,
+      rgba(253, 252, 248, 0.45) 92%,
+      #FDFCF8 100%
+    );
 }
 
 /* Typography */
@@ -453,18 +524,12 @@
    ========================================================================== */
 
 @media (max-width: 1024px) {
-  .why-grid--right-media,
-  .why-grid--left-media {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .why-split {
+    min-height: 440px;
   }
 
-  .why-grid--left-media .why-copy-col {
-    order: 1;
-  }
-
-  .why-grid--left-media .why-media-box {
-    order: 2;
+  .why-split-visual {
+    width: 55%;
   }
 
   .why-highlights-grid {
@@ -483,7 +548,48 @@
 
 @media (max-width: 768px) {
   .why-split {
-    padding: 36px 0 24px;
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 36px 0 20px;
+  }
+
+  .why-split-container {
+    order: 1;
+    justify-content: flex-start;
+    padding-bottom: 20px;
+  }
+
+  .why-split-visual {
+    position: relative;
+    order: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .why-split-visual img {
+    object-position: center center;
+  }
+
+  .why-visual-fade--right,
+  .why-visual-fade--left {
+    background:
+      linear-gradient(
+        180deg,
+        #FDFCF8 0%,
+        rgba(253, 252, 248, 0.42) 12%,
+        rgba(253, 252, 248, 0) 28%,
+        rgba(253, 252, 248, 0) 76%,
+        #FDFCF8 100%
+      ),
+      linear-gradient(
+        90deg,
+        #FDFCF8 0%,
+        rgba(253, 252, 248, 0) 8%,
+        rgba(253, 252, 248, 0) 92%,
+        #FDFCF8 100%
+      );
   }
 
   .why-copy-col,

@@ -2,9 +2,21 @@
 <%- include('../partials/header') %>
 
 <main id="mainContent" class="why-main">
-  <!-- SECTION 01 — Quality & Reliability (Text Left, Photo Right) -->
-  <section class="why-band why-split" aria-labelledby="why-hero-heading">
-    <div class="container why-grid why-grid--right-media">
+  <!-- SECTION 01 — Quality & Reliability (Text Left, Large Feathered Photo Right) -->
+  <section class="why-band why-split why-split--right-media" aria-labelledby="why-hero-heading">
+    <div class="why-split-visual why-split-visual--right why-visual--quality" aria-hidden="true">
+      <img
+        src="<%= whyImages.qualityAndReliability %>"
+        alt="Agricultural quality inspection specialist examining samples in laboratory with export spices and cargo logistics context"
+        width="1672"
+        height="941"
+        loading="eager"
+        fetchpriority="high"
+      >
+      <div class="why-visual-fade why-visual-fade--right"></div>
+    </div>
+
+    <div class="container why-split-container">
       <div class="why-copy-col">
         <h1 id="why-hero-heading" class="why-hero-title">
           Why Choose<br>
@@ -25,35 +37,23 @@
           </p>
         </div>
       </div>
-
-      <div class="why-media-box">
-        <img
-          src="<%= whyImages.qualityAndReliability %>"
-          alt="Agricultural quality inspection specialist examining samples in laboratory with export spices and cargo logistics context"
-          width="1672"
-          height="941"
-          loading="eager"
-          fetchpriority="high"
-        >
-        <div class="why-media-fade" aria-hidden="true"></div>
-      </div>
     </div>
   </section>
 
-  <!-- SECTION 02 — Transparency & Agricultural Roots (Photo Left, Text Right) -->
-  <section class="why-band why-split" aria-labelledby="why-trust-heading">
-    <div class="container why-grid why-grid--left-media">
-      <div class="why-media-box">
-        <img
-          src="<%= whyImages.farmerPartnership %>"
-          alt="Indian farmers in green agricultural fields representing farm-level transparency and sourcing roots"
-          width="1672"
-          height="941"
-          loading="lazy"
-        >
-        <div class="why-media-fade" aria-hidden="true"></div>
-      </div>
+  <!-- SECTION 02 — Transparency & Agricultural Roots (Large Feathered Photo Left, Text Right) -->
+  <section class="why-band why-split why-split--left-media" aria-labelledby="why-trust-heading">
+    <div class="why-split-visual why-split-visual--left why-visual--farmer" aria-hidden="true">
+      <img
+        src="<%= whyImages.farmerPartnership %>"
+        alt="Indian farmers in green agricultural fields representing farm-level transparency and sourcing roots"
+        width="1672"
+        height="941"
+        loading="lazy"
+      >
+      <div class="why-visual-fade why-visual-fade--left"></div>
+    </div>
 
+    <div class="container why-split-container why-split-container--right">
       <div class="why-copy-col">
         <h2 id="why-trust-heading" class="why-section-title">
           Built on Trust,<br>
@@ -77,9 +77,20 @@
     </div>
   </section>
 
-  <!-- SECTION 03 — Long-Term Business Partnerships (Text Left, Photo Right) -->
-  <section class="why-band why-split" aria-labelledby="why-passion-heading">
-    <div class="container why-grid why-grid--right-media">
+  <!-- SECTION 03 — Long-Term Business Partnerships (Text Left, Large Feathered Photo Right) -->
+  <section class="why-band why-split why-split--right-media" aria-labelledby="why-passion-heading">
+    <div class="why-split-visual why-split-visual--right why-visual--partner" aria-hidden="true">
+      <img
+        src="<%= whyImages.internationalPartnership %>"
+        alt="Business professionals shaking hands in corporate office representing long-term international trade partnerships"
+        width="1752"
+        height="897"
+        loading="lazy"
+      >
+      <div class="why-visual-fade why-visual-fade--right"></div>
+    </div>
+
+    <div class="container why-split-container">
       <div class="why-copy-col">
         <h2 id="why-passion-heading" class="why-section-title">
           Driven by Passion,<br>
@@ -92,17 +103,6 @@
             Our passion for international trade drives us to continuously improve, understand our clients' needs and build lasting business relationships based on mutual trust and shared growth.
           </p>
         </div>
-      </div>
-
-      <div class="why-media-box">
-        <img
-          src="<%= whyImages.internationalPartnership %>"
-          alt="Business professionals shaking hands in corporate office representing long-term international trade partnerships"
-          width="1752"
-          height="897"
-          loading="lazy"
-        >
-        <div class="why-media-fade" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -139,20 +139,20 @@
   </section>
   <% } %>
 
-  <!-- SECTION 05 — Our Agricultural Expertise (Photo Left, Text Right) -->
-  <section class="why-band why-split" aria-labelledby="why-expertise-heading">
-    <div class="container why-grid why-grid--left-media">
-      <div class="why-media-box">
-        <img
-          src="<%= whyImages.agriculturalExpertise %>"
-          alt="Agricultural crop field and experienced farmers inspecting produce in natural sunlight"
-          width="1672"
-          height="941"
-          loading="lazy"
-        >
-        <div class="why-media-fade" aria-hidden="true"></div>
-      </div>
+  <!-- SECTION 05 — Our Agricultural Expertise (Large Feathered Photo Left, Text Right) -->
+  <section class="why-band why-split why-split--left-media" aria-labelledby="why-expertise-heading">
+    <div class="why-split-visual why-split-visual--left why-visual--expertise" aria-hidden="true">
+      <img
+        src="<%= whyImages.agriculturalExpertise %>"
+        alt="Agricultural crop field and experienced farmers inspecting produce in natural sunlight"
+        width="1672"
+        height="941"
+        loading="lazy"
+      >
+      <div class="why-visual-fade why-visual-fade--left"></div>
+    </div>
 
+    <div class="container why-split-container why-split-container--right">
       <div class="why-copy-col why-copy-col--wide">
         <div class="why-eyebrow">
           <span class="why-eyebrow-rule" aria-hidden="true"></span>
