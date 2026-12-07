@@ -61,7 +61,7 @@ function createApp() {
   app.use(mongoInjectionGuard);
 
   // Static assets with sensible caching (images cached 7d; CSS/JS short TTL + ?v= cache-busting)
-  const assetVersion = '20261207d';
+  const assetVersion = '20261207e';
   app.use(
     express.static(path.join(__dirname, 'public'), {
       maxAge: isProd ? '7d' : 0,

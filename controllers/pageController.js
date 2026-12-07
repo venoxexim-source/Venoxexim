@@ -85,7 +85,7 @@ exports.getWhyChooseUs = async (req, res, next) => {
         'Discover why VENOX EXIM focuses on quality, reliable delivery, transparent business practices, agricultural expertise and lasting international trade partnerships.'
     });
     const whyImages = resolveWhyChooseImages();
-    const showLegacyEmblem = process.env.SHOW_LEGACY_EMBLEM === 'true';
+    const showLegacyEmblem = true;
 
     res.render('pages/why-choose-us', {
       ...seo,

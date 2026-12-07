@@ -1,20 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 150" width="90" height="150" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldLeafRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5DC8E"/>
+      <stop offset="52%" stop-color="#D7AB42"/>
+      <stop offset="100%" stop-color="#9A701B"/>
+    </linearGradient>
+    <linearGradient id="goldStemRight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8C6416"/>
+      <stop offset="100%" stop-color="#D7AB42"/>
+    </linearGradient>
+  </defs>
   <g transform="translate(90,0) scale(-1,1)">
-    <g fill="none" stroke="#B69B5C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M72 132 C40 116 24 84 28 42 C30 28 36 16 44 8"/>
+    <g fill="none" stroke="url(#goldStemRight)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M72 136 C38 118 22 84 26 40 C28 26 35 14 44 6"/>
     </g>
-    <g fill="#C8B27A" stroke="#A68B4B" stroke-width="0.6">
-      <path d="M44 10 C34 12 28 20 34 26 C42 24 46 16 44 10 Z"/>
-      <path d="M35 24 C22 20 14 28 21 36 C30 37 36 31 35 24 Z"/>
-      <path d="M44 26 C52 20 58 26 53 34 C46 35 42 31 44 26 Z"/>
-      <path d="M30 42 C16 38 10 47 17 55 C26 56 32 50 30 42 Z"/>
-      <path d="M40 44 C50 40 56 47 50 54 C42 54 38 49 40 44 Z"/>
-      <path d="M29 63 C14 60 9 70 17 77 C27 77 32 70 29 63 Z"/>
-      <path d="M40 65 C51 62 56 69 49 76 C41 76 37 70 40 65 Z"/>
-      <path d="M32 85 C17 84 13 94 22 100 C31 99 36 92 32 85 Z"/>
-      <path d="M44 86 C54 83 59 90 52 97 C44 97 41 91 44 86 Z"/>
-      <path d="M40 105 C26 106 23 116 33 121 C42 119 46 112 40 105 Z"/>
-      <path d="M52 105 C62 102 67 109 60 115 C52 116 49 110 52 105 Z"/>
+    <g fill="url(#goldLeafRight)" stroke="#9C731C" stroke-width="0.65">
+      <path d="M44 8 C34 10 28 19 34 25 C42 23 46 15 44 8 Z"/>
+      <path d="M35 23 C21 19 13 27 20 35 C30 36 36 30 35 23 Z"/>
+      <path d="M44 25 C52 19 58 25 53 33 C46 34 42 30 44 25 Z"/>
+      <path d="M30 41 C15 37 9 46 16 54 C26 55 32 49 30 41 Z"/>
+      <path d="M40 43 C50 39 56 46 50 53 C42 53 38 48 40 43 Z"/>
+      <path d="M29 62 C13 59 8 69 16 76 C27 76 32 69 29 62 Z"/>
+      <path d="M40 64 C51 61 56 68 49 75 C41 75 37 69 40 64 Z"/>
+      <path d="M32 84 C16 83 12 93 21 99 C31 98 36 91 32 84 Z"/>
+      <path d="M44 85 C54 82 59 89 52 96 C44 96 41 90 44 85 Z"/>
+      <path d="M40 104 C25 105 22 115 32 120 C42 118 46 111 40 104 Z"/>
+      <path d="M52 104 C62 101 67 108 60 114 C52 115 49 109 52 104 Z"/>
       <path d="M54 122 C43 125 42 135 51 138 C59 135 61 128 54 122 Z"/>
     </g>
   </g>
