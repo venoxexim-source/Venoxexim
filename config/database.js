@@ -1,11 +1,61 @@
+const fs = require('fs');
 const mysql = require('mysql2/promise');
 
 let pool = null;
 let dbReady = false;
 let testAdapter = null;
 
+const UNIX_SOCKET_CANDIDATES = [
+  '/var/lib/mysql/mysql.sock',
+  '/var/run/mysqld/mysqld.sock',
+  '/run/mysqld/mysqld.sock',
+  '/tmp/mysql.sock'
+];
+
 function isConfigured() {
   return Boolean(process.env.DB_HOST && process.env.DB_NAME && process.env.DB_USER);
+}
+
+function buildPoolOptions(target) {
+  const base = {
+    database: process.env.DB_NAME,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD || '',
+    waitForConnections: true,
+    connectionLimit: Number.parseInt(process.env.DB_CONNECTION_LIMIT || '10', 10) || 10,
+    queueLimit: 0,
+    charset: 'utf8mb4',
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 10000
+  };
+
+  if (target.socketPath) {
+    return { ...base, socketPath: target.socketPath };
+  }
+
+  return {
+    ...base,
+    host: target.host,
+    port: target.port
+  };
+}
+
+function buildCandidateTargets(configuredHost, port) {
+  const targets = [{ label: configuredHost, host: configuredHost, port }];
+
+  // Hostinger/Linux Node 18+ often resolves localhost or local hostnames to ::1 (IPv6),
+  // while MySQL grants usually allow 127.0.0.1 or the local Unix socket instead of ::1.
+  if (configuredHost !== '127.0.0.1') {
+    targets.push({ label: '127.0.0.1', host: '127.0.0.1', port });
+  }
+
+  for (const socketPath of UNIX_SOCKET_CANDIDATES) {
+    if (fs.existsSync(socketPath)) {
+      targets.push({ label: `socket:${socketPath}`, socketPath });
+    }
+  }
+
+  return targets;
 }
 
 /**
@@ -28,33 +78,35 @@ async function connectDatabase() {
     return true;
   }
 
-  try {
-    pool = mysql.createPool({
-      host: process.env.DB_HOST,
-      port: Number.parseInt(process.env.DB_PORT || '3306', 10) || 3306,
-      database: process.env.DB_NAME,
-      user: process.env.DB_USER,
-      password: process.env.DB_PASSWORD || '',
-      waitForConnections: true,
-      connectionLimit: Number.parseInt(process.env.DB_CONNECTION_LIMIT || '10', 10) || 10,
-      queueLimit: 0,
-      charset: 'utf8mb4',
-      enableKeepAlive: true,
-      keepAliveInitialDelay: 10000
-    });
+  const configuredHost = String(process.env.DB_HOST).trim();
+  const port = Number.parseInt(process.env.DB_PORT || '3306', 10) || 3306;
+  const targets = buildCandidateTargets(configuredHost, port);
+  let lastError = null;
 
-    const connection = await pool.getConnection();
-    await connection.ping();
-    connection.release();
+  for (const target of targets) {
+    const candidatePool = mysql.createPool(buildPoolOptions(target));
+    try {
+      const connection = await candidatePool.getConnection();
+      await connection.ping();
+      connection.release();
 
-    dbReady = true;
-    console.log(`[DB] Connected to MySQL database (${process.env.DB_NAME}) successfully.`);
-    return true;
-  } catch (error) {
-    console.error('[DB] MySQL connection error:', error.message);
-    dbReady = false;
-    return false;
+      pool = candidatePool;
+      dbReady = true;
+      console.log(`[DB] Connected to MySQL database (${process.env.DB_NAME}) via ${target.label}.`);
+      return true;
+    } catch (error) {
+      lastError = error;
+      console.error(`[DB] MySQL connection error (${target.label}):`, error.message);
+      await candidatePool.end().catch(() => {});
+    }
   }
+
+  pool = null;
+  dbReady = false;
+  if (lastError) {
+    console.error('[DB] All MySQL connection attempts failed:', lastError.message);
+  }
+  return false;
 }
 
 function isDatabaseReady() {
