@@ -1,6 +1,7 @@
 require('dotenv').config();
 const { createApp } = require('./app');
-const { connectDatabase } = require('./config/database');
+const { connectDatabase, isDatabaseReady } = require('./config/database');
+const { bootstrapDatabase } = require('./utils/seed');
 
 const PORT = Number(process.env.PORT || 3000);
 
@@ -10,6 +11,13 @@ async function startServer() {
   }
 
   await connectDatabase();
+  if (isDatabaseReady()) {
+    try {
+      await bootstrapDatabase();
+    } catch (bootErr) {
+      console.error('[Bootstrap] MySQL auto-initialization failed:', bootErr.message);
+    }
+  }
   const app = createApp();
 
   const server = app.listen(PORT, () => {

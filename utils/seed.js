@@ -137,15 +137,12 @@ async function ensureSchema() {
   }
 }
 
-async function seedDatabase() {
-  const connected = await connectDatabase();
-  if (!connected) {
-    console.error('[Seed] Cannot seed without valid MySQL credentials (DB_HOST, DB_NAME, DB_USER) in .env');
-    process.exit(1);
-  }
-
+/**
+ * Idempotently ensures MySQL tables exist and seeds initial 16 categories,
+ * default settings, and first admin user only when their tables are empty.
+ */
+async function bootstrapDatabase() {
   await ensureSchema();
-  console.log('[Seed] Verified MySQL schema tables.');
 
   const existingSettings = await SiteSetting.getMain();
   if (!existingSettings) {
@@ -153,30 +150,37 @@ async function seedDatabase() {
     console.log('[Seed] Created default site settings in MySQL.');
   }
 
-  for (const cat of INITIAL_16_CATEGORIES) {
-    const existing = await Category.findBySlug(cat.slug, { includeInactive: true });
-    if (!existing) {
+  const categoryCount = await Category.countAll();
+  if (categoryCount === 0) {
+    for (const cat of INITIAL_16_CATEGORIES) {
       await Category.create({ ...cat, is_active: 1 });
-      console.log(`[Seed] Created category: ${cat.name}`);
     }
+    console.log('[Seed] Seeded initial 16 product categories into MySQL.');
   }
 
+  const adminUsers = await Admin.findAll();
   const adminEmail = (process.env.ADMIN_DEFAULT_EMAIL || 'admin@venoxexim.com').toLowerCase().trim();
   const adminPassword = process.env.ADMIN_DEFAULT_PASSWORD;
-  const existingAdmin = await Admin.findByEmail(adminEmail);
 
-  if (!existingAdmin && adminPassword) {
+  if (adminUsers.length === 0 && adminPassword) {
     await Admin.create({
       name: 'VENOX EXIM Admin',
       email: adminEmail,
       password: adminPassword,
       role: 'superadmin'
     });
-    console.log(`[Seed] Created admin user for ${adminEmail}`);
-  } else if (!existingAdmin) {
-    console.log('[Seed] Skipped admin user creation because ADMIN_DEFAULT_PASSWORD is not set in .env');
+    console.log(`[Seed] Created initial admin user for ${adminEmail}`);
+  }
+}
+
+async function seedDatabase() {
+  const connected = await connectDatabase();
+  if (!connected) {
+    console.error('[Seed] Cannot seed without valid MySQL credentials (DB_HOST, DB_NAME, DB_USER) in .env');
+    process.exit(1);
   }
 
+  await bootstrapDatabase();
   console.log('[Seed] Completed successfully (16 categories ready; individual products managed separately).');
   await closeDatabase();
   process.exit(0);
@@ -190,4 +194,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { INITIAL_16_CATEGORIES, seedDatabase };
+module.exports = { INITIAL_16_CATEGORIES, bootstrapDatabase, seedDatabase };
