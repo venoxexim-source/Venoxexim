@@ -1,0 +1,143 @@
+<%- include('./_layout_start') %>
+
+<h1 class="admin-page-title">Admin Profile &amp; Users</h1>
+
+<% if (flash) { %><div class="admin-alert admin-alert-success"><%= flash %></div><% } %>
+<% if (error) { %><div class="admin-alert admin-alert-error"><%= error %></div><% } %>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+  <!-- Card 1: Current Admin Profile -->
+  <section class="admin-card">
+    <h2>My Profile Details</h2>
+    <% if (currentAdmin) { %>
+      <p class="admin-muted" style="margin-bottom: 14px;">
+        <strong>Admin ID:</strong> #<%= currentAdmin.id %> &middot;
+        <strong>Role:</strong> <%= currentAdmin.role %>
+        <% if (currentAdmin.lastLoginAt) { %>
+          &middot; <strong>Last Login:</strong> <%= new Date(currentAdmin.lastLoginAt).toLocaleString('en-GB') %>
+        <% } %>
+      </p>
+      <form action="/admin/profile/update" method="POST" class="admin-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="admin-field">
+          <label for="profileName">Full Name *</label>
+          <input type="text" id="profileName" name="name" required maxlength="120" value="<%= currentAdmin.name %>">
+        </div>
+        <div class="admin-field">
+          <label for="profileEmail">Login Email ID *</label>
+          <input type="email" id="profileEmail" name="email" required maxlength="160" value="<%= currentAdmin.email %>">
+        </div>
+        <div>
+          <button type="submit" class="btn-admin-primary">Update Profile</button>
+        </div>
+      </form>
+    <% } else { %>
+      <p class="admin-muted">Admin profile unavailable while database is disconnected.</p>
+    <% } %>
+  </section>
+
+  <!-- Card 2: Change Password -->
+  <section class="admin-card">
+    <h2>Change Login Password</h2>
+    <form action="/admin/profile/password" method="POST" class="admin-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="admin-field">
+        <label for="currentPassword">Current Password *</label>
+        <input type="password" id="currentPassword" name="currentPassword" required autocomplete="current-password">
+      </div>
+      <div class="admin-field">
+        <label for="newPassword">New Password * (min 8 characters)</label>
+        <input type="password" id="newPassword" name="newPassword" required minlength="8" autocomplete="new-password">
+      </div>
+      <div class="admin-field">
+        <label for="confirmPassword">Confirm New Password *</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required minlength="8" autocomplete="new-password">
+      </div>
+      <div>
+        <button type="submit" class="btn-admin-primary">Update Password</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- Card 3: Add New Admin User -->
+<section class="admin-card">
+  <h2>Create Additional Admin User</h2>
+  <form action="/admin/profile/users" method="POST" class="admin-form-grid">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="admin-field">
+      <label for="newAdminName">Admin Name *</label>
+      <input type="text" id="newAdminName" name="name" required maxlength="120" placeholder="e.g., Export Manager">
+    </div>
+    <div class="admin-field">
+      <label for="newAdminEmail">Login Email ID *</label>
+      <input type="email" id="newAdminEmail" name="email" required maxlength="160" placeholder="manager@venoxexim.com">
+    </div>
+    <div class="admin-field">
+      <label for="newAdminPassword">Password * (min 8 characters)</label>
+      <input type="password" id="newAdminPassword" name="password" required minlength="8" placeholder="Set strong password">
+    </div>
+    <div class="admin-field">
+      <label for="newAdminRole">Role</label>
+      <select id="newAdminRole" name="role">
+        <option value="admin">Admin</option>
+        <option value="superadmin">Super Admin</option>
+      </select>
+    </div>
+    <div class="admin-field-full">
+      <button type="submit" class="btn-admin-primary">Add Admin User</button>
+    </div>
+  </form>
+</section>
+
+<!-- Card 4: All Registered Admin Users -->
+<section class="admin-card">
+  <h2>Admin Accounts (<%= adminUsers.length %>)</h2>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Login Email ID</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Last Login</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% adminUsers.forEach((u) => { %>
+          <tr>
+            <td>#<%= u.id %></td>
+            <td><strong><%= u.name %></strong> <% if (currentAdmin && u.id === currentAdmin.id) { %><small>(You)</small><% } %></td>
+            <td><%= u.email %></td>
+            <td><%= u.role %></td>
+            <td>
+              <span class="status-pill <%= u.isActive ? 'status-new' : 'status-quoted' %>">
+                <%= u.isActive ? 'Active' : 'Disabled' %>
+              </span>
+            </td>
+            <td><%= u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString('en-GB') : 'Never' %></td>
+            <td class="actions-cell">
+              <% if (!currentAdmin || u.id !== currentAdmin.id) { %>
+                <form action="/admin/profile/users/<%= u.id %>/toggle" method="POST">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button type="submit" class="btn-admin-secondary"><%= u.isActive ? 'Disable' : 'Enable' %></button>
+                </form>
+                <form action="/admin/profile/users/<%= u.id %>/delete" method="POST" data-confirm="Delete this admin account?">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button type="submit" class="btn-admin-danger">Delete</button>
+                </form>
+              <% } else { %>
+                <span class="admin-muted">Active Session</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('./_layout_end') %>

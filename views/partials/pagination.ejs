@@ -1,0 +1,35 @@
+<% if (pagination && pagination.totalPages > 1) { %>
+  <nav class="b2b-pagination" aria-label="<%= ariaLabel || 'Catalogue Pagination' %>">
+    <% if (pagination.currentPage > 1) { %>
+      <a href="?page=<%= pagination.currentPage - 1 %>" class="b2b-page-link b2b-page-nav">
+        <span aria-hidden="true">&larr;</span>
+        <span>Previous</span>
+      </a>
+    <% } else { %>
+      <span class="b2b-page-link b2b-page-nav is-disabled" aria-disabled="true">
+        <span aria-hidden="true">&larr;</span>
+        <span>Previous</span>
+      </span>
+    <% } %>
+
+    <% for (let i = 1; i <= pagination.totalPages; i++) { %>
+      <a
+        href="?page=<%= i %>"
+        class="b2b-page-link <%= pagination.currentPage === i ? 'is-active' : '' %>"
+        aria-current="<%= pagination.currentPage === i ? 'page' : 'false' %>"
+      ><%= i %></a>
+    <% } %>
+
+    <% if (pagination.currentPage < pagination.totalPages) { %>
+      <a href="?page=<%= pagination.currentPage + 1 %>" class="b2b-page-link b2b-page-nav">
+        <span>Next</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    <% } else { %>
+      <span class="b2b-page-link b2b-page-nav is-disabled" aria-disabled="true">
+        <span>Next</span>
+        <span aria-hidden="true">&rarr;</span>
+      </span>
+    <% } %>
+  </nav>
+<% } %>

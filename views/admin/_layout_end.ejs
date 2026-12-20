@@ -1,5 +1,7 @@
       </main>
     </div>
   </div>
+  <% const vSuffix = (typeof assetVersion !== 'undefined' && assetVersion) ? ('?v=' + assetVersion) : ''; %>
+  <script src="/js/admin.js<%= vSuffix %>" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@ const rateLimit = require('express-rate-limit');
 const router = express.Router();
 const inquiryController = require('../controllers/inquiryController');
 const { verifyCsrfToken } = require('../middleware/csrf');
-const { inquiryValidationRules } = require('../middleware/validation');
+const { normalizeInquiryBody, inquiryValidationRules } = require('../middleware/validation');
 
 const inquiryRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -20,6 +20,7 @@ router.post(
   '/contact-us',
   inquiryRateLimiter,
   verifyCsrfToken,
+  normalizeInquiryBody,
   inquiryValidationRules,
   inquiryController.submitInquiry
 );
@@ -28,6 +29,7 @@ router.post(
   '/api/inquiries',
   inquiryRateLimiter,
   verifyCsrfToken,
+  normalizeInquiryBody,
   inquiryValidationRules,
   inquiryController.submitInquiry
 );

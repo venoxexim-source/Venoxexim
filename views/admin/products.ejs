@@ -18,13 +18,14 @@
       <select id="categoryId" name="categoryId" required>
         <option value="">Select Category</option>
         <% categories.forEach((cat) => { %>
-          <option value="<%= cat._id %>"><%= cat.name %></option>
+          <option value="<%= cat.id %>"><%= cat.name %></option>
         <% }); %>
       </select>
     </div>
     <div class="admin-field">
       <label for="imageFile">Upload Product Photo (JPG/PNG/WebP/AVIF)</label>
       <input type="file" id="imageFile" name="imageFile" accept=".jpg,.jpeg,.png,.webp,.avif">
+      <small class="admin-field-hint">Recommended size: <strong>800 &times; 600 px</strong> (4:3 ratio, WebP preferred) &middot; Max <strong>4 MB</strong>.</small>
     </div>
     <div class="admin-field">
       <label for="imageUrl">Or Existing Image Path</label>
@@ -60,19 +61,20 @@
       <tbody>
         <% products.forEach((p) => { %>
           <tr>
-            <td><img src="<%= p.image %>" alt="<%= p.name %>" class="admin-thumb"></td>
+            <td><img src="<%= p.image_path || p.image %>" alt="<%= p.name %>" class="admin-thumb"></td>
             <td>
-              <form action="/admin/products/<%= p._id %>/update" method="POST" enctype="multipart/form-data" class="inline-edit-form">
+              <form action="/admin/products/<%= p.id %>/update" method="POST" enctype="multipart/form-data" class="inline-edit-form">
                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                 <input type="text" name="name" value="<%= p.name %>" required aria-label="Product name">
                 <input type="text" name="altText" value="<%= p.altText %>" placeholder="ALT text" aria-label="ALT text">
-                <input type="text" name="imageUrl" value="<%= p.image %>" placeholder="Image path" aria-label="Image path">
+                <input type="text" name="imageUrl" value="<%= p.image_path || p.image %>" placeholder="Image path" aria-label="Image path">
                 <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp,.avif" aria-label="Upload replacement image">
+                <small class="admin-field-hint">800 &times; 600 px (4:3) &middot; Max 4 MB</small>
             </td>
             <td>
                 <select name="categoryId" required aria-label="Category">
                   <% categories.forEach((cat) => { %>
-                    <option value="<%= cat._id %>" <%= p.category && p.category._id.toString() === cat._id.toString() ? 'selected' : '' %>><%= cat.name %></option>
+                    <option value="<%= cat.id %>" <%= Number(p.category_id) === Number(cat.id) ? 'selected' : '' %>><%= cat.name %></option>
                   <% }); %>
                 </select>
             </td>
@@ -85,7 +87,7 @@
             <td class="actions-cell">
                 <button type="submit" class="btn-admin-secondary">Save</button>
               </form>
-              <form action="/admin/products/<%= p._id %>/delete" method="POST" onsubmit="return confirm('Delete this product?');">
+              <form action="/admin/products/<%= p.id %>/delete" method="POST" data-confirm="Delete this product?">
                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                 <button type="submit" class="btn-admin-danger">Delete</button>
               </form>

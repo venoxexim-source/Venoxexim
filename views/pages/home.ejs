@@ -6,8 +6,8 @@
   <section class="hero-section" aria-label="VENOX EXIM Indian Agricultural Exports">
     <div class="hero-visual" aria-hidden="true">
       <img
-        src="/images/home/hero-products.png"
-        alt="Indian export spices including whole dried red chillies, coriander seeds, black pepper, green cardamom, turmeric powder, cinnamon, and star anise in wooden bowls and jute sacks"
+        src="<%= (settings.homeContent && settings.homeContent.heroBannerImage) || '/images/home/hero-products.png' %>"
+        alt="<%= (settings.homeContent && settings.homeContent.heroBannerAlt) || 'Indian agricultural export products by VENOX EXIM' %>"
         class="hero-photo"
         width="1672"
         height="941"

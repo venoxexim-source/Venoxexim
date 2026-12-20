@@ -79,14 +79,14 @@
                   <%= inq.emailStatus || (inq.emailSent ? 'Sent' : 'Pending') %>
                 </span>
                 <% if (inq.emailStatus !== 'Sent') { %>
-                  <form action="/admin/inquiries/<%= inq._id %>/retry-email" method="POST" style="margin-top:6px;">
+                  <form action="/admin/inquiries/<%= inq.id %>/retry-email" method="POST" style="margin-top:6px;">
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <button type="submit" class="btn-admin-secondary">Retry Email</button>
                   </form>
                 <% } %>
               </td>
               <td>
-                <form action="/admin/inquiries/<%= inq._id %>/status" method="POST" class="inline-edit-form">
+                <form action="/admin/inquiries/<%= inq.id %>/status" method="POST" class="inline-edit-form">
                   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <select name="status">
                     <% ['New', 'Contacted', 'In Discussion', 'Completed', 'Closed'].forEach((st) => { %>

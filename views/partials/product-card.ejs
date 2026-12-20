@@ -1,0 +1,21 @@
+<article class="b2b-product-card">
+  <div class="b2b-product-media">
+    <img
+      src="<%= product.image %>"
+      alt="<%= product.altText || (product.name + ' — Indian B2B Agricultural Export') %>"
+      width="800"
+      height="600"
+      loading="lazy"
+    >
+  </div>
+  <div class="b2b-product-body">
+    <h2 class="b2b-product-title"><%= product.name %></h2>
+    <a
+      href="/contact-us?category=<%= encodeURIComponent(product.categorySlug) %>&product=<%= encodeURIComponent(product.slug) %>&inquiryType=product"
+      class="b2b-inquiry-btn"
+    >
+      <span>Inquiry Now</span>
+      <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</article>

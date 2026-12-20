@@ -1,83 +1,65 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
 
-<main id="mainContent" class="inner-main">
-  <section class="page-banner">
+<main id="mainContent" class="products-main">
+  <!-- Category Header & Breadcrumb -->
+  <section class="category-page-banner" aria-labelledby="category-heading">
     <div class="container">
-      <div class="eyebrow-inline">
-        <span class="eyebrow-rule" aria-hidden="true"></span>
-        <span class="eyebrow-text">EXPORT CATEGORY</span>
-        <span class="eyebrow-rule" aria-hidden="true"></span>
+      <nav class="b2b-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="b2b-breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="/products">Our Products</a>
+        <span class="b2b-breadcrumb-sep" aria-hidden="true">/</span>
+        <span aria-current="page"><%= activeCategory.name %></span>
+      </nav>
+
+      <div class="category-banner-row">
+        <div class="category-banner-copy">
+          <h1 id="category-heading" class="category-page-title"><%= activeCategory.name %></h1>
+          <% if (activeCategory.description) { %>
+            <p class="category-page-lead"><%= activeCategory.description %></p>
+          <% } %>
+        </div>
+
+        <a href="/products" class="category-back-link">
+          <span aria-hidden="true">&larr;</span>
+          <span>All Product Categories</span>
+        </a>
       </div>
-      <h1 class="page-title"><%= activeCategory.name %></h1>
-      <% if (activeCategory.description) { %>
-        <p class="page-lead"><%= activeCategory.description %></p>
-      <% } %>
     </div>
   </section>
 
-  <section class="catalog-section">
+  <!-- Category Product Cards (10 Products Per Page) -->
+  <section class="b2b-catalog-section" aria-label="<%= activeCategory.name %> Export Products">
     <div class="container">
-      <nav class="category-tabs" aria-label="Product Categories">
-        <a href="/products" class="category-tab">All Products</a>
-        <% categories.forEach((cat) => { %>
-          <a
-            href="/products/<%= cat.slug %>"
-            class="category-tab <%= activeCategory && activeCategory.slug === cat.slug ? 'is-active' : '' %>"
-          ><%= cat.name %></a>
-        <% }); %>
-      </nav>
-
       <% if (products && products.length > 0) { %>
-        <div class="products-grid">
+        <div class="b2b-products-grid">
           <% products.forEach((product) => { %>
-            <article class="product-card">
-              <div class="product-image-wrap">
-                <img
-                  src="<%= product.image %>"
-                  alt="<%= product.altText || product.name %>"
-                  width="400"
-                  height="300"
-                  loading="lazy"
-                >
-              </div>
-              <div class="product-card-body">
-                <h2 class="product-name"><%= product.name %></h2>
-                <a
-                  href="/contact-us?product=<%= encodeURIComponent(product.name) %>"
-                  class="btn btn-primary btn-inquiry"
-                >
-                  Inquiry Now
-                </a>
-              </div>
-            </article>
+            <%- include('../partials/product-card', { product }) %>
           <% }); %>
         </div>
 
-        <% if (pagination.totalPages > 1) { %>
-          <nav class="pagination" aria-label="Category Pagination">
-            <% if (pagination.currentPage > 1) { %>
-              <a href="?page=<%= pagination.currentPage - 1 %>" class="pagination-link">&larr; Previous</a>
-            <% } %>
-            <% for (let i = 1; i <= pagination.totalPages; i++) { %>
-              <a
-                href="?page=<%= i %>"
-                class="pagination-link <%= pagination.currentPage === i ? 'is-active' : '' %>"
-              ><%= i %></a>
-            <% } %>
-            <% if (pagination.currentPage < pagination.totalPages) { %>
-              <a href="?page=<%= pagination.currentPage + 1 %>" class="pagination-link">Next &rarr;</a>
-            <% } %>
-          </nav>
-        <% } %>
+        <%- include('../partials/pagination', {
+          pagination,
+          ariaLabel: activeCategory.name + ' Pagination'
+        }) %>
       <% } else { %>
         <div class="empty-state">
-          <p>Products for <%= activeCategory.name %> are being updated. Please send us your specifications directly.</p>
-          <a href="/contact-us?product=<%= encodeURIComponent(activeCategory.name) %>" class="btn btn-primary">Inquiry Now</a>
+          <p>Export listings for <%= activeCategory.name %> are currently being updated. Send us your direct sourcing requirement.</p>
+          <a
+            href="/contact-us?category=<%= encodeURIComponent(activeCategory.slug) %>&inquiryType=product"
+            class="b2b-inquiry-btn"
+            style="max-width: 240px; margin: 16px auto 0;"
+          >
+            Inquiry Now
+          </a>
         </div>
       <% } %>
     </div>
   </section>
+
+  <!-- Bottom Contact CTA -->
+  <%- include('../partials/contact-cta') %>
 </main>
 
 <%- include('../partials/footer') %>

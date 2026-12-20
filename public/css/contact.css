@@ -367,8 +367,14 @@
   overflow: hidden;
 }
 
+.contact-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .contact-submit-btn {
-  width: 100%;
+  flex: 1 1 220px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -383,6 +389,29 @@
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-clear-btn {
+  flex: 0 1 130px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  background-color: #FDFCF8;
+  color: var(--brown-heading);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid #D9D1BD;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-clear-btn:hover,
+.contact-clear-btn:focus-visible {
+  background-color: var(--bg-cream);
+  border-color: var(--olive-primary);
 }
 
 .contact-submit-btn:hover,

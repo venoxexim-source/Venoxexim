@@ -4,8 +4,41 @@
 
 <% if (flash) { %><div class="admin-alert admin-alert-success"><%= flash %></div><% } %>
 
-<form action="/admin/settings" method="POST" class="admin-settings-form">
+<form action="/admin/settings" method="POST" enctype="multipart/form-data" class="admin-settings-form">
   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <section class="admin-card">
+    <h2>Homepage Hero &amp; Festival Banner</h2>
+    <% const activeBanner = (settings.homeContent && settings.homeContent.heroBannerImage) || '/images/home/hero-products.png'; %>
+    <div style="margin-bottom: 16px;">
+      <img
+        src="<%= activeBanner %>"
+        alt="Current Homepage Banner Preview"
+        style="max-width: 420px; width: 100%; height: auto; border-radius: 6px; border: 1px solid #DED8C6; display: block;"
+      >
+    </div>
+    <div class="admin-form-grid">
+      <div class="admin-field">
+        <label for="heroBannerFile">Upload Festival / Custom Banner Photo (JPG/PNG/WebP/AVIF, max 6 MB)</label>
+        <input type="file" id="heroBannerFile" name="heroBannerFile" accept=".jpg,.jpeg,.png,.webp,.avif">
+        <small class="admin-field-hint">Recommended size: <strong>1672 &times; 941 px</strong> or <strong>1920 &times; 1080 px</strong> (16:9 widescreen) &middot; Max <strong>6 MB</strong>. Keep main subject/text slightly on the right (left edge softly blends behind heading).</small>
+      </div>
+      <div class="admin-field">
+        <label for="heroBannerImage">Or Banner Image Path</label>
+        <input type="text" id="heroBannerImage" name="heroBannerImage" value="<%= activeBanner %>">
+      </div>
+      <div class="admin-field-full">
+        <label for="heroBannerAlt">Banner ALT Text (SEO)</label>
+        <input type="text" id="heroBannerAlt" name="heroBannerAlt" value="<%= (settings.homeContent && settings.homeContent.heroBannerAlt) || '' %>">
+      </div>
+      <div class="admin-field-full">
+        <label class="checkbox-inline">
+          <input type="checkbox" name="resetHeroBanner" value="1">
+          Reset back to default VENOX EXIM spices banner
+        </label>
+      </div>
+    </div>
+  </section>
 
   <section class="admin-card">
     <h2>Company Contact Information</h2>

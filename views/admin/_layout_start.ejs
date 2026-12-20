@@ -21,6 +21,7 @@
         <a href="/admin/categories" class="<%= activeTab === 'categories' ? 'is-active' : '' %>">Categories</a>
         <a href="/admin/inquiries" class="<%= activeTab === 'inquiries' ? 'is-active' : '' %>">Buyer Inquiries</a>
         <a href="/admin/settings" class="<%= activeTab === 'settings' ? 'is-active' : '' %>">Content, Contact &amp; SEO</a>
+        <a href="/admin/profile" class="<%= activeTab === 'profile' ? 'is-active' : '' %>">Admin Profile &amp; Users</a>
         <a href="/" target="_blank" rel="noopener">View Website &rarr;</a>
       </nav>
       <form action="/admin/logout" method="POST" class="admin-logout-form">
@@ -30,6 +31,6 @@
     </aside>
     <div class="admin-main">
       <header class="admin-topbar">
-        <span class="admin-user-label">Signed in as <strong><%= adminUser ? adminUser.email : 'Admin' %></strong></span>
+        <span class="admin-user-label">Signed in as <a href="/admin/profile" style="color:inherit; text-decoration:underline;"><strong><%= adminUser ? adminUser.email : 'Admin' %></strong></a></span>
       </header>
       <main class="admin-content">

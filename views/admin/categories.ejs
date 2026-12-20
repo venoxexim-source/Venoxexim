@@ -7,7 +7,7 @@
 
 <section class="admin-card">
   <h2>Add Product Category</h2>
-  <form action="/admin/categories" method="POST" class="admin-form-grid">
+  <form action="/admin/categories" method="POST" enctype="multipart/form-data" class="admin-form-grid">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <div class="admin-field">
       <label for="catName">Category Name *</label>
@@ -15,7 +15,16 @@
     </div>
     <div class="admin-field">
       <label for="catOrder">Display Order</label>
-      <input type="number" id="catOrder" name="displayOrder" value="10">
+      <input type="number" id="catOrder" name="displayOrder" value="17">
+    </div>
+    <div class="admin-field">
+      <label for="catImageFile">Upload Category Photo (JPG/PNG/WebP/AVIF)</label>
+      <input type="file" id="catImageFile" name="imageFile" accept=".jpg,.jpeg,.png,.webp,.avif">
+      <small class="admin-field-hint">Recommended size: <strong>800 &times; 600 px</strong> (4:3 ratio, WebP preferred) &middot; Max <strong>4 MB</strong>.</small>
+    </div>
+    <div class="admin-field">
+      <label for="catImageUrl">Or Existing Image Path</label>
+      <input type="text" id="catImageUrl" name="image_path" placeholder="/images/categories/spices.webp">
     </div>
     <div class="admin-field-full">
       <label for="catDesc">Category Description</label>
@@ -28,27 +37,54 @@
 </section>
 
 <section class="admin-card">
-  <h2>Active Categories (<%= categories.length %>)</h2>
+  <h2>Categories (<%= categories.length %>)</h2>
   <div class="admin-table-wrap">
     <table class="admin-table">
       <thead>
         <tr>
+          <th>Photo</th>
           <th>Order</th>
-          <th>Name</th>
+          <th>Name &amp; Description</th>
           <th>Slug</th>
-          <th>Description</th>
-          <th>Action</th>
+          <th>Upload / Image Path</th>
+          <th>Status</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
         <% categories.forEach((cat) => { %>
           <tr>
-            <td><%= cat.displayOrder %></td>
-            <td><strong><%= cat.name %></strong></td>
-            <td><code>/products/<%= cat.slug %></code></td>
-            <td><%= cat.description %></td>
             <td>
-              <form action="/admin/categories/<%= cat._id %>/delete" method="POST" onsubmit="return confirm('Delete this category?');">
+              <form id="cat-form-<%= cat.id %>" action="/admin/categories/<%= cat.id %>/update" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              </form>
+              <img src="<%= cat.image_path || cat.image %>" alt="<%= cat.name %>" class="admin-thumb">
+            </td>
+            <td>
+              <input form="cat-form-<%= cat.id %>" type="number" name="displayOrder" value="<%= cat.displayOrder %>" style="width:64px" aria-label="Display order">
+            </td>
+            <td>
+              <div class="inline-edit-form">
+                <input form="cat-form-<%= cat.id %>" type="text" name="name" value="<%= cat.name %>" required aria-label="Category name">
+                <input form="cat-form-<%= cat.id %>" type="text" name="description" value="<%= cat.description %>" placeholder="Description" aria-label="Description">
+              </div>
+            </td>
+            <td><code>/products/<%= cat.slug %></code></td>
+            <td>
+              <div class="inline-edit-form">
+                <input form="cat-form-<%= cat.id %>" type="text" name="image_path" value="<%= cat.image_path %>" placeholder="/images/categories/..." aria-label="Image path">
+                <input form="cat-form-<%= cat.id %>" type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp,.avif" aria-label="Upload replacement category image">
+                <small class="admin-field-hint">800 &times; 600 px (4:3) &middot; Max 4 MB</small>
+              </div>
+            </td>
+            <td>
+              <label class="checkbox-inline">
+                <input form="cat-form-<%= cat.id %>" type="checkbox" name="isActive" <%= cat.isActive ? 'checked' : '' %>> Active
+              </label>
+            </td>
+            <td class="actions-cell">
+              <button form="cat-form-<%= cat.id %>" type="submit" class="btn-admin-secondary">Save</button>
+              <form action="/admin/categories/<%= cat.id %>/delete" method="POST" data-confirm="Delete this category?">
                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                 <button type="submit" class="btn-admin-danger">Delete</button>
               </form>

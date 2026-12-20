@@ -160,7 +160,6 @@
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <input type="hidden" name="_renderedAt" id="_renderedAt" value="<%= Date.now() %>">
             <input type="hidden" name="inquiryType" id="inquiryType" value="<%= inquiryContext.inquiryType %>">
-            <input type="hidden" name="productSlug" id="productSlug" value="<%= inquiryContext.productSlug %>">
             <input type="hidden" name="inquirySource" id="inquirySource" value="<%= inquiryContext.inquirySource %>">
 
             <!-- Honeypot field -->
@@ -169,10 +168,10 @@
               <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
             </div>
 
-            <!-- Row 01: Your Name + Phone/WhatsApp No. -->
+            <!-- Row 01: Full Name + Phone/WhatsApp No. -->
             <div class="contact-form-row">
               <div class="input-icon-wrap">
-                <label for="fullName" class="sr-only">Your Name</label>
+                <label for="fullName" class="sr-only">Full Name</label>
                 <span class="field-svg-icon" aria-hidden="true">
                   <img src="/images/contact/icons/user.svg" alt="" width="18" height="18">
                 </span>
@@ -183,8 +182,8 @@
                   required
                   maxlength="120"
                   autocomplete="name"
-                  value="<%= formData.fullName %>"
-                  placeholder="Your Name"
+                  value="<%= formData.fullName || '' %>"
+                  placeholder="Full Name"
                 >
               </div>
 
@@ -200,16 +199,16 @@
                   required
                   maxlength="40"
                   autocomplete="tel"
-                  value="<%= formData.phoneWhatsapp %>"
+                  value="<%= formData.phoneWhatsapp || '' %>"
                   placeholder="Phone/WhatsApp No."
                 >
               </div>
             </div>
 
-            <!-- Row 02: Your Email + Country -->
+            <!-- Row 02: Email Address + Country -->
             <div class="contact-form-row">
               <div class="input-icon-wrap">
-                <label for="email" class="sr-only">Your Email</label>
+                <label for="email" class="sr-only">Email Address</label>
                 <span class="field-svg-icon" aria-hidden="true">
                   <img src="/images/contact/icons/email.svg" alt="" width="18" height="18">
                 </span>
@@ -220,8 +219,8 @@
                   required
                   maxlength="160"
                   autocomplete="email"
-                  value="<%= formData.email %>"
-                  placeholder="Your Email"
+                  value="<%= formData.email || '' %>"
+                  placeholder="Email Address"
                 >
               </div>
 
@@ -239,9 +238,91 @@
               </div>
             </div>
 
-            <!-- Row 03: Share your requirements -->
+            <!-- Row 03: Product Category + Product Name -->
+            <% const selectedCategorySlug = formData.productCategorySlug || inquiryContext.productCategorySlug || ''; %>
+            <% const selectedProductSlug = formData.productSlug || inquiryContext.productSlug || ''; %>
+            <% const catalogList = (typeof catalogOptions !== 'undefined' && catalogOptions) ? catalogOptions : { categories: [], products: [] }; %>
+            <div class="contact-form-row">
+              <div class="input-icon-wrap input-icon-wrap--select">
+                <label for="productCategory" class="sr-only">Product Category</label>
+                <span class="field-svg-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 17c4 0 9-3 12-10-5 2-9 5-12 10Z"/>
+                    <path d="M4 17l7-7"/>
+                  </svg>
+                </span>
+                <select id="productCategory" name="productCategory">
+                  <option value="" <%= !selectedCategorySlug ? 'selected' : '' %>>Product Category (Optional)</option>
+                  <% catalogList.categories.forEach((cat) => { %>
+                    <option value="<%= cat.slug %>" <%= selectedCategorySlug === cat.slug ? 'selected' : '' %>><%= cat.name %></option>
+                  <% }); %>
+                </select>
+              </div>
+
+              <div class="input-icon-wrap input-icon-wrap--select">
+                <label for="productSlug" class="sr-only">Product Name</label>
+                <span class="field-svg-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <path d="M3.27 6.96L12 12.01l8.73-5.05"/>
+                    <path d="M12 22.08V12"/>
+                  </svg>
+                </span>
+                <select id="productSlug" name="productSlug">
+                  <option value="" <%= !selectedProductSlug ? 'selected' : '' %>>Product Name (Optional)</option>
+                  <% catalogList.products.forEach((prod) => { %>
+                    <% if (!selectedCategorySlug || prod.categorySlug === selectedCategorySlug) { %>
+                      <option value="<%= prod.slug %>" <%= selectedProductSlug === prod.slug ? 'selected' : '' %>><%= prod.name %></option>
+                    <% } %>
+                  <% }); %>
+                </select>
+              </div>
+            </div>
+
+            <!-- Row 04: Required Quantity + Delivery Port -->
+            <div class="contact-form-row">
+              <div class="input-icon-wrap">
+                <label for="requiredQuantity" class="sr-only">Required Quantity</label>
+                <span class="field-svg-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 7h12l1.5 12H4.5L6 7z"/>
+                    <path d="M9 7a3 3 0 0 1 6 0"/>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="requiredQuantity"
+                  name="requiredQuantity"
+                  maxlength="100"
+                  value="<%= formData.requiredQuantity || '' %>"
+                  placeholder="Required Quantity (e.g., 20 MT / 1 FCL)"
+                >
+              </div>
+
+              <div class="input-icon-wrap">
+                <label for="deliveryPort" class="sr-only">Delivery Port</label>
+                <span class="field-svg-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 17l1.8-6h14.4L21 17"/>
+                    <path d="M12 3v8"/>
+                    <path d="M8 7h8"/>
+                    <path d="M2 20c2 0 3-1 4.5-1s2.5 1 4.5 1 3-1 4.5-1 2.5 1 4.5 1"/>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="deliveryPort"
+                  name="deliveryPort"
+                  maxlength="140"
+                  value="<%= formData.deliveryPort || '' %>"
+                  placeholder="Delivery Port (e.g., Jebel Ali, Rotterdam)"
+                >
+              </div>
+            </div>
+
+            <!-- Row 05: Share your requirements -->
             <div class="input-icon-wrap input-icon-wrap--textarea">
-              <label for="message" class="sr-only">Share your requirements</label>
+              <label for="message" class="sr-only">Message</label>
               <span class="field-svg-icon field-svg-icon--top" aria-hidden="true">
                 <img src="/images/contact/icons/message.svg" alt="" width="18" height="18">
               </span>
@@ -251,15 +332,22 @@
                 rows="5"
                 required
                 maxlength="2500"
-                placeholder="Share your requirements"
-              ><%= formData.message %></textarea>
+                placeholder="Share your requirements, packaging preferences, and destination details"
+              ><%= formData.message || '' %></textarea>
             </div>
 
-            <!-- Row 04: Submit Now -> -->
-            <button type="submit" class="contact-submit-btn" id="contactSubmitBtn">
-              <span id="contactSubmitLabel">Submit Now</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
+            <!-- Row 06: Submit Inquiry + Clear -->
+            <div class="contact-form-actions">
+              <button type="submit" class="contact-submit-btn" id="contactSubmitBtn">
+                <span id="contactSubmitLabel">Submit Inquiry</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <button type="button" class="contact-clear-btn" id="contactClearBtn">
+                Clear
+              </button>
+            </div>
+
+            <script type="application/json" id="venoxCatalogData"><%- JSON.stringify(catalogList) %></script>
 
             <p class="contact-privacy-note">
               We use your details solely to respond to your business inquiry. Read our <a href="/privacy-policy">Privacy Policy</a>.

@@ -1,12 +1,11 @@
 const Category = require('../models/Category');
-const Product = require('../models/Product');
 const { isDatabaseReady } = require('../config/database');
-const { getSiteSettings, DEFAULT_CATEGORIES } = require('../utils/defaultSettings');
+const { getSiteSettings } = require('../utils/defaultSettings');
 const { resolveAboutImages } = require('../utils/aboutAssets');
 const { resolveWhyChooseImages } = require('../utils/whyChooseAssets');
 const { resolveGlobalPartnershipImages } = require('../utils/globalPartnershipAssets');
 const { resolveContactAssets, COUNTRIES } = require('../utils/contactAssets');
-const { resolveVerifiedProduct } = require('../utils/catalogLookup');
+const { resolveVerifiedProduct, resolveVerifiedCategory, getCatalogOptions } = require('../utils/catalogLookup');
 
 function buildSeoLocals(settings, pageKey, pathUrl, overrides = {}) {
   const baseUrl = (process.env.BASE_URL || settings.websiteUrl || 'https://venoxexim.com').replace(/\/$/, '');
@@ -137,7 +136,15 @@ exports.getContact = async (req, res, next) => {
     });
 
     const rawType = String(req.query.inquiryType || '').toLowerCase().trim();
-    const verifiedProduct = await resolveVerifiedProduct(req.query.product);
+    const [verifiedProduct, verifiedCategoryQuery, catalogOptions] = await Promise.all([
+      resolveVerifiedProduct(req.query.product),
+      resolveVerifiedCategory(req.query.category),
+      getCatalogOptions()
+    ]);
+
+    const resolvedCategory = verifiedProduct
+      ? { slug: verifiedProduct.categorySlug, name: verifiedProduct.categoryName }
+      : verifiedCategoryQuery;
 
     let inquiryType = 'General Inquiry';
     let inquirySource = 'contact-page';
@@ -151,10 +158,13 @@ exports.getContact = async (req, res, next) => {
     } else if (verifiedProduct) {
       inquiryType = 'Product Inquiry';
       inquirySource = 'product-catalogue';
-      prepopulatedMessage = `I am interested in importing ${verifiedProduct.name}. Please share product specifications, packaging options, minimum order quantity and quotation.`;
-    } else if (rawType === 'product') {
+      prepopulatedMessage = `I am interested in importing ${verifiedProduct.name} (${verifiedProduct.categoryName}). Please share product specifications, packaging options, minimum order quantity and quotation.`;
+    } else if (resolvedCategory || rawType === 'product') {
       inquiryType = 'Product Inquiry';
       inquirySource = 'product-catalogue';
+      if (resolvedCategory) {
+        prepopulatedMessage = `I am interested in importing products from your ${resolvedCategory.name} category. Please share product options, packaging details and export quotation.`;
+      }
     }
 
     res.render('pages/contact', {
@@ -167,11 +177,13 @@ exports.getContact = async (req, res, next) => {
       footerBottomTagline: "From India's Farms to the World.",
       contactAssets: resolveContactAssets(),
       countries: COUNTRIES,
+      catalogOptions,
       inquiryContext: {
         inquiryType,
         productSlug: verifiedProduct ? verifiedProduct.slug : '',
         productName: verifiedProduct ? verifiedProduct.name : '',
-        productCategory: verifiedProduct ? verifiedProduct.categoryName : '',
+        productCategorySlug: resolvedCategory ? resolvedCategory.slug : '',
+        productCategory: resolvedCategory ? resolvedCategory.name : '',
         inquirySource
       },
       formData: {
@@ -179,6 +191,12 @@ exports.getContact = async (req, res, next) => {
         phoneWhatsapp: '',
         email: '',
         country: '',
+        productCategorySlug: resolvedCategory ? resolvedCategory.slug : '',
+        productCategory: resolvedCategory ? resolvedCategory.name : '',
+        productSlug: verifiedProduct ? verifiedProduct.slug : '',
+        product: verifiedProduct ? verifiedProduct.name : '',
+        requiredQuantity: '',
+        deliveryPort: '',
         message: prepopulatedMessage
       },
       errors: [],
@@ -219,12 +237,9 @@ exports.getSitemapXml = async (req, res, next) => {
       '/privacy-policy'
     ];
 
-    let categories = DEFAULT_CATEGORIES;
+    let categories = [];
     if (isDatabaseReady()) {
-      const dbCategories = await Category.find({ isActive: true }).select('slug updatedAt').lean();
-      if (dbCategories.length > 0) {
-        categories = dbCategories;
-      }
+      categories = await Category.findAll();
     }
 
     const today = new Date().toISOString().split('T')[0];
@@ -232,7 +247,7 @@ exports.getSitemapXml = async (req, res, next) => {
       ...staticPaths.map((p) => ({ loc: `${baseUrl}${p}`, lastmod: today, priority: p === '/' ? '1.0' : '0.8' })),
       ...categories.map((c) => ({
         loc: `${baseUrl}/products/${c.slug}`,
-        lastmod: c.updatedAt ? new Date(c.updatedAt).toISOString().split('T')[0] : today,
+        lastmod: c.updated_at ? new Date(c.updated_at).toISOString().split('T')[0] : today,
         priority: '0.7'
       }))
     ];

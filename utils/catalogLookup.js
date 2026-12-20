@@ -1,52 +1,84 @@
 const Product = require('../models/Product');
 const Category = require('../models/Category');
 const { isDatabaseReady } = require('../config/database');
-const { DEFAULT_CATEGORIES, DEFAULT_PRODUCTS } = require('./defaultSettings');
+
+const CATEGORY_SLUG_ALIASES = {
+  'oilseeds-and-seeds': 'seeds-and-oilseeds',
+  groundnut: 'seeds-and-oilseeds',
+  coconut: 'fruits'
+};
 
 /**
- * Validates a product slug or name against the actual catalogue (MongoDB or fallback).
- * Never trusts arbitrary client parameters for product metadata.
+ * Validates a product ID, slug, or name directly against the MySQL products table.
  */
 async function resolveVerifiedProduct(productParam) {
   const raw = String(productParam || '').trim();
-  if (!raw) return null;
+  if (!raw || !isDatabaseReady()) return null;
+
+  const product = await Product.findByIdentifier(raw);
+  if (!product) return null;
+
+  return {
+    id: product.id,
+    slug: product.slug,
+    name: product.name,
+    categoryId: product.category_id,
+    categorySlug: product.categorySlug,
+    categoryName: product.categoryName
+  };
+}
+
+/**
+ * Validates a category ID, slug, or name directly against the MySQL categories table.
+ */
+async function resolveVerifiedCategory(categoryParam) {
+  const raw = String(categoryParam || '').trim();
+  if (!raw || !isDatabaseReady()) return null;
 
   const lower = raw.toLowerCase();
+  const resolvedParam = CATEGORY_SLUG_ALIASES[lower] || raw;
+  const category = await Category.findByIdentifier(resolvedParam);
+  if (!category) return null;
 
-  if (isDatabaseReady()) {
-    const dbProduct = await Product.findOne({
-      isActive: true,
-      $or: [{ slug: lower }, { name: new RegExp(`^${raw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') }]
-    })
-      .populate('category')
-      .lean();
+  return {
+    id: category.id,
+    slug: category.slug,
+    name: category.name
+  };
+}
 
-    if (dbProduct) {
-      return {
-        id: dbProduct._id.toString(),
-        slug: dbProduct.slug,
-        name: dbProduct.name,
-        categoryName: (dbProduct.category && dbProduct.category.name) || dbProduct.categorySlug
-      };
-    }
+/**
+ * Fetches live categories & active products from MySQL for the inquiry form dropdowns.
+ */
+async function getCatalogOptions() {
+  if (!isDatabaseReady()) {
+    return { categories: [], products: [] };
   }
 
-  const fallback = DEFAULT_PRODUCTS.find(
-    (p) => p.slug === lower || p.name.toLowerCase() === lower
-  );
-  if (fallback) {
-    const cat = DEFAULT_CATEGORIES.find((c) => c.slug === fallback.categorySlug);
-    return {
-      id: fallback.slug,
-      slug: fallback.slug,
-      name: fallback.name,
-      categoryName: cat ? cat.name : fallback.categorySlug
-    };
-  }
+  const [categories, products] = await Promise.all([
+    Category.findAll(),
+    Product.findAll({ includeInactive: false, activeOnlyCategories: true })
+  ]);
 
-  return null;
+  return {
+    categories: categories.map((c) => ({
+      id: c.id,
+      name: c.name,
+      slug: c.slug
+    })),
+    products: products.map((p) => ({
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      categoryId: p.category_id,
+      categorySlug: p.categorySlug
+    }))
+  };
 }
 
 module.exports = {
-  resolveVerifiedProduct
+  CATEGORY_SLUG_ALIASES,
+  resolveVerifiedProduct,
+  resolveVerifiedCategory,
+  getCatalogOptions
 };

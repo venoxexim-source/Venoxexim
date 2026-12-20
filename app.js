@@ -5,10 +5,11 @@ const helmet = require('helmet');
 const compression = require('compression');
 const cookieParser = require('cookie-parser');
 const session = require('express-session');
-const MongoStore = require('connect-mongo');
+const MySQLStoreFactory = require('express-mysql-session');
 const morgan = require('morgan');
 
-const { mongoInjectionGuard } = require('./middleware/validation');
+const { getPool, isDatabaseReady } = require('./config/database');
+const { requestSanitizer } = require('./middleware/validation');
 const { attachCsrfToken } = require('./middleware/csrf');
 const { notFoundHandler, globalErrorHandler } = require('./middleware/errorHandler');
 const { getSiteSettings } = require('./utils/defaultSettings');
@@ -57,11 +58,11 @@ function createApp() {
   app.use(express.urlencoded({ extended: true, limit: '200kb' }));
   app.use(cookieParser());
 
-  // NoSQL injection & prototype pollution guard
-  app.use(mongoInjectionGuard);
+  // Request object sanitization guard
+  app.use(requestSanitizer);
 
   // Static assets with sensible caching (images cached 7d; CSS/JS short TTL + ?v= cache-busting)
-  const assetVersion = '20261207e';
+  const assetVersion = '20261220b';
   app.use(
     express.static(path.join(__dirname, 'public'), {
       maxAge: isProd ? '7d' : 0,
@@ -74,7 +75,7 @@ function createApp() {
     })
   );
 
-  // Session configuration
+  // Session configuration (backed by MySQL session store when pool is active)
   const sessionSecret = process.env.SESSION_SECRET || 'venox-exim-dev-session-change-in-production';
   const sessionConfig = {
     name: 'venox.sid',
@@ -89,12 +90,24 @@ function createApp() {
     }
   };
 
-  if (process.env.MONGODB_URI) {
-    sessionConfig.store = MongoStore.create({
-      mongoUrl: process.env.MONGODB_URI,
-      ttl: 60 * 60 * 8,
-      autoRemove: 'native'
-    });
+  const mysqlPool = getPool();
+  if (isDatabaseReady() && mysqlPool) {
+    const MySQLStore = MySQLStoreFactory(session);
+    sessionConfig.store = new MySQLStore(
+      {
+        expiration: 1000 * 60 * 60 * 8,
+        createDatabaseTable: true,
+        schema: {
+          tableName: 'sessions',
+          columnNames: {
+            session_id: 'session_id',
+            expires: 'expires',
+            data: 'data'
+          }
+        }
+      },
+      mysqlPool
+    );
   }
 
   app.use(session(sessionConfig));
@@ -109,10 +122,9 @@ function createApp() {
       res.locals.baseUrl = baseUrl;
       res.locals.canonicalUrl = `${baseUrl}${req.path}`;
       res.locals.ogImage = `${baseUrl}/images/home/hero-products.png`;
-      res.locals.isHomepage = false;
-      res.locals.activePage = '';
-      res.locals.currentPath = req.path;
       res.locals.currentYear = new Date().getFullYear();
+      res.locals.activePage = '';
+      res.locals.isHomepage = false;
       res.locals.assetVersion = assetVersion;
       next();
     } catch (err) {
@@ -120,13 +132,13 @@ function createApp() {
     }
   });
 
-  // Routes
+  // Mount Routes
   app.use('/', webRoutes);
   app.use('/', productRoutes);
   app.use('/', inquiryRoutes);
   app.use('/', adminRoutes);
 
-  // 404 & Error Handling
+  // 404 & Global Error Handlers
   app.use(notFoundHandler);
   app.use(globalErrorHandler);
 

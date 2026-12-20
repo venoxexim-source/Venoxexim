@@ -5,7 +5,7 @@ const { isDatabaseReady } = require('../config/database');
 const { sendInquiryNotification } = require('../config/mail');
 const { getSiteSettings } = require('../utils/defaultSettings');
 const { resolveContactAssets, COUNTRIES } = require('../utils/contactAssets');
-const { resolveVerifiedProduct } = require('../utils/catalogLookup');
+const { resolveVerifiedProduct, resolveVerifiedCategory, getCatalogOptions } = require('../utils/catalogLookup');
 
 function hashValue(input) {
   return crypto.createHash('sha256').update(String(input || '')).digest('hex');
@@ -20,12 +20,12 @@ function generateInquiryRef() {
   return `VX-${y}${m}${d}-${rand}`;
 }
 
-function normalizeInquiryType(rawType, verifiedProduct) {
+function normalizeInquiryType(rawType, verifiedProduct, verifiedCategory) {
   const clean = String(rawType || '').toLowerCase().trim();
   if (clean === 'global-partnership' || clean === 'global partnership inquiry') {
     return 'Global Partnership Inquiry';
   }
-  if (verifiedProduct || clean === 'product' || clean === 'product inquiry') {
+  if (verifiedProduct || verifiedCategory || clean === 'product' || clean === 'product inquiry') {
     return 'Product Inquiry';
   }
   return 'General Inquiry';
@@ -36,7 +36,7 @@ function buildSubmissionHash(payload) {
     payload.email.toLowerCase().trim(),
     payload.fullName.toLowerCase().trim(),
     payload.inquiryType.toLowerCase().trim(),
-    payload.productSlug.toLowerCase().trim(),
+    String(payload.productId || ''),
     payload.message.toLowerCase().trim()
   ].join('|');
   return hashValue(normalized);
@@ -44,6 +44,7 @@ function buildSubmissionHash(payload) {
 
 /**
  * Handles Contact Us & B2B Buyer Inquiry submissions (POST /api/inquiries & POST /contact-us).
+ * Saves verified inquiry rows directly into MySQL using parameterized queries.
  */
 exports.submitInquiry = async (req, res, next) => {
   const wantsJson =
@@ -73,9 +74,17 @@ exports.submitInquiry = async (req, res, next) => {
       }
     }
 
-    // 3. Validate product & inquiry context on the server
-    const verifiedProduct = await resolveVerifiedProduct(req.body.productSlug || req.body.product);
-    const inquiryType = normalizeInquiryType(req.body.inquiryType, verifiedProduct);
+    // 3. Resolve verified product and category rows from MySQL
+    const [verifiedProduct, verifiedCategory] = await Promise.all([
+      resolveVerifiedProduct(req.body.productSlug || req.body.product),
+      resolveVerifiedCategory(req.body.productCategory)
+    ]);
+
+    const resolvedCategory = verifiedProduct
+      ? { id: verifiedProduct.categoryId, slug: verifiedProduct.categorySlug, name: verifiedProduct.categoryName }
+      : verifiedCategory;
+
+    const inquiryType = normalizeInquiryType(req.body.inquiryType, verifiedProduct, resolvedCategory);
     const inquirySource = String(req.body.inquirySource || 'contact-page').trim().slice(0, 80) || 'contact-page';
 
     const formData = {
@@ -88,9 +97,12 @@ exports.submitInquiry = async (req, res, next) => {
       requiredQuantity: String(req.body.requiredQuantity || '').trim(),
       deliveryPort: String(req.body.deliveryPort || '').trim(),
       inquiryType,
+      categoryId: resolvedCategory ? resolvedCategory.id : null,
+      productId: verifiedProduct ? verifiedProduct.id : null,
       productSlug: verifiedProduct ? verifiedProduct.slug : '',
       product: verifiedProduct ? verifiedProduct.name : '',
-      productCategory: verifiedProduct ? verifiedProduct.categoryName : '',
+      productCategorySlug: resolvedCategory ? resolvedCategory.slug : '',
+      productCategory: resolvedCategory ? resolvedCategory.name : '',
       inquirySource
     };
 
@@ -107,7 +119,7 @@ exports.submitInquiry = async (req, res, next) => {
 
     if (!isDatabaseReady()) {
       const dbErr =
-        'Our online inquiry system is temporarily unable to store requests. Please contact us directly at info@venoxexim.com or +91 96647 81530.';
+        'Our online inquiry system is temporarily unable to reach the MySQL database. Please contact us directly at info@venoxexim.com or +91 96647 81530.';
       if (wantsJson) {
         return res.status(503).json({ success: false, message: dbErr });
       }
@@ -117,10 +129,7 @@ exports.submitInquiry = async (req, res, next) => {
     // 5. Duplicate submission prevention (10-minute window)
     const submissionHash = buildSubmissionHash(formData);
     const tenMinutesAgo = new Date(Date.now() - 10 * 60 * 1000);
-    const duplicate = await Inquiry.findOne({
-      submissionHash,
-      createdAt: { $gte: tenMinutesAgo }
-    }).lean();
+    const duplicate = await Inquiry.findDuplicate(submissionHash, tenMinutesAgo);
 
     if (duplicate) {
       const dupMsg = `A matching inquiry (${duplicate.inquiryRef}) was already received recently. Our export team will connect with you shortly.`;
@@ -130,7 +139,7 @@ exports.submitInquiry = async (req, res, next) => {
       return renderContactError(res, 409, formData, [dupMsg]);
     }
 
-    // 6. Save inquiry securely in MongoDB
+    // 6. Save inquiry securely in MySQL
     const inquiryRef = generateInquiryRef();
     const ipHash = hashValue(req.ip || req.headers['x-forwarded-for'] || 'unknown');
     const inquiry = await Inquiry.create({
@@ -139,33 +148,39 @@ exports.submitInquiry = async (req, res, next) => {
       submissionHash,
       ipHash,
       status: 'New',
+      emailSent: false,
       emailStatus: 'Pending'
     });
 
-    // 7. Dispatch email via Nodemailer (retain inquiry if SMTP fails)
+    // 7. Dispatch email via Nodemailer (retain inquiry row in MySQL if SMTP fails)
     let emailStatus = 'Pending';
     try {
       const mailResult = await sendInquiryNotification(inquiry);
-      inquiry.emailLastAttemptAt = new Date();
       if (mailResult.sent) {
-        inquiry.emailSent = true;
-        inquiry.emailStatus = 'Sent';
-        inquiry.emailError = '';
+        await Inquiry.updateEmailStatus(inquiry.id, {
+          emailSent: true,
+          emailStatus: 'Sent',
+          emailError: '',
+          emailLastAttemptAt: new Date()
+        });
         emailStatus = 'Sent';
       } else {
-        inquiry.emailSent = false;
-        inquiry.emailStatus = 'Failed';
-        inquiry.emailError = mailResult.reason || 'SMTP not configured';
+        await Inquiry.updateEmailStatus(inquiry.id, {
+          emailSent: false,
+          emailStatus: 'Failed',
+          emailError: mailResult.reason || 'SMTP not configured',
+          emailLastAttemptAt: new Date()
+        });
         emailStatus = 'Failed';
       }
-      await inquiry.save();
     } catch (mailError) {
       console.error('[Mail] Failed to send inquiry email:', mailError.message);
-      inquiry.emailLastAttemptAt = new Date();
-      inquiry.emailSent = false;
-      inquiry.emailStatus = 'Failed';
-      inquiry.emailError = String(mailError.message || 'SMTP dispatch error').slice(0, 350);
-      await inquiry.save();
+      await Inquiry.updateEmailStatus(inquiry.id, {
+        emailSent: false,
+        emailStatus: 'Failed',
+        emailError: String(mailError.message || 'SMTP dispatch error').slice(0, 350),
+        emailLastAttemptAt: new Date()
+      });
       emailStatus = 'Failed';
     }
 
@@ -177,11 +192,12 @@ exports.submitInquiry = async (req, res, next) => {
         success: true,
         message: confirmationText,
         inquiryRef: inquiry.inquiryRef,
+        inquiryId: inquiry.id,
         emailDispatched: emailStatus === 'Sent'
       });
     }
 
-    const settings = await getSiteSettings();
+    const [settings, catalogOptions] = await Promise.all([getSiteSettings(), getCatalogOptions()]);
     const baseUrl = (process.env.BASE_URL || settings.websiteUrl || 'https://venoxexim.com').replace(/\/$/, '');
     return res.status(201).render('pages/contact', {
       title: 'Contact Us | VENOX EXIM – Agricultural Export & Global Business Inquiries',
@@ -198,10 +214,12 @@ exports.submitInquiry = async (req, res, next) => {
       footerBottomTagline: "From India's Farms to the World.",
       contactAssets: resolveContactAssets(),
       countries: COUNTRIES,
+      catalogOptions,
       inquiryContext: {
         inquiryType: 'General Inquiry',
         productSlug: '',
         productName: '',
+        productCategorySlug: '',
         productCategory: '',
         inquirySource: 'contact-page'
       },
@@ -210,6 +228,12 @@ exports.submitInquiry = async (req, res, next) => {
         phoneWhatsapp: '',
         email: '',
         country: '',
+        productCategorySlug: '',
+        productCategory: '',
+        productSlug: '',
+        product: '',
+        requiredQuantity: '',
+        deliveryPort: '',
         message: ''
       },
       errors: [],
@@ -222,7 +246,7 @@ exports.submitInquiry = async (req, res, next) => {
 };
 
 async function renderContactError(res, statusCode, formData, errors) {
-  const settings = await getSiteSettings();
+  const [settings, catalogOptions] = await Promise.all([getSiteSettings(), getCatalogOptions()]);
   const baseUrl = (process.env.BASE_URL || settings.websiteUrl || 'https://venoxexim.com').replace(/\/$/, '');
   return res.status(statusCode).render('pages/contact', {
     title: 'Contact Us | VENOX EXIM – Agricultural Export & Global Business Inquiries',
@@ -239,10 +263,12 @@ async function renderContactError(res, statusCode, formData, errors) {
     footerBottomTagline: "From India's Farms to the World.",
     contactAssets: resolveContactAssets(),
     countries: COUNTRIES,
+    catalogOptions,
     inquiryContext: {
       inquiryType: formData.inquiryType,
       productSlug: formData.productSlug,
       productName: formData.product,
+      productCategorySlug: formData.productCategorySlug || '',
       productCategory: formData.productCategory,
       inquirySource: formData.inquirySource
     },
